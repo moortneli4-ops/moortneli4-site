@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#182331" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      #startup:not([hidden]) {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: grid; place-content: center; padding: 24px; text-align: center;
+        background: radial-gradient(ellipse at 50% 35%, #283537, #101d22 72%);
+        color: #f3eddc; font: 16px/1.65 "Microsoft YaHei", sans-serif;
+      }
+      #startup h1 { margin: 0; font: 36px "SimSun", serif; letter-spacing: .16em; }
+      #startup-actions button { margin: 4px; padding: 8px 14px; font: inherit; cursor: pointer; }
+    </style>
+    <title>创作之城｜墓地与城市记忆</title>
+    <script type="module" crossorigin src="./assets/startup-Gn4a2FIx.js"></script>
+  </head>
+  <body>
+    <main id="game" aria-label="创作之城新版 Demo：墓地探索"></main>
+    <section id="startup" aria-label="创作之城启动状态">
+      <h1>创作之城</h1>
+      <p id="startup-status" role="status">正在启动游戏…</p>
+      <div id="startup-actions" hidden>
+        <button type="button" id="startup-retry">重新加载</button>
+        <button type="button" id="startup-compatible">兼容模式启动</button>
+      </div>
+      <noscript>请启用 JavaScript 以运行游戏。</noscript>
+    </section>
+    <script>
+      if (location.protocol === 'file:') {
+        document.getElementById('startup-status').textContent = '请双击游戏文件夹里的 START_GAME_2.5.cmd 启动。';
+      }
+    </script>
+  </body>
+</html>
