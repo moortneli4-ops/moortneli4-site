@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./survey.css?v=4">
+  <link rel="stylesheet" href="./survey.css?v=5">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -53,9 +53,11 @@
           <label class="choice"><input type="checkbox" name="q2" value="剪辑 / 后期"><span>剪辑 / 后期</span></label>
           <label class="choice"><input type="checkbox" name="q2" value="运营 / 发布"><span>运营 / 发布</span></label>
           <label class="choice"><input type="checkbox" name="q2" value="技术 / 工具"><span>技术 / 工具</span></label>
-          <label class="choice"><input type="checkbox" name="q2" value="其他"><span>其他</span></label>
+          <div class="other-row">
+            <label class="choice"><input type="checkbox" name="q2" value="其他"><span>其他</span></label>
+            <label class="other" hidden>是<input name="q2Note" maxlength="40" placeholder="写一下是什么" autocomplete="off" aria-label="其他分工"></label>
+          </div>
         </div>
-        <label class="other" hidden>其他是<input name="q2Note" maxlength="40" autocomplete="off" aria-label="其他分工"></label>
         <p class="miss" hidden>这题还空着</p>
       </fieldset>
 
@@ -66,9 +68,11 @@
           <label class="choice"><input type="radio" name="q3" value="谱面 / 关卡"><span>谱面 / 关卡</span></label>
           <label class="choice"><input type="radio" name="q3" value="二创视频"><span>二创视频</span></label>
           <label class="choice"><input type="radio" name="q3" value="独立游戏"><span>独立游戏</span></label>
-          <label class="choice"><input type="radio" name="q3" value="其他"><span>其他</span></label>
+          <div class="other-row">
+            <label class="choice"><input type="radio" name="q3" value="其他"><span>其他</span></label>
+            <label class="other" hidden>是<input name="q3Note" maxlength="40" placeholder="写一下是什么" autocomplete="off" aria-label="其他内容类型"></label>
+          </div>
         </div>
-        <label class="other" hidden>其他是<input name="q3Note" maxlength="40" autocomplete="off" aria-label="其他内容类型"></label>
         <p class="miss" hidden>这题还空着</p>
       </fieldset>
 
@@ -326,14 +330,12 @@
     </form>
 
     <section id="done" class="done" hidden>
-      <h2>卷子收好了</h2>
-      <p>答卷已经收下。再看一遍不会改掉那一份；再点交卷会再收一份。</p>
-      <dl class="receipt" id="receipt"></dl>
-      <button id="review" type="button">再看一遍</button>
+      <h2 id="thanks" tabindex="-1">谢谢</h2>
+      <p>答卷已经收下。问卷到这里就结束了。</p>
     </section>
   </main>
   <noscript>题目都在页面上。收卷需要打开浏览器脚本。</noscript>
   <script src="./config.js"></script>
-  <script src="./survey.js?v=2"></script>
+  <script src="./survey.js?v=3"></script>
 </body>
 </html>

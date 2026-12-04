@@ -3,7 +3,6 @@ const done = document.querySelector("#done");
 const status = document.querySelector("#form-status");
 const progressLabel = document.querySelector("#progress-label");
 const progressFill = document.querySelector("#progress-fill");
-const receipt = document.querySelector("#receipt");
 const required = [...form.querySelectorAll("fieldset[data-need]")];
 
 const LIKERT = [
@@ -38,12 +37,6 @@ form.addEventListener("submit", event => {
   submitAnswers(collectAnswers());
 });
 
-document.querySelector("#review").addEventListener("click", () => {
-  done.hidden = true;
-  form.hidden = false;
-  updateProgress();
-});
-
 function exclusiveChoice(input) {
   if (input.type !== "checkbox") return;
   const question = input.closest("fieldset");
@@ -60,8 +53,11 @@ function toggleOther(question) {
   if (!note) return;
   const other = [...question.querySelectorAll("input")].find(input => input.value === "其他");
   const open = Boolean(other && other.checked);
+  const field = note.querySelector("input");
+  const wasHidden = note.hidden;
   note.hidden = !open;
-  if (!open) note.querySelector("input").value = "";
+  if (!open) field.value = "";
+  else if (wasHidden) field.focus();
 }
 
 function isAnswered(question) {
@@ -144,56 +140,15 @@ async function submitAnswers(payload) {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "交卷没有送到，答案还在这页上。");
-    window.__surveyPayload = payload;
-    renderReceipt(payload);
     form.hidden = true;
     done.hidden = false;
-    done.scrollIntoView({ block: "start" });
-    document.querySelector("#review").focus();
+    done.scrollIntoView({ block: "center" });
+    document.querySelector("#thanks").focus();
   } catch (error) {
     status.textContent = error.message || "交卷没有送到，答案还在这页上。";
     button.disabled = false;
     sending = false;
   }
-}
-
-function renderReceipt(payload) {
-  const answers = payload.answers;
-  const lines = [
-    ["1", answers.q1],
-    ["2", joinNote(answers.q2, answers.q2Note)],
-    ["3", joinNote([answers.q3], answers.q3Note)],
-    ["4", answers.q4],
-    ["5", answers.q5.join("、")],
-    ["6", answers.q6],
-    ["7", answers.q7],
-    ["8", answers.q8.join("、")],
-    ["9", answers.q9.join("、")],
-    ["10", answers.q10],
-    ["11", answers.q11],
-    ["12", answers.q12.join("、")],
-    ["13", answers.q13],
-    ["14", answers.q14],
-    ["15", answers.q15],
-    ["16", answers.q16.join("、")],
-    ["17", answers.q17],
-    ["18", LIKERT.map(([name]) => answers.q18[name]).join(" / ")],
-    ["19", answers.q19 || "跳过"],
-  ];
-  receipt.replaceChildren(...lines.map(([number, text]) => {
-    const row = document.createElement("div");
-    const term = document.createElement("dt");
-    const detail = document.createElement("dd");
-    term.textContent = number;
-    detail.textContent = text;
-    row.append(term, detail);
-    return row;
-  }));
-}
-
-function joinNote(items, note) {
-  const text = items.join("、");
-  return note ? `${text}（${note}）` : text;
 }
 
 updateProgress();

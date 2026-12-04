@@ -197,6 +197,14 @@ button { cursor: pointer; }
   gap: 8px;
 }
 
+.other-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-basis: 100%;
+}
+
 .choice {
   position: relative;
   display: flex;
@@ -242,6 +250,16 @@ button { cursor: pointer; }
   font-size: 14px;
 }
 
+.other-row .other {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 180px;
+  margin-top: 0;
+}
+
+.other-row .other[hidden] { display: none; }
+
 .other input,
 .note textarea {
   width: 100%;
@@ -252,6 +270,7 @@ button { cursor: pointer; }
 }
 
 .other input { height: 44px; padding: 0 10px; }
+.other-row .other input { flex: 1; min-width: 0; }
 .note textarea {
   min-height: 120px;
   padding: 10px;
