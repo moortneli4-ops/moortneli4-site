@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./main-a_RGOjGN.js","./main-mWnSXDr9.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./main-DW1DkCw4.js","./main-mWnSXDr9.css"])))=>i.map(i=>d[i]);
 true              &&(function polyfill() {
 	const relList = document.createElement("link").relList;
 	if (relList && relList.supports && relList.supports("modulepreload")) return;
@@ -181,5 +181,5 @@ if (location.protocol !== "file:") {
       showRecovery("游戏启动时间较长，可以继续等待或重新加载。");
     }
   }, 3e4);
-  void __vitePreload(() => import('./main-a_RGOjGN.js'),true              ?__vite__mapDeps([0,1]):void 0,import.meta.url).catch((error) => startupError(error, true));
+  void __vitePreload(() => import('./main-DW1DkCw4.js'),true              ?__vite__mapDeps([0,1]):void 0,import.meta.url).catch((error) => startupError(error, true));
 }

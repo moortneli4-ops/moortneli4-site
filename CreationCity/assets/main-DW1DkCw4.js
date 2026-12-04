@@ -248055,7 +248055,7 @@ const Phaser = /*@__PURE__*/getDefaultExportFromCjs(phaserExports);
 
 const imageAssets = {
   wangShoppingStreet: "assets/memory-demo/wang-ye-shopping-street-v1.png",
-  wangPlaza: "assets/memory-demo/wang-ye-plaza-v1.png",
+  wangPlaza: "assets/memory-demo/wang-plaza-painted-v1.png",
   fuLingMini: "assets/memory-demo/fu-ling-mini-sheet.png",
   fuLingPortrait: "assets/memory-demo/fu-ling-standing.png",
   wangFuLingMini: "assets/memory-demo/fu-ling-wang-mini-sheet.png",
@@ -250963,7 +250963,7 @@ const wangOutingMaps = {
     label: "← 前往广场"
   },
   plaza: {
-    texture: "wang-ye-plaza-v1",
+    texture: "wang-plaza-painted-v1",
     url: imageAssets.wangPlaza,
     map: { ...streetWorld, solids: streetCollisionRects(true), routeCell: 12 },
     exit: plazaExit,
@@ -257500,7 +257500,7 @@ class CemeteryScene extends Phaser.Scene {
     }
     const nearStone = !!ritual && Phaser.Math.Distance.Between(this.player.x, this.player.y, crystalPoint.x, crystalPoint.y) <= 100;
     if (nearStone && !this.namingStone) {
-      this.stoneName = Math.random() < 0.05 ? '"蒋介石"' : '"中心的奇怪石头"';
+      this.stoneName = '"中心的奇怪石头"';
       this.namingStone = true;
     } else if (!nearStone) this.namingStone = false;
     const spot = !locked && ritual ? this.nearestSpot(ritual) : null;
