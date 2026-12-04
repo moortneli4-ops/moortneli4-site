@@ -28,3 +28,9 @@
   to = "/.netlify/functions/ids-replace"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/api/survey"
+  to = "/.netlify/functions/survey"
+  status = 200
+  force = true

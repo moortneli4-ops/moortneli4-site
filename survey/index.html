@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>创作流程问卷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./survey.css?v=4">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <strong>创作流程问卷</strong>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <form id="survey" novalidate onsubmit="return false">
+      <header class="intro">
+        <p class="chop" aria-hidden="true">匿名</p>
+        <h1>团队创作流程</h1>
+        <p>这是一份关于团队创作流程的匿名问卷，大约 8 分钟。想了解分工、等待、署名、数据和 AI 使用的真实情况。答案只用于课程分析，不会出现姓名或团队信息。</p>
+        <div class="progress">
+          <span id="progress-label">已答 0 / 18</span>
+          <span class="bar" aria-hidden="true"><i id="progress-fill"></i></span>
+        </div>
+      </header>
+
+      <p class="kicker">人和作品</p>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">1</span><span>你平时参与创作的全流程，大约涉及多少人？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q1" value="经常独立创作"><span>经常独立创作</span></label>
+          <label class="choice"><input type="radio" name="q1" value="2–3 人"><span>2–3 人</span></label>
+          <label class="choice"><input type="radio" name="q1" value="4–6 人"><span>4–6 人</span></label>
+          <label class="choice"><input type="radio" name="q1" value="7 人以上"><span>7 人以上</span></label>
+          <label class="choice"><input type="radio" name="q1" value="人数变化较大"><span>人数变化较大</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">2</span><span>你在其中主要承担什么？</span><span class="tag">可多选</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="q2" value="策划 / 构思"><span>策划 / 构思</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="准备 / 测试"><span>准备 / 测试</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="制作 / 执行"><span>制作 / 执行</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="美术 / 视觉"><span>美术 / 视觉</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="剪辑 / 后期"><span>剪辑 / 后期</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="运营 / 发布"><span>运营 / 发布</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="技术 / 工具"><span>技术 / 工具</span></label>
+          <label class="choice"><input type="checkbox" name="q2" value="其他"><span>其他</span></label>
+        </div>
+        <label class="other" hidden>其他是<input name="q2Note" maxlength="40" autocomplete="off" aria-label="其他分工"></label>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">3</span><span>你主要做哪类内容？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q3" value="攻略 / 资讯"><span>攻略 / 资讯</span></label>
+          <label class="choice"><input type="radio" name="q3" value="谱面 / 关卡"><span>谱面 / 关卡</span></label>
+          <label class="choice"><input type="radio" name="q3" value="二创视频"><span>二创视频</span></label>
+          <label class="choice"><input type="radio" name="q3" value="独立游戏"><span>独立游戏</span></label>
+          <label class="choice"><input type="radio" name="q3" value="其他"><span>其他</span></label>
+        </div>
+        <label class="other" hidden>其他是<input name="q3Note" maxlength="40" autocomplete="off" aria-label="其他内容类型"></label>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">4</span><span>作品主要由谁发布？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q4" value="自己"><span>自己</span></label>
+          <label class="choice"><input type="radio" name="q4" value="团队账号"><span>团队账号</span></label>
+          <label class="choice"><input type="radio" name="q4" value="公司或官方团队"><span>公司或官方团队</span></label>
+          <label class="choice"><input type="radio" name="q4" value="混合"><span>混合</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <p class="kicker">等待和赶工</p>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">5</span><span>最近三个月，在一条内容的生产中，你最常需要等谁？</span><span class="tag">可多选</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="q5" value="等思路确定"><span>等思路确定</span></label>
+          <label class="choice"><input type="checkbox" name="q5" value="等前置条件或素材"><span>等前置条件或素材</span></label>
+          <label class="choice"><input type="checkbox" name="q5" value="等录制或制作"><span>等录制或制作</span></label>
+          <label class="choice"><input type="checkbox" name="q5" value="等剪辑后期"><span>等剪辑后期</span></label>
+          <label class="choice"><input type="checkbox" name="q5" value="等审稿确认"><span>等审稿确认</span></label>
+          <label class="choice"><input type="checkbox" name="q5" value="等发布排期"><span>等发布排期</span></label>
+          <label class="choice"><input type="checkbox" name="q5" value="基本不用等" data-exclusive="true"><span>基本不用等</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">6</span><span>最近三个月，这种等待通常卡多久？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q6" value="当天就能推进"><span>当天就能推进</span></label>
+          <label class="choice"><input type="radio" name="q6" value="1–2 天"><span>1–2 天</span></label>
+          <label class="choice"><input type="radio" name="q6" value="一周左右"><span>一周左右</span></label>
+          <label class="choice"><input type="radio" name="q6" value="经常拖到错过热点"><span>经常拖到错过热点</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <p class="kicker">合作</p>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">7</span><span>需要和别人合作完成一件作品时，你们怎么分工？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q7" value="按个人喜好"><span>按个人喜好</span></label>
+          <label class="choice"><input type="radio" name="q7" value="按工序"><span>按工序</span></label>
+          <label class="choice"><input type="radio" name="q7" value="按各自擅长"><span>按各自擅长</span></label>
+          <label class="choice"><input type="radio" name="q7" value="一人主导、其他人配合"><span>一人主导、其他人配合</span></label>
+          <label class="choice"><input type="radio" name="q7" value="做到哪算哪"><span>做到哪算哪</span></label>
+          <label class="choice"><input type="radio" name="q7" value="基本不合作"><span>基本不合作</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">8</span><span>团队最容易卡在哪个环节？</span><span class="tag">可多选</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="q8" value="选题"><span>选题</span></label>
+          <label class="choice"><input type="checkbox" name="q8" value="分工"><span>分工</span></label>
+          <label class="choice"><input type="checkbox" name="q8" value="风格统一"><span>风格统一</span></label>
+          <label class="choice"><input type="checkbox" name="q8" value="排期"><span>排期</span></label>
+          <label class="choice"><input type="checkbox" name="q8" value="发布"><span>发布</span></label>
+          <label class="choice"><input type="checkbox" name="q8" value="复盘"><span>复盘</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">9</span><span>赶热点或赶更新、来不及的时候，团队通常怎么处理？</span><span class="tag">可多选</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="q9" value="砍掉一部分内容"><span>砍掉一部分内容</span></label>
+          <label class="choice"><input type="checkbox" name="q9" value="加班赶"><span>加班赶</span></label>
+          <label class="choice"><input type="checkbox" name="q9" value="分头同时做"><span>分头同时做</span></label>
+          <label class="choice"><input type="checkbox" name="q9" value="延期发"><span>延期发</span></label>
+          <label class="choice"><input type="checkbox" name="q9" value="放弃这个热点"><span>放弃这个热点</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <p class="kicker">判断</p>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">10</span><span>你们怎么判断一条内容做得好不好？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q10" value="看数据"><span>看数据</span></label>
+          <label class="choice"><input type="radio" name="q10" value="内部评价"><span>内部评价</span></label>
+          <label class="choice"><input type="radio" name="q10" value="观众反馈"><span>观众反馈</span></label>
+          <label class="choice"><input type="radio" name="q10" value="说不清"><span>说不清</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <p class="kicker">AI</p>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">11</span><span>团队里谁在用 AI？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q11" value="没人"><span>没人</span></label>
+          <label class="choice"><input type="radio" name="q11" value="个别人"><span>个别人</span></label>
+          <label class="choice"><input type="radio" name="q11" value="全员"><span>全员</span></label>
+          <label class="choice"><input type="radio" name="q11" value="有统一工具 / 流程"><span>有统一工具 / 流程</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">12</span><span>AI 主要用在哪？</span><span class="tag">可多选</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="q12" value="选题"><span>选题</span></label>
+          <label class="choice"><input type="checkbox" name="q12" value="脚本"><span>脚本</span></label>
+          <label class="choice"><input type="checkbox" name="q12" value="生图"><span>生图</span></label>
+          <label class="choice"><input type="checkbox" name="q12" value="配音"><span>配音</span></label>
+          <label class="choice"><input type="checkbox" name="q12" value="剪辑"><span>剪辑</span></label>
+          <label class="choice"><input type="checkbox" name="q12" value="字幕"><span>字幕</span></label>
+          <label class="choice"><input type="checkbox" name="q12" value="封面"><span>封面</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">13</span><span>AI 产出由谁把关？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q13" value="自己把关"><span>自己把关</span></label>
+          <label class="choice"><input type="radio" name="q13" value="团队负责人"><span>团队负责人</span></label>
+          <label class="choice"><input type="radio" name="q13" value="全员一起"><span>全员一起</span></label>
+          <label class="choice"><input type="radio" name="q13" value="没人把关"><span>没人把关</span></label>
+          <label class="choice"><input type="radio" name="q13" value="不用 AI"><span>不用 AI</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">14</span><span>有没有因为 AI 改动和队友产生分歧？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q14" value="经常"><span>经常</span></label>
+          <label class="choice"><input type="radio" name="q14" value="偶尔"><span>偶尔</span></label>
+          <label class="choice"><input type="radio" name="q14" value="没有"><span>没有</span></label>
+          <label class="choice"><input type="radio" name="q14" value="说不清"><span>说不清</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <p class="kicker">数据</p>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">15</span><span>发布后最先看哪个指标？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q15" value="播放"><span>播放</span></label>
+          <label class="choice"><input type="radio" name="q15" value="完播"><span>完播</span></label>
+          <label class="choice"><input type="radio" name="q15" value="互动"><span>互动</span></label>
+          <label class="choice"><input type="radio" name="q15" value="涨粉"><span>涨粉</span></label>
+          <label class="choice"><input type="radio" name="q15" value="收益"><span>收益</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">16</span><span>最近三个月，数据不好时团队通常怎么处理？</span><span class="tag">可多选</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="q16" value="改标题封面"><span>改标题封面</span></label>
+          <label class="choice"><input type="checkbox" name="q16" value="换选题"><span>换选题</span></label>
+          <label class="choice"><input type="checkbox" name="q16" value="加更"><span>加更</span></label>
+          <label class="choice"><input type="checkbox" name="q16" value="坚持原方向"><span>坚持原方向</span></label>
+          <label class="choice"><input type="checkbox" name="q16" value="复盘"><span>复盘</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <fieldset class="q" data-need="1">
+        <legend><span class="no">17</span><span>最近一次为了数据改动内容，是在哪个环节？</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="q17" value="标题 / 封面"><span>标题 / 封面</span></label>
+          <label class="choice"><input type="radio" name="q17" value="选题"><span>选题</span></label>
+          <label class="choice"><input type="radio" name="q17" value="剪辑"><span>剪辑</span></label>
+          <label class="choice"><input type="radio" name="q17" value="发布时间"><span>发布时间</span></label>
+          <label class="choice"><input type="radio" name="q17" value="没有改过"><span>没有改过</span></label>
+          <label class="choice"><input type="radio" name="q17" value="记不清"><span>记不清</span></label>
+        </div>
+        <p class="miss" hidden>这题还空着</p>
+      </fieldset>
+
+      <p class="kicker">几句话</p>
+
+      <fieldset class="q" data-need="1" data-kind="matrix">
+        <legend><span class="no">18</span><span>下面几句话，你有多同意？</span></legend>
+        <p class="anchors"><span>1 = 很不同意</span><span>5 = 很同意</span></p>
+        <fieldset class="scale-row">
+          <legend>团队里“谁的名字在前”会影响合作</legend>
+          <div class="scale">
+            <label>1<input type="radio" name="q18a" value="1" aria-label="1 很不同意"></label>
+            <label>2<input type="radio" name="q18a" value="2" aria-label="2"></label>
+            <label>3<input type="radio" name="q18a" value="3" aria-label="3"></label>
+            <label>4<input type="radio" name="q18a" value="4" aria-label="4"></label>
+            <label>5<input type="radio" name="q18a" value="5" aria-label="5 很同意"></label>
+          </div>
+        </fieldset>
+        <fieldset class="scale-row">
+          <legend>用了 AI 之后，产出更快了</legend>
+          <div class="scale">
+            <label>1<input type="radio" name="q18b" value="1" aria-label="1 很不同意"></label>
+            <label>2<input type="radio" name="q18b" value="2" aria-label="2"></label>
+            <label>3<input type="radio" name="q18b" value="3" aria-label="3"></label>
+            <label>4<input type="radio" name="q18b" value="4" aria-label="4"></label>
+            <label>5<input type="radio" name="q18b" value="5" aria-label="5 很同意"></label>
+          </div>
+        </fieldset>
+        <fieldset class="scale-row">
+          <legend>用了 AI 之后，作品更像“标准品”，不太像我</legend>
+          <div class="scale">
+            <label>1<input type="radio" name="q18c" value="1" aria-label="1 很不同意"></label>
+            <label>2<input type="radio" name="q18c" value="2" aria-label="2"></label>
+            <label>3<input type="radio" name="q18c" value="3" aria-label="3"></label>
+            <label>4<input type="radio" name="q18c" value="4" aria-label="4"></label>
+            <label>5<input type="radio" name="q18c" value="5" aria-label="5 很同意"></label>
+          </div>
+        </fieldset>
+        <fieldset class="scale-row">
+          <legend>数据不好时，我会先怀疑内容本身</legend>
+          <div class="scale">
+            <label>1<input type="radio" name="q18d" value="1" aria-label="1 很不同意"></label>
+            <label>2<input type="radio" name="q18d" value="2" aria-label="2"></label>
+            <label>3<input type="radio" name="q18d" value="3" aria-label="3"></label>
+            <label>4<input type="radio" name="q18d" value="4" aria-label="4"></label>
+            <label>5<input type="radio" name="q18d" value="5" aria-label="5 很同意"></label>
+          </div>
+        </fieldset>
+        <fieldset class="scale-row">
+          <legend>我愿意为了数据调整选题</legend>
+          <div class="scale">
+            <label>1<input type="radio" name="q18e" value="1" aria-label="1 很不同意"></label>
+            <label>2<input type="radio" name="q18e" value="2" aria-label="2"></label>
+            <label>3<input type="radio" name="q18e" value="3" aria-label="3"></label>
+            <label>4<input type="radio" name="q18e" value="4" aria-label="4"></label>
+            <label>5<input type="radio" name="q18e" value="5" aria-label="5 很同意"></label>
+          </div>
+        </fieldset>
+        <p class="miss" hidden>这组还有空着的</p>
+      </fieldset>
+
+      <p class="kicker">一件事</p>
+
+      <fieldset class="q">
+        <legend><span class="no">19</span><span>有没有一次数据不好，但团队坚持没改？后来怎么样？</span><span class="tag">可跳过</span></legend>
+        <label class="note">
+          <textarea name="q19" maxlength="800" placeholder="没有就空着"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="submit-row">
+        <p id="form-status" role="status"></p>
+        <button type="submit">交卷</button>
+      </div>
+    </form>
+
+    <section id="done" class="done" hidden>
+      <h2>卷子收好了</h2>
+      <p>答卷已经收下。再看一遍不会改掉那一份；再点交卷会再收一份。</p>
+      <dl class="receipt" id="receipt"></dl>
+      <button id="review" type="button">再看一遍</button>
+    </section>
+  </main>
+  <noscript>题目都在页面上。收卷需要打开浏览器脚本。</noscript>
+  <script src="./config.js"></script>
+  <script src="./survey.js?v=2"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { URL } = require("url");
+const surveyApi = require("./lib/survey-api");
 
 const ROOT_DIR = __dirname;
 const LEGACY_DIR = path.join(__dirname, "legacy");
@@ -77,6 +78,15 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "POST" && reqUrl.pathname === "/api/ids/replace") {
       await handleIdReplace(req, res);
+      return;
+    }
+    if (req.method === "GET" && reqUrl.pathname === "/api/survey") {
+      res.setHeader("Allow", "POST, OPTIONS");
+      sendJson(res, 405, { error: "问卷只接受交卷。" }, true);
+      return;
+    }
+    if ((req.method === "POST" || req.method === "OPTIONS") && reqUrl.pathname === "/api/survey") {
+      await handleSurvey(req, res);
       return;
     }
     if (req.method === "GET" || req.method === "HEAD") {
@@ -296,6 +306,67 @@ async function handleReserveSave(req, res) {
   const result = registryCore.apply(registryCache, { type: "reserves", reserves: body.reserves });
   if (result.changed) await persistRegistry();
   sendJson(res, result.status, result.body, true);
+}
+
+async function saveSurveyLocally(record) {
+  const dir = path.join(ROOT_DIR, "data", "survey-responses");
+  await fs.promises.mkdir(dir, { recursive: true });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (!/^[\w.-]+$/.test(record.id)) break;
+    try {
+      await fs.promises.writeFile(
+        path.join(dir, `${record.id}.json`),
+        JSON.stringify(record, null, 2),
+        { flag: "wx" },
+      );
+      return;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      record.id = surveyApi.newId();
+    }
+  }
+  const error = new Error("答卷没有收下，请再交一次。");
+  error.status = 503;
+  throw error;
+}
+
+async function handleSurvey(req, res) {
+  try {
+  let bodyText = "";
+  if (req.method === "POST") {
+    bodyText = await new Promise((resolve, reject) => {
+      const chunks = [];
+      let size = 0;
+      let settled = false;
+      req.on("data", (chunk) => {
+        size += chunk.length;
+        if (size > surveyApi.MAX_BODY_BYTES) {
+          settled = true;
+          reject(Object.assign(new Error("请求内容过大。"), { status: 413 }));
+          req.destroy();
+          return;
+        }
+        chunks.push(chunk);
+      });
+      req.on("end", () => { if (!settled) resolve(Buffer.concat(chunks).toString("utf8")); });
+      req.on("error", (error) => { if (!settled) reject(error); });
+    });
+  }
+  await surveyApi.handle({ method: req.method, headers: req.headers, body: bodyText }, {
+    setHeader(name, value) { res.setHeader(name, value); },
+    status(code) { res.statusCode = code; return this; },
+    json(payload) {
+      if (!res.statusCode) res.statusCode = 200;
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      res.end(JSON.stringify(payload));
+      return this;
+    },
+    end(value = "") { res.end(value); return this; },
+  }, saveSurveyLocally);
+  } catch (error) {
+    if (res.headersSent || res.writableEnded) return;
+    sendJson(res, error.status || 400, { error: error.status === 413 ? error.message : "请求内容不是有效 JSON。" }, true);
+  }
 }
 
 async function handleIdReplace(req, res) {
