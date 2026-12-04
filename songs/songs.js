@@ -66,7 +66,7 @@ function parseWe(raw) {
 }
 
 function levelValue(text) {
-  const match = String(text).match(/(\d+)(\+)?/);
+  const match = String(text).match(/(\d+(?:\.\d+)?)(\+)?/);
   if (!match) return 0;
   return Number(match[1]) + (match[2] ? 0.5 : 0);
 }
