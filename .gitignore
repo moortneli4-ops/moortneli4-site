@@ -2,3 +2,6 @@
 data/ops-backups/
 data/survey-responses/
 
+
+# Local Netlify folder
+.netlify
