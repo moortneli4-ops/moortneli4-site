@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>识图查分</title>
+  <link rel="icon" href="../collect/assets/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://assets2.lxns.net" crossorigin>
+  <link rel="stylesheet" href="./b30.css?v=55">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <a class="mark" href="/"><img class="logo" src="../collect/assets/logo.ico" alt=""></a>
+    <div class="brand">
+      <strong>识图查分</strong>
+      <em>目前只支持部分B30,B50识别 识图后请务必人工复核</em>
+    </div>
+  </header>
+  <main>
+    <section class="drop" id="drop">
+      <input id="file" type="file" accept="image/*">
+      <p>把图片拖到这里，或点一下选择</p>
+    </section>
+    <nav class="sheets" id="sheets" aria-label="分数列表"></nav>
+    <p id="boot" class="boot">曲库载入中...</p>
+    <p id="error" class="boot" hidden></p>
+    <section id="result">
+      <div class="summary">
+        <p id="kind"></p>
+        <label>图上 RATING <input id="image-rating" inputmode="decimal" placeholder="表上的大数字"></label>
+        <p id="computed"></p>
+        <button id="add-score" type="button">新增分数</button>
+        <button id="sort-now" type="button">立刻排序</button>
+        <button id="merge-sheets" type="button">合并分表</button>
+        <button id="undo" type="button">撤回</button>
+        <button id="boxes" type="button" aria-pressed="true">定位框</button>
+        <button id="export" type="button">导出 JSON</button>
+        <button id="export-csv" type="button">导出 CSV</button>
+        <button id="export-sheet" type="button">导出分表（图片）</button>
+      </div>
+      <div class="filters" id="filters">
+        <span class="filter-label">信息</span>
+        <button type="button" data-fill="all" aria-pressed="true">全部</button>
+        <button type="button" data-fill="full">信息已补全</button>
+        <button type="button" data-fill="gap">信息未补全</button>
+        <span class="filter-label">标签</span>
+        <button type="button" data-trust="all" aria-pressed="true">全部</button>
+        <button type="button" data-trust="hand">手打</button>
+        <button type="button" data-trust="100">100%</button>
+        <button type="button" data-trust="50">50%</button>
+        <button type="button" data-trust="25">25%</button>
+      </div>
+      <div class="work">
+        <div class="stage" id="stage" hidden>
+          <button type="button" class="stage-zoom" id="stage-zoom">放大查看</button>
+          <canvas id="view"></canvas>
+          <p class="ocr-stat" id="ocr-stat" hidden></p>
+        </div>
+        <div class="ledger">
+          <div id="list"></div>
+          <p id="empty-list" class="empty-list" hidden>还没有分数。识图，或点「新增分数」手打。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="zoom" id="zoom" hidden>
+    <button type="button" class="zoom-close" id="zoom-close">关闭</button>
+    <canvas id="zoom-view"></canvas>
+  </div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <p id="modal-note"></p>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+  <script src="./recognize.js?v=61"></script>
+  <script src="./export-sheet.js?v=56"></script>
+  <script src="./b30.js?v=58"></script>
+</body>
+</html>

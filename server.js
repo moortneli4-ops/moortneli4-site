@@ -179,6 +179,7 @@ function sendFile(absPath, res, isHead, root = ROOT_DIR) {
   }
   const ext = path.extname(normalized).toLowerCase();
   const headers = { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" };
+  if (normalized.includes(`${path.sep}b30${path.sep}`)) headers["Cache-Control"] = "no-store";
   if (normalized.includes(`${path.sep}collect${path.sep}files${path.sep}`)) {
     headers["Content-Disposition"] = `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(normalized))}`;
   }
