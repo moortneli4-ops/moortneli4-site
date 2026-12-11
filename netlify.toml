@@ -24,6 +24,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/ids/rules"
+  to = "/.netlify/functions/ids-rules"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/ids/replace"
   to = "/.netlify/functions/ids-replace"
   status = 200

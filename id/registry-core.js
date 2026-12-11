@@ -227,10 +227,22 @@
     return { status: 200, changed: true, body: { replaced: true, entries: registry.entries.length } };
   }
 
+  function applyRules(registry, op) {
+    const rules = (op.rules || []).map((rule) => ({
+      name: String(rule.name),
+      value: String(rule.value),
+    }));
+    if (!rules.length) return { status: 400, body: { error: "没写上" }, changed: false };
+    registry.rules = rules;
+    touch(registry);
+    return { status: 200, changed: true, body: { rules } };
+  }
+
   function apply(registry, op) {
     if (!op || op.type === "save") return applySave(registry, op || {});
     if (op.type === "import") return applyImport(registry, op);
     if (op.type === "reserves") return applyReserves(registry, op);
+    if (op.type === "rules") return applyRules(registry, op);
     if (op.type === "replace") return applyReplace(registry, op);
     return { status: 400, body: { error: "没写上" }, changed: false };
   }

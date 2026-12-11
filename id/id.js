@@ -77,10 +77,7 @@ function ruleLine() {
   const official = rules.get("官谱起点") && rules.get("官谱终点")
     ? `官谱 ${rules.get("官谱起点")}–${rules.get("官谱终点")}`
     : "";
-  const we = rules.get("we起点") && rules.get("we终点")
-    ? `WE ${rules.get("we起点")}–${rules.get("we终点")}`
-    : "";
-  return [official, we].filter(Boolean).join(" · ");
+  return official;
 }
 
 function renderStats() {
@@ -91,10 +88,11 @@ function renderStats() {
     ["status", "官谱", "官谱", tally.official],
     ["status", "WE", "WE", tally.we],
   ];
+  const line = ruleLine();
   statsEl.innerHTML = chips.map(([nextMode, filter, label, count]) => {
     const on = mode === nextMode && statusFilter === filter && !q.value.trim() && mode !== "spans" && mode !== "range";
     return `<button type="button" class="${on ? "is-on" : ""}" data-mode="${nextMode}" data-filter="${filter}">${label}<b>${count}</b></button>`;
-  }).join("") + `<span class="rule">${esc(ruleLine())}</span>`;
+  }).join("") + (line ? `<span class="rule">${esc(line)}</span>` : "");
 }
 
 function zonePalette(blocks) {
