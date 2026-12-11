@@ -1,4 +1,4 @@
-const groupsEl = document.getElementById("groups");
+﻿const groupsEl = document.getElementById("groups");
 const packList = document.getElementById("pack-list");
 const packEmpty = document.getElementById("pack-empty");
 const packCount = document.getElementById("pack-count");
@@ -407,7 +407,7 @@ downloadBtn.addEventListener("click", async () => {
   renderPack();
 });
 
-fetch("./charts.json")
+fetch("./charts.json?v=6")
   .then((response) => response.json())
   .then((data) => {
     charts = data;
