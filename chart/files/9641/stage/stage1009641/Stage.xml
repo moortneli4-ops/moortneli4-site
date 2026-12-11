@@ -1,25 +1,25 @@
-<?xml version='1.0' encoding='utf-8'?>
-<StageData>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<StageData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <dataName>stage1009641</dataName>
   <netOpenName>
     <id>2600</id>
     <str>v2_30 00_0</str>
-    <data />
+    <data></data>
   </netOpenName>
   <releaseTagName>
     <id>-1</id>
     <str>Invalid</str>
-    <data />
+    <data></data>
   </releaseTagName>
   <name>
     <id>1009641</id>
     <str>custom_stage_1009641</str>
-    <data />
+    <data></data>
   </name>
   <notesFieldLine>
-    <id>1</id>
-    <str>Blue</str>
-    <data>ブルー</data>
+    <id>0</id>
+    <str>Orange</str>
+    <data>オレンジ</data>
   </notesFieldLine>
   <notesFieldFile>
     <path>nf_custom_stage_1009641.afb</path>
@@ -28,6 +28,6 @@
     <path>st_custom_stage_1009641.afb</path>
   </baseFile>
   <objectFile>
-    <path />
+    <path></path>
   </objectFile>
 </StageData>

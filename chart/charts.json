@@ -3,8 +3,8 @@
     "id": 9588,
     "title": "SUPERNOVA",
     "artist": "Kyotsugyon",
-    "diff": "MASTER",
-    "level": 15.0,
+    "diff": "WORLD'S END",
+    "level": 1.0,
     "released": "2025-03-22",
     "note": "初谱",
     "jacket": "./jackets/9588.jpg",
@@ -19,7 +19,7 @@
   },
   {
     "id": 9589,
-    "title": "影色舞 (Silhouette Dance)",
+    "title": "影色舞",
     "artist": "MYGO!!!",
     "diff": "ULTIMA",
     "level": 14.7,
@@ -57,7 +57,7 @@
   {
     "id": 9603,
     "title": "DESTRUCTION 3,2,1",
-    "artist": "Normal1zer vs. Broken nerdz",
+    "artist": "Normal1zer vs.Broken nerdz",
     "diff": "MASTER",
     "level": 15.2,
     "released": "2025-07-03",
@@ -74,7 +74,7 @@
   },
   {
     "id": 9604,
-    "title": "Re：Re",
+    "title": "Ré：Ré",
     "artist": "モリモリあつし vs. uma",
     "diff": "MASTER",
     "level": 15.1,
@@ -175,13 +175,13 @@
     "id": 9641,
     "title": "多次元宇宙融合論",
     "artist": "TAKIO feat. つぐ",
-    "diff": "MASTER",
-    "level": 15.5,
+    "diff": "WORLD'S END",
+    "level": 1.0,
     "released": "2026-04-18",
     "note": "",
     "jacket": "./jackets/9641.jpg",
     "files": [
-      "music/music9641/9641_03.c2s",
+      "music/music9641/9641_05.c2s",
       "music/music9641/CHU_UI_Jacket_9641.dds",
       "music/music9641/Music.xml",
       "cueFile/cueFile009641/CueFile.xml",
@@ -190,6 +190,27 @@
       "stage/stage1009641/nf_custom_stage_1009641.afb",
       "stage/stage1009641/Stage.xml",
       "stage/stage1009641/st_custom_stage_1009641.afb"
+    ]
+  },
+  {
+    "id": 9642,
+    "title": "多次元宇宙融合論",
+    "artist": "TAKIO feat. つぐ",
+    "diff": "MASTER",
+    "level": 15.6,
+    "released": "2026-12-12",
+    "note": "",
+    "jacket": "./jackets/9642.jpg",
+    "files": [
+      "music/music9642/9642_03.c2s",
+      "music/music9642/CHU_UI_Jacket_9642.dds",
+      "music/music9642/Music.xml",
+      "cueFile/cueFile009642/CueFile.xml",
+      "cueFile/cueFile009642/music9642.acb",
+      "cueFile/cueFile009642/music9642.awb",
+      "stage/stage1009642/nf_custom_stage_1009642.afb",
+      "stage/stage1009642/Stage.xml",
+      "stage/stage1009642/st_custom_stage_1009642.afb"
     ]
   },
   {
@@ -258,7 +279,7 @@
   },
   {
     "id": 9978,
-    "title": "Phylaxron",
+    "title": "PhylaXron",
     "artist": "Taishi",
     "diff": "ULTIMA",
     "level": 15.3,
@@ -299,7 +320,7 @@
   },
   {
     "id": 11452,
-    "title": "奶龍伝説(司鳳remix版)",
+    "title": "乳龍伝説(司鳳remix版)",
     "artist": "d×pseek feat. 豆包",
     "diff": "ULTIMA",
     "level": 18.5,

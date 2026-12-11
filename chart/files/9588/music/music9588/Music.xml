@@ -12,7 +12,7 @@
     <data />
   </netOpenName>
   <disableFlag>false</disableFlag>
-  <exType>0</exType>
+  <exType>2</exType>
   <name>
     <id>9588</id>
     <str>SUPERNOVA</str>
@@ -50,8 +50,8 @@
     <data />
   </cueFileName>
   <worldsEndTagName>
-    <id>-1</id>
-    <str>Invalid</str>
+    <id>27</id>
+    <str>蔵</str>
     <data />
   </worldsEndTagName>
   <starDifType>0</starDifType>
@@ -112,11 +112,11 @@
         <str>Master</str>
         <data>MASTER</data>
       </type>
-      <enable>true</enable>
+      <enable>false</enable>
       <file>
         <path>9588_04.c2s</path>
       </file>
-      <level>1</level>
+      <level>0</level>
       <levelDecimal>00</levelDecimal>
       <notesDesigner />
       <defaultBpm>0</defaultBpm>
@@ -142,11 +142,11 @@
         <str>WorldsEnd</str>
         <data>WORLD'S END</data>
       </type>
-      <enable>false</enable>
+      <enable>true</enable>
       <file>
-        <path />
+        <path>9588_04.c2s</path>
       </file>
-      <level>0</level>
+      <level>1</level>
       <levelDecimal>0</levelDecimal>
       <notesDesigner />
       <defaultBpm>0</defaultBpm>

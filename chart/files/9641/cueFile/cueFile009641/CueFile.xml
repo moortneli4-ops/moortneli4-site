@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<CueFileData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CueFileData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <dataName>cueFile009641</dataName>
   <name>
     <id>9641</id>
     <str>music9641</str>
-    <data />
+    <data></data>
   </name>
   <acbFile>
     <path>music9641.acb</path>
