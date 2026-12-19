@@ -1,8 +1,6 @@
 window.webTools=[
-  { title: "樱花动漫", href: "https://www.yinghua3.com/" },
-  { title: "Word 转 PDF", href: "https://www.pdfkz.com/word-to-pdf" },
   { title: "Music.xml 创建", href: "https://margrithm.girlsband.party/music-xml" },
-  { title: "UMIGURI 自制谱 ID 登记", href: "/id/" },
+  { title: "UMIGURI 自制谱 ID 登记", href: "https://docs.qq.com/sheet/DZExZcEhNWkJ5ZkZz?rtkey=c1056564b14a6d0298b06d76LRrdu1&tab=BB08J2" },
   { title: "cueFile 创建", href: "https://margrithm.girlsband.party/acb-create" },
   { title: "即梦 AI", href: "https://jimeng.jianying.com/ai-tool/home" },
   { title: "B站视频解析", href: "https://snapany.com/zh/bilibili" },
@@ -10,6 +8,8 @@ window.webTools=[
   { title: "Kimi", href: "https://www.kimi.com/" },
   { title: "学习工程", href: "https://www.ignoredone.space/index.php/learningproject/" },
   { title: "豆包", href: "https://www.doubao.com/chat/" },
+  { title: "樱花动漫", href: "https://www.yinghua3.com/" },
+  { title: "Word 转 PDF", href: "https://www.pdfkz.com/word-to-pdf" },
   { title: "TapNow", href: "https://app.tapnow.ai/home" },
   { title: "献丑", href: "https://xianchou.com/" },
   { title: "Happy Horses", href: "https://happyhorses.io/" },
@@ -22,4 +22,5 @@ window.webTools=[
   { title: "图片转矢量", href: "https://phototool.cn/img2vector/" },
   { title: "XMRth", href: "https://xmrth.lol/user" },
   { title: "Rhythm Archive", href: "https://rhythmarchive.github.io/" },
+  { title: "封面生成器", href: "https://rahoo.online/" },
 ];
