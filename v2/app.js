@@ -1,4 +1,4 @@
-const LEGACY = location.protocol === "file:" ? "../moortneli4-site" : "/legacy";
+const LEGACY = location.protocol === "file:" ? "../../../moortneli4-site-v2/legacy" : "/legacy";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const menus = [
@@ -10,14 +10,14 @@ const menus = [
 ];
 
 const playlist = [
-  { title: "大耳朵睦睦", cover: `${LEGACY}/歌单/大耳朵睦睦.jpg`, audio: `${LEGACY}/歌单/大耳朵睦睦.wav` },
-  { title: "噶", cover: `${LEGACY}/歌单/噶.jpg`, audio: `${LEGACY}/歌单/噶.wav` },
-  { title: "哆啦A梦", cover: `${LEGACY}/歌单/哆啦A梦.jpg`, audio: `${LEGACY}/歌单/哆啦A梦.wav` },
-  { title: "地狱", cover: `${LEGACY}/歌单/地狱.jpg`, audio: `${LEGACY}/歌单/地狱.wav` },
-  { title: "天上掉下个若叶睦", cover: `${LEGACY}/歌单/天上掉下个若叶睦.jpg`, audio: `${LEGACY}/歌单/天上掉下个若叶睦.wav` },
-  { title: "WA'HT -the f*ck。！-", cover: "./chart/jackets/11451.jpg", audio: `${LEGACY}/歌单/WAHT.wav` },
-  { title: "奶龍伝説", cover: "./chart/jackets/11452.jpg", audio: `${LEGACY}/歌单/奶龙传说.wav` },
-  { title: "The βetaverse", cover: "./chart/jackets/11453.jpg", audio: `${LEGACY}/歌单/betaverse.wav` },
+  { title: "大耳朵睦睦", cover: `../audio/大耳朵睦睦.jpg`, audio: `../audio/大耳朵睦睦.mp3` },
+  { title: "噶", cover: `../audio/噶.jpg`, audio: `../audio/噶.mp3` },
+  { title: "哆啦A梦", cover: `../audio/哆啦A梦.jpg`, audio: `../audio/哆啦A梦.mp3` },
+  { title: "地狱", cover: `../audio/地狱.jpg`, audio: `../audio/地狱.mp3` },
+  { title: "天上掉下个若叶睦", cover: `../audio/天上掉下个若叶睦.jpg`, audio: `../audio/天上掉下个若叶睦.mp3` },
+  { title: "WA'HT -the f*ck。！-", cover: "../../chart/jackets/11451.jpg", audio: `../audio/WAHT.mp3` },
+  { title: "奶龍伝説", cover: "../../chart/jackets/11452.jpg", audio: `../audio/奶龙传说.mp3` },
+  { title: "The βetaverse", cover: "../../chart/jackets/11453.jpg", audio: `../audio/betaverse.mp3` },
 ];
 
 const webTools = [
@@ -74,12 +74,12 @@ let query = "";
 
 const headerCuke = $("header-cuke");
 const headerCukeImg = headerCuke.querySelector("img");
-const HEADER_CUKES = [1, 2, 3, 4, 5].map((n) => `/collect/assets/cuke-${n}.svg?v=2`);
+const HEADER_CUKES = [1, 2, 3, 4, 5].map((n) => `./assets/cuke-${n}.svg?v=2`);
 const RARE_CUKES = [
-  "/legacy/人物素材/透明背景_1.png",
-  "/legacy/人物素材/透明背景_2.png",
-  "/legacy/人物素材/黑色背景已去除_透明.png",
-  "/legacy/人物素材/下载.png",
+  `${LEGACY}/人物素材/透明背景_1.png`,
+  `${LEGACY}/人物素材/透明背景_2.png`,
+  `${LEGACY}/人物素材/黑色背景已去除_透明.png`,
+  `${LEGACY}/人物素材/下载.png`,
 ];
 const BOOM_BITS = [
   ["-36px", "-30px", "28deg", "var(--sun)", "50%"],
@@ -234,6 +234,7 @@ function mountWelcomeLive2D() {
   const start = () => {
     const el = $("scene-l2d");
     if (!el) return;
+    if(location.protocol==="file:"){el.style.background="url(../guest.png) center bottom / contain no-repeat";return}
     if (typeof window.mountWelcomeLive2D === "function") {
       void window.mountWelcomeLive2D(el);
       return;
@@ -286,7 +287,7 @@ function showScene(index, opts = {}) {
       <div class="scene-stack">
         <div class="pair">
           <a class="pair-btn" href="/collect/">
-            <img src="/collect/assets/cuke-3.svg?v=2" alt="">
+            <img src="./assets/cuke-3.svg?v=2" alt="">
             <span>打开中二自制<br>工具收集站</span>
           </a>
           <a class="pair-btn" href="/chart/">
@@ -639,3 +640,5 @@ if (!reduceMotion) {
   setInterval(spawnCucumber, 2800);
   spawnCucumber();
 }
+
+

@@ -1,0 +1,48 @@
+footer .track{pointer-events:auto;gap:.35cqw;padding:.22cqw .5cqw .22cqw 1cqw}
+.track button,.vinyl button{color:inherit;cursor:pointer;font:inherit;background:none;border:0;padding:0}
+.track [data-open],.vinyl-strip,.vinyl-control,.vinyl label,.vinyl-timing,.vinyl-tracks button{display:flex;align-items:center}
+.track [data-open]{text-align:left;gap:.7cqw}
+.track strong{display:block;max-width:10.4cqw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.track [data-play]{width:3cqw;height:3cqw;background:#f6e8c515;border-radius:50%;font:800 1.3cqw Arial}
+.track button:hover{color:#cbefa9}
+.track button:focus-visible,.vinyl :focus-visible{outline:3px solid #e29c36;outline-offset:2px}
+dialog.vinyl{color:#271c2a;border:4px solid;border-radius:24px;padding:0;width:min(680px,94vw);max-height:92dvh;overscroll-behavior:contain;background:radial-gradient(#cba77c33 1px,transparent 1.5px) 0 0/8px 8px,#fff5e4;box-shadow:4px 8px #160f1d;font:700 15px/1.35 "Microsoft YaHei",sans-serif}
+.vinyl::backdrop{background:#10091bc2}
+.vinyl-strip{padding:12px 18px;gap:14px;background:#742038;color:#fff1cb;border-bottom:4px solid #271c2a}
+.vinyl h2,.vinyl h3,.vinyl p{margin:0}
+.vinyl h2{font-size:24px;transform:rotate(-2deg);text-shadow:2px 2px #271c2a}
+.vinyl-strip small{font:italic bold 12px Georgia;letter-spacing:.12em;color:#f9cf92}
+.vinyl [data-close]{font-size:24px;width:32px;height:32px;margin-left:auto}
+.vinyl-body{padding:24px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.vinyl-player{text-align:center;min-width:0}
+.vinyl-jacket{margin:6px auto 18px;position:relative;width:215px;max-width:94%;aspect-ratio:1.45}
+.vinyl-jacket img,.vinyl-disc{height:100%;aspect-ratio:1;position:absolute;top:0}
+.vinyl-jacket img{left:0;object-fit:cover;border:3px solid #1e1721;box-shadow:2px 4px #1e1721;transform:rotate(-5deg);border-radius:5px}
+.vinyl-disc{right:0;border-radius:50%;border:3px solid #241a24;background:radial-gradient(circle,#fff3ca 0 3%,#a33046 3% 28%,transparent 29%),conic-gradient(#13121966,#e9e9dc33,#13121966 24%,#13121966 48%,#e9e9dc33,#13121966 74%),repeating-radial-gradient(#12111a 0 2px,#3e3942 2px 3px)}
+.vinyl h3{font-size:19px;line-height:1.6}
+.vinyl p{font-size:13px;color:#80223b}
+.vinyl input{cursor:pointer;accent-color:#305a49;height:24px;min-width:0}
+.vinyl [data-seek]{width:100%;margin:8px 0 0;display:block}
+.vinyl-timing{justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums}
+.vinyl-control{justify-content:center;gap:16px;margin:7px auto 17px}
+.vinyl-control button{width:40px;height:40px;border:2px solid #271c2a;background:#fffefa;border-radius:50%;box-shadow:1px 3px #271c2a;font-size:12px}
+.vinyl-control [data-play]{width:53px;height:53px;font:900 19px Arial;background:#27483d;color:#fff5e3}
+.vinyl label{gap:8px;font-size:13px}
+.vinyl label input{flex:1}.vinyl output{width:40px;text-align:right}
+.vinyl-tracks{display:grid;gap:8px}
+.vinyl-tracks button{background:#fffdf6;border:2px solid #271c2a;border-radius:13px;box-shadow:1px 2px #271c2a;gap:12px;padding:7px 14px;text-align:left;min-height:40px}
+.vinyl-tracks em{color:#913550;font:italic 900 18px Georgia}
+.vinyl-tracks b{margin-left:auto}
+.vinyl-tracks button[aria-current=true]{background:#27483d;color:#fff6e6}
+.vinyl-tracks button[aria-current=true] em{color:#ffda96}
+.vinyl button:hover{filter:brightness(1.12)}
+.vinyl button:not([aria-current=true]):not([data-close]):not([data-play]):hover{background:#e5efd3}
+@media(max-width:600px){.vinyl-body{grid-template-columns:1fr;gap:12px;padding:16px}.vinyl-jacket{width:142px}.vinyl-strip small{display:none}.vinyl h2{font-size:21px}.vinyl-control{margin:4px auto 8px}}
+@media(prefers-reduced-motion:no-preference){
+ .vinyl[open]{animation:vinyl-show .29s cubic-bezier(.2,.85,.33,1.14)}
+ .vinyl-disc{animation:vinyl-spin 3s linear infinite paused}
+ .vinyl.spinning .vinyl-disc{animation-play-state:running}
+ .vinyl button:active{translate:0 2px}
+ @keyframes vinyl-spin{to{transform:rotate(360deg)}}
+ @keyframes vinyl-show{from{transform:translateY(15px) scale(.94);opacity:.25}}
+}

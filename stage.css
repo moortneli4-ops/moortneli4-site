@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;height:100dvh;background:#140f1b;color:#261929;font:900 16px "Microsoft YaHei",sans-serif}
+main{position:relative;width:min(100vw,177.778dvh);aspect-ratio:16/9;overflow:clip;container-type:inline-size;isolation:isolate;background:#272337}
+#set,.actors,.tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header,footer{position:absolute;left:2%;right:2%;display:flex;align-items:center;justify-content:space-between}
+header{top:2.8%}
+.brand,.money,.find,.track,.tags span{display:flex;align-items:center;gap:.58cqw;background:#fff7dd;border:.23cqw solid #241728;border-radius:2cqw;box-shadow:0 .27cqw #241728;padding:.45cqw 1.05cqw;font-size:1.38cqw;line-height:1.3;-webkit-text-stroke:0}
+.brand{transform:rotate(-3deg);border-radius:.55cqw;position:relative;padding-left:3.5cqw}
+.brand span{color:#8c263b}
+.brand img{position:absolute;width:4.6cqw;left:-.8cqw;transform:rotate(-9deg)}
+.money{padding:.3cqw .35cqw .3cqw .45cqw;gap:1.4cqw}
+.money img{width:2cqw}.money i{font:900 1.6cqw/1 Arial;width:1.9cqw;text-align:center;background:#b4d778;border:.16cqw solid;border-radius:100%}
+footer{bottom:3.4%;align-items:flex-end}.track,.find{color:#fff7db;border-color:#fff7db;background:#2c2134;box-shadow:0 .28cqw #100b18}
+.track{padding:.54cqw 1.25cqw;transform:rotate(-2deg);gap:.95cqw;font-size:1.17cqw}.track small{display:block;color:#f0c778;font:bold .65cqw Arial;letter-spacing:.12em}.track b{font-size:2cqw}.track i{font:bold 1.3cqw Arial}
+.find span{width:1.05cqw;height:1.05cqw;position:relative;border:.21cqw solid;border-radius:50%;margin-right:.35cqw}
+.find span:after{content:"";position:absolute;width:.6cqw;height:.23cqw;transform:rotate(45deg);background:currentColor;bottom:-.22cqw;right:-.48cqw}
+.deck{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;left:50%;bottom:-4.6cqw;margin-left:-5.9cqw;width:11.8cqw;height:15cqw;transform:translate(var(--x),var(--y)) rotate(var(--a));border:.26cqw solid #1f1523;border-radius:1cqw;background:#fff4d9;box-shadow:.2cqw .38cqw #130e1a,-.28cqw .1cqw .65cqw #12091788;padding:.36cqw}
+.art{position:relative;height:7.25cqw;border:.19cqw solid;border-radius:.55cqw;overflow:hidden;background:radial-gradient(#fff5d658 12%,transparent 14%) 0 0/.52cqw .52cqw,var(--paint)}
+.art svg{position:absolute;width:100%;height:100%;inset:0}
+.art small{position:absolute;top:.24cqw;left:.22cqw;font:italic 1000 1.22cqw Arial;color:#fff8de;background:#251c2a;padding:.08cqw .36cqw;border-radius:.32cqw}
+.card strong{display:block;text-align:center;font-size:1.42cqw;padding-top:.2cqw;-webkit-text-stroke:0}
+.card.on{bottom:-3.7cqw;outline:.24cqw solid #ffe485;box-shadow:0 0 1.4cqw #ffcf50ad;z-index:2}
+.card.on:after{content:"上演中";position:absolute;top:-1.1cqw;right:-.64cqw;color:#fff4da;background:#9f263c;border:.15cqw solid #fff6dc;font-size:.97cqw;transform:rotate(8deg);padding:.12cqw .68cqw;border-radius:.35cqw;box-shadow:0 .2cqw #261929}
+.stamp{position:absolute;right:.33cqw;bottom:.6cqw;transform:rotate(-15deg);border:.22cqw double #992539;color:#992539;background:#fff3deea;font-size:1.18cqw;padding:.05cqw .35cqw}
+
+
+#set{pointer-events:auto;touch-action:none;cursor:grab}#set:active{cursor:grabbing}
+header,footer{pointer-events:none}
+nav{position:absolute;right:2%;top:10.7%;display:flex;gap:.38cqw}
+nav button{background:#17141fe3;color:#fff5dd;font:700 1.02cqw "Microsoft YaHei";border:.1cqw solid #d6ceb58c;border-radius:1.3cqw;padding:.37cqw .9cqw;cursor:pointer}
+nav button:hover,nav button:focus-visible{background:#335249;border-color:white}
+.extra,#tips,.inspecting header,.inspecting footer,.inspecting .deck{display:none}
+.inspecting nav{top:3%}
+.inspecting .extra,.inspecting #tips{display:block}
+#tips{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);pointer-events:none;padding:.45cqw 1.5cqw;background:#100e19d9;color:#f2e4ca;font:600 1cqw "Microsoft YaHei";border-radius:3cqw;white-space:nowrap}
+.brand,.money,.track,.find{background:#1b1922ed;color:#fff5dc;border-color:#d3c6ac;border-width:.13cqw;box-shadow:0 .18cqw .3cqw #0c0813aa}
+.brand span,.track small{color:#c0ddba}.money i{color:#193329}
+.card{background:#eae1d0;box-shadow:.2cqw .2cqw .5cqw #100d17bb;filter:none}
+.card.on{outline:.2cqw solid #d4e2b6;box-shadow:0 0 1cqw #85bdab88;filter:none}
+
+
+main:not(.inspecting)::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,transparent 40%,#0e03151a 68%,#0803118a 103%)}
+#set{z-index:-1}
+.deck{transform-origin:center bottom;transform:scale(.945)}
+@media(max-width:800px){nav button{font-size:1.6cqw;padding:.55cqw 1cqw}#tips{font-size:1.5cqw}}
+.card strong{font-size:1.33cqw;white-space:nowrap}
+.card:nth-child(2) strong,.card:nth-child(3) strong{font-size:1.26cqw}
+main[data-act="4"] .card.on::after{content:"参观中";background:#51424a}
+
