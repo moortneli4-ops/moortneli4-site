@@ -1,4 +1,4 @@
-﻿const groupsEl = document.getElementById("groups");
+const groupsEl = document.getElementById("groups");
 const packList = document.getElementById("pack-list");
 const packEmpty = document.getElementById("pack-empty");
 const packCount = document.getElementById("pack-count");
@@ -154,6 +154,7 @@ function snapshot() {
 }
 
 function animateMoves() {
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   for (const el of groupsEl.querySelectorAll("[data-song]")) {
     const before = rects.get(el.dataset.song);
     if (!before) continue;
@@ -182,8 +183,8 @@ function allPacked(list) {
 
 function flyFrom(el, delay = 0) {
   const img = el && el.querySelector("img");
-  if (!img) return;
-  const from = el.getBoundingClientRect();
+  if (!img || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const from = img.getBoundingClientRect();
   const tab = document.getElementById("drawer-tab").getBoundingClientRect();
   const ghost = document.createElement("img");
   ghost.className = "fly-jacket";
@@ -244,13 +245,13 @@ function cardHtml(songIndex) {
   const jacket = chart.jacket
     ? `<img src="${esc(chart.jacket)}" alt="">`
     : `<span class="jacket-fallback">无图</span>`;
-  const bits = [chart.artist, chart.id, chart.released, chart.note].filter(Boolean);
+  const bits = [chart.artist, chart.id, chart.released?.replaceAll("-", "‑"), chart.note].filter(Boolean);
   const flip = song.versions.length > 1
     ? `<button type="button" class="flip-btn" data-flip="${songIndex}" title="切换版本（${index + 1}/${song.versions.length}）" aria-label="切换版本">
          <b>${index + 1}</b><em>/${song.versions.length}</em><i>⇄</i>
        </button>`
     : "";
-  return `<div class="card ${esc(cls)}${inn ? " is-in" : ""}${playable(chart) ? "" : " is-missing"}" data-song="${songIndex}" data-id="${chart.id}" tabindex="0" role="button" aria-label="${esc(chart.title)} ${esc(cls)}">
+  return `<div class="card ${esc(cls)}${inn ? " is-in" : ""}${playable(chart) ? "" : " is-missing"}" data-song="${songIndex}" data-id="${chart.id}" tabindex="0" role="button" aria-pressed="${inn}" aria-label="${esc(chart.title)} ${esc(cls)}">
     <div class="card-face">
       ${flip}
       ${jacket}
@@ -286,13 +287,14 @@ async function flipVersion(songIndex) {
   if (!song || song.versions.length < 2) return;
   const el = groupsEl.querySelector(`[data-song="${songIndex}"]`);
   if (el) {
-    el.classList.add("is-flipping");
-    await wait(170);
+    if (el.classList.contains("is-flipping")) return; el.classList.add("is-flipping");
+    if(!matchMedia("(prefers-reduced-motion:reduce)").matches)await wait(170);
   }
   active.set(songIndex, (activeIndex(songIndex) + 1) % song.versions.length);
   render();
   const fresh = groupsEl.querySelector(`[data-song="${songIndex}"]`);
   if (fresh) {
+    fresh.querySelector(".flip-btn")?.focus({preventScroll:true});
     fresh.classList.add("is-flipping-back");
     window.setTimeout(() => fresh.classList.remove("is-flipping-back"), 260);
   }
@@ -329,10 +331,14 @@ groupsEl.addEventListener("click", (event) => {
   }
   savePick();
   render({ animate: false });
+  const fresh=groupsEl.querySelector('[data-id="'+chart.id+'"]');
+  fresh?.focus({preventScroll:true});
+  window.stageFX?.pop(fresh?.querySelector(".flag"));
+  window.stageFX?.pop(document.querySelector("#drawer-tab"),320);
 });
 
 groupsEl.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
+  if (event.target.closest("button")) return; if (event.key !== "Enter" && event.key !== " ") return;
   const card = event.target.closest("[data-song]");
   if (!card) return;
   event.preventDefault();
@@ -347,14 +353,21 @@ packAllBtn.addEventListener("click", () => {
 packList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-drop]");
   if (!button) return;
-  picked.delete(Number(button.dataset.drop));
+  const pos = [...packList.querySelectorAll("button")].indexOf(button); picked.delete(Number(button.dataset.drop));
   savePick();
   render({ animate: false });
+  (packList.querySelectorAll('button')[Math.min(pos,picked.size-1)] || document.querySelector('#close')).focus();
 });
 
+document.querySelector('#close').onclick=()=>setDrawer(false);
 function setDrawer(open) {
   drawer.classList.toggle("is-open", open);
   shade.classList.toggle("is-on", open);
+  document.querySelector(".drawer-panel").inert=!open;
+  document.querySelector("#drawer-tab").ariaExpanded=String(open);
+  document.querySelector(open?"#close":"#drawer-tab").focus({preventScroll:true});
+  document.querySelectorAll(".bill,.toolbar,main").forEach(el=>el.inert=open);
+  if(open)window.stageFX?.tail(downloadBtn);
 }
 
 document.getElementById("drawer-tab").addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));

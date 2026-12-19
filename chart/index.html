@@ -1,24 +1,20 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>个人自制谱</title>
-  <link rel="icon" href="../collect/assets/logo.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./scores.css?v=5">
-</head>
+  <link rel="icon" href="../collect/marks/logo.ico">
+
+
+
+  <link rel="stylesheet" href="./scores.css?v=3-20261219">
+<link rel="stylesheet" href="../shared/stage.css?v=3-20261219">
+<link rel="stylesheet" href="theme.css?v=3-20261219">
+<link rel="stylesheet" href="../shared/motion.css?v=3-20261219"></head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <header class="top">
-    <a class="mark" href="/collect/"><img src="../collect/assets/logo.ico" alt="整理站"></a>
-    <div>
-      <strong>个人自制谱</strong>
-      <em>点一首加入打包；右上角 ⇄ 切换同一首歌的版本</em>
-    </div>
-  </header>
+  <header class="bill"><a class="back" href="../collect/index.html">◀ 返回</a><div class="play"><img src="../collect/cuke.svg" alt="">个人自制谱</div><span class="act">SCORE PACK</span></header>
   <div class="toolbar">
     <label class="sort-pick">排序
       <select id="sort" aria-label="排序">
@@ -28,21 +24,21 @@
         <option value="plus">18+</option>
       </select>
     </label>
-    <button id="pack-all" type="button">全部打包</button>
+    <button id="pack-all" type="button">全部打包</button><small>点卡片选谱，⇄ 切换版本。整类只选当前版本，全部含所有版本。打开打包列表下载。</small>
   </div>
   <div id="shade"></div>
   <main id="groups"></main>
   <aside id="drawer" aria-label="打包列表">
     <button id="drawer-tab" type="button">打包列表 <b id="pack-count">0</b></button>
-    <div class="drawer-panel">
-      <h2>打包列表</h2>
+    <div class="drawer-panel" inert>
+      <button id="close" aria-label="关闭列表">×</button><h2>打包列表</h2>
       <ul id="pack-list"></ul>
       <p id="pack-empty">还没有选。</p>
       <button id="download" type="button" disabled>下载谱包</button>
-      <p id="pack-msg"></p>
+      <p id="pack-msg" role="status"></p>
     </div>
   </aside>
-  <script src="./jszip.min.js?v=1"></script>
-  <script src="./scores.js?v=7"></script>
-</body>
+  <script src="./jszip.min.js?v=3-20261219"></script>
+  <script src="./scores.js?v=3-20261219"></script>
+<script src="../shared/motion.js?v=3-20261219"></script><script src="cues.js?v=3-20261219"></script></body>
 </html>

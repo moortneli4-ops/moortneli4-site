@@ -1,0 +1,6 @@
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body :is(button,.back):not(:disabled):hover{translate:0 -2px;filter:brightness(1.07)}
+ body :is(button,.back){transition:translate .13s,filter .13s}
+ body button:not(:disabled):active{translate:0 2px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

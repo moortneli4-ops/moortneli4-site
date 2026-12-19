@@ -4,30 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>官谱便捷查询</title>
-  <link rel="icon" href="../collect/assets/logo.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./songs.css?v=4">
-</head>
+  <link rel="icon" href="../collect/marks/logo.ico">
+
+
+
+  <link rel="stylesheet" href="./songs.css?v=3-20261219">
+<link rel="stylesheet" href="../shared/stage.css?v=3-20261219">
+<link rel="stylesheet" href="theme.css?v=3-20261219">
+<link rel="stylesheet" href="../shared/motion.css?v=3-20261219"></head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <header class="top">
-    <a class="mark" href="/collect/"><img class="logo" src="../collect/assets/logo.ico" alt="整理站"></a>
-    <div class="brand">
-      <strong>官谱便捷查询</strong>
-      <em>songs.tools.moortneli4.top</em>
-    </div>
-    <form class="find" role="search">
-      <input id="q" type="search" placeholder="歌名" autocomplete="off" aria-label="搜索歌名">
-    </form>
-  </header>
+  <header class="bill"><a class="back" href="../collect/index.html">◀ 返回</a><div class="play"><img src="../collect/cuke.svg" alt="">官谱便捷查询</div><span class="act">TRACK LIST</span><form class="find" role="search">
+      <input id="q" type="search" placeholder="搜索歌名、假名或罗马音" autocomplete="off" aria-label="搜索歌名">
+    </form></header>
 
   <main>
     <p id="boot" class="boot">载入中...</p>
     <div id="app" hidden>
-      <div id="filters" class="filters" aria-label="筛选">
-        <div class="line"><span>曲风</span><div class="row" id="genres"></div></div>
+      <button id="fold" aria-expanded="false" aria-controls="filters">♫ 展开筛选</button><div id="filters" class="filters" aria-label="筛选">
+        <div class="cap">♫  选曲条件 <small>可多选</small></div><div class="line"><span>曲风</span><div class="row" id="genres"></div></div>
         <div class="line"><span>难度</span><div class="row diffs" id="diffs"></div></div>
         <div class="line"><span>等级</span><div class="row" id="levels"></div></div>
         <div class="line"><span>BPM</span><div class="row bpm-range">
@@ -38,16 +33,17 @@
         <div class="line" id="attr-line" hidden><span>属性</span><div class="row" id="attrs"></div></div>
         <label class="tick"><input id="removed" type="checkbox"> 含下架</label>
       </div>
-      <div class="summary">
+      <section class="tracks"><div class="summary"><span>点曲名看详情 · 点标签筛选</span>
         <p id="count" aria-live="polite"></p>
         <button id="clear" type="button" hidden>清空</button>
       </div>
       <div id="list"></div>
       <button id="more" type="button" hidden>再往下看</button>
-      <p id="empty" class="empty" hidden>没有。</p>
+      <p id="empty" class="empty" hidden>没有匹配的曲目，试试放宽条件。</p></section>
     </div>
     <p id="error" class="boot" hidden>没载上。 <button id="retry" type="button">再试一次</button></p>
   </main>
-  <script src="./songs.js?v=7"></script>
-</body>
+
+  <script src="./songs.js?v=3-20261219"></script>
+<script src="../shared/motion.js?v=3-20261219"></script><script src="cues.js?v=3-20261219"></script></body>
 </html>

@@ -393,6 +393,7 @@ function applyScreen() {
   document.getElementById("page-zones").hidden = screen !== "zones";
   document.querySelectorAll(".pages button").forEach((button) => {
     button.classList.toggle("is-on", button.dataset.page === screen);
+    button.setAttribute("aria-pressed",String(button.dataset.page===screen));
   });
 }
 
@@ -487,7 +488,7 @@ function renderTable() {
         <td>${row.count} ${row.kind === "空置" ? "个" : "首"}</td>
       </tr>`;
     }
-    return `<tr data-id="${row.id}">
+    return `<tr tabindex="0" data-id="${row.id}">
       <td class="num">${row.id}</td>
       <td><span class="pill ${tone(row.status)}">${esc(row.status || "空置")}</span></td>
       <td>${esc(row.title || "")}</td>
@@ -935,6 +936,7 @@ async function takeClash(index, side) {
 
 document.querySelector(".find").addEventListener("submit", (event) => event.preventDefault());
 q.addEventListener("input", () => {
+  window.scrollTo(0,0);
   screen = "list";
   zoneLock = null;
   render();
@@ -992,7 +994,7 @@ rowsEl.addEventListener("click", (event) => {
   zoneLock = null;
   fillForm(byId.get(Number(row.dataset.id)));
   render();
-  document.getElementById("entry").scrollIntoView({ block: "nearest" });
+  window.scrollTo(0,0);
 });
 document.getElementById("f-id").addEventListener("invalid", (event) => {
   event.preventDefault();

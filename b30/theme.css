@@ -1,0 +1,19 @@
+.bill{z-index:3}
+main{max-width:1640px;margin:auto}
+.drop{border:var(--line);background:var(--velvet);box-shadow:3px 5px var(--ink);border-radius:24px;min-height:136px}
+.drop:before{content:"";position:absolute;inset:8px;border:2px dashed #ffdc8d;border-radius:16px}
+.drop p{font:1000 25px "Microsoft YaHei";background:url(../collect/slice.svg) 15px center/51px no-repeat var(--milk);border:var(--line);border-radius:20px;box-shadow:4px 5px var(--ink);padding:9px 22px 9px 78px;transform:rotate(-1deg)}
+.drop small{display:block;font-size:14px;color:var(--wine)}.drop input{width:100%;height:100%}.drop:focus-within{outline:4px solid #3863ab}
+.sheets{margin:22px 0 14px;background:transparent;gap:7px}
+.sheet-tab,.sheet-add{background:var(--gold);border-radius:15px 15px 0 0;font:inherit}
+.sheet-tab.is-on{background:var(--ink);color:#e5f4ad}
+.summary,.row,.modal-card,.stage{border:var(--line);border-radius:20px;box-shadow:3px 4px var(--ink);background:var(--milk)}
+.summary{gap:10px;padding:15px;margin-bottom:20px}
+.summary button,.filters button,.modal-actions button,.row button.diff{font:inherit;font-size:14px;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:12px;padding:6px 10px}
+.summary button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--ink);color:#e5f4ad;box-shadow:0 2px var(--ink)}
+#add-score{background:var(--gold)}#export-sheet{background:var(--sage)}
+.summary label,.filter-label{font:inherit}
+body main input{border-radius:10px;font:inherit;min-width:0}
+.ledger,.row,.work>*{min-width:0}#list{gap:15px}
+@media(max-width:700px){.drop{min-height:114px}.drop p{font-size:18px;padding:8px 7px 8px 42px;background-size:30px;background-position:6px center}.drop small{font-size:11px}.summary{padding:9px;gap:7px}.summary button,.filters button{font-size:13px;padding:6px}.summary label{font-size:13px}.summary input{width:115px}.row{grid-template-columns:27px 50px minmax(0,1fr) auto;padding:7px;gap:6px}.row img{max-width:100%}.row input{max-width:100%}.filters{gap:6px}}
+.break{display:none}.thumb:not([src]){background:url(../collect/slice.svg) center/62% no-repeat #faf2d8;color:transparent;border-radius:12px}.empty-list{border-radius:16px}.summary:has(+.filters~.work #list:empty) button[id^=export]{background:#ece5d7}@media(max-width:700px){.break{display:block;flex-basis:100%;height:0}.filter-label{font:inherit;font-size:13px}}

@@ -4,24 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>自制谱 ID 登记</title>
-  <link rel="icon" href="../collect/assets/logo.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./id.css?v=13">
-</head>
+  <link rel="icon" href="../collect/marks/logo.ico">
+
+
+
+  <link rel="stylesheet" href="./id.css?v=3-20261219">
+<link rel="stylesheet" href="../shared/stage.css?v=3-20261219">
+<link rel="stylesheet" href="theme.css?v=3-20261219">
+<link rel="stylesheet" href="../shared/motion.css?v=3-20261219"></head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <header class="top">
-    <a class="mark" href="/collect/"><img class="logo" src="../collect/assets/logo.ico" alt="整理站"></a>
-    <div class="brand">
-      <strong>自制谱 ID 登记</strong>
-      <em>id.tools.moortneli4.top</em>
-    </div>
-    <form class="find" role="search">
+  <header class="bill"><a class="back" href="../collect/index.html">◀ 返回</a><div class="play"><img src="../collect/cuke.svg" alt="">自制谱 ID 登记</div><span class="act">ID BOOK</span><form class="find" role="search">
       <input id="q" type="search" placeholder="搜 ID、曲名、谱师、说明..." autocomplete="off" aria-label="搜索登记">
-    </form>
-  </header>
+    </form></header>
 
   <div id="boot" class="boot">载入中...</div>
   <div id="app" hidden>
@@ -30,7 +25,7 @@
       <button type="button" data-page="import">快速登记</button>
       <button type="button" data-page="list" class="is-on">总览列表</button>
       <button type="button" data-page="zones">预选分区</button>
-    </nav>
+    <small>点编号行填入登记表</small></nav>
 
     <section id="page-list" class="sheet">
       <div class="toolbar">
@@ -119,9 +114,9 @@
       <div id="zones"></div>
     </section>
   </div>
-  <script src="./config.js?v=1"></script>
-  <script src="./registry-core.js?v=2"></script>
-  <script src="./readers.js?v=2"></script>
-  <script src="./id.js?v=19"></script>
-</body>
+  <script src="./config.js?v=3-20261219"></script>
+  <script src="./registry-core.js?v=3-20261219"></script>
+  <script src="./readers.js?v=3-20261219"></script>
+  <script src="./id.js?v=3-20261219"></script>
+<script src="../shared/motion.js?v=3-20261219"></script><script src="cues.js?v=3-20261219"></script></body>
 </html>

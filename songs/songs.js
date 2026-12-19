@@ -65,6 +65,18 @@ function parseWe(raw) {
   return { kanji: match[1], star: match[2], label: text };
 }
 
+// Some catalog rows store chart constants instead of the displayed grade.
+function withDisplayLevels(song) {
+  if (isWe(song) || !song.levels) return song;
+  const levels = { ...song.levels };
+  for (const [key, value] of Object.entries(levels)) {
+    const text = String(value ?? "").trim();
+    levels[key] = text.replace(/^(\d+)\.(\d)\d*$/, (_, n, digit) =>
+      n + (Number(digit) >= 5 ? "+" : ""));
+  }
+  return { ...song, levels };
+}
+
 function levelValue(text) {
   const match = String(text).match(/(\d+(?:\.\d+)?)(\+)?/);
   if (!match) return 0;
@@ -326,6 +338,8 @@ function dirty() {
 }
 
 function renderList() {
+  const n=state.genre.size+state.diff.size+state.level.size+state.attr.size+Number(state.removed)+Number(state.bpmMin!=null||state.bpmMax!=null);
+  document.querySelector("#fold").dataset.n=n?'已选 '+n+' 项':'曲风 / 难度 / 等级 / BPM';
   const rows = visibleSongs();
   const slice = rows.slice(0, limit);
   const more = document.getElementById("more");
@@ -348,6 +362,8 @@ function render() {
 document.querySelector(".find").addEventListener("submit", (event) => event.preventDefault());
 q.addEventListener("input", () => {
   state.q = q.value;
+  if(fold.ariaExpanded==="true") fold.click();
+  window.scrollTo(0,0);
   limit = 100;
   renderList();
 });
@@ -451,8 +467,16 @@ list.addEventListener("click", (event) => {
   if (openIds.has(key)) openIds.delete(key);
   else openIds.add(key);
   renderList();
+  const current=Array.from(list.querySelectorAll(".title")).find(b=>b.dataset.open+ b.dataset.kind===key);
+  current?.focus({preventScroll:true});
+  window.stageFX?.tail(current?.closest(".song").querySelector(".more"));
 });
-
+const fold=document.querySelector("#fold");
+fold.onclick=()=>{
+  fold.ariaExpanded=String(fold.ariaExpanded!=="true");
+  fold.textContent=fold.ariaExpanded==="true"?"♫ 收起筛选":"♫ 展开筛选";
+  if(fold.ariaExpanded==="true")window.stageFX?.slide(document.querySelector("#filters"),-.35)
+};
 async function load() {
   boot.hidden = false;
   app.hidden = true;
@@ -461,7 +485,7 @@ async function load() {
     const response = await fetch("./songs.json", { cache: "no-store" });
     if (!response.ok) throw new Error(String(response.status));
     const data = await response.json();
-    songs = Array.isArray(data.songs) ? data.songs : [];
+    songs = Array.isArray(data.songs) ? data.songs.map(withDisplayLevels) : [];
     boot.hidden = true;
     app.hidden = false;
     render();

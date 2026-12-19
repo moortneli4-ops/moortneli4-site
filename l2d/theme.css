@@ -1,0 +1,9 @@
+.room .top,.room .sheet-head{background:var(--velvet);color:white;border-bottom:4px solid var(--ink);box-shadow:inset 0 -3px var(--gold)}
+.room .back,.room .now,.room .sheet-head button,.room .cue,.room .stop,.room .paints button{color:var(--ink);background:var(--milk);border:var(--line);border-radius:16px;box-shadow:1px 3px var(--ink);font:700 15px "Microsoft YaHei"}
+.room .back{padding:7px 12px;text-decoration:none}.room .now{padding:6px 10px;background:var(--gold)}
+.room .title{padding-left:58px;background:url(../collect/cuke.svg) left center/54px no-repeat;transform:rotate(-2deg)}
+.room h1,.room h2{font-weight:1000;text-shadow:2px 3px var(--ink)}.room .kicker{color:#e1f89a}
+.room .sheet{background:var(--dots),#fff5e1}
+.room .cue.is-on,.room .paints button.is-on{background:var(--ink);color:#e3f7b4;box-shadow:0 3px var(--gold)}
+.room .stop{background:#ef9989}.room .switch input,.room .slider input{accent-color:var(--wine)}
+@media(max-width:800px){.room .title{padding-left:0;background:none}.room .back,.room .now{font-size:12px;padding:5px}.room .top{gap:6px}.room h1{font-size:19px}}

@@ -9,7 +9,7 @@ const MERGE_PREFIX = "合并分数列表";
 const JACKET_SOURCES = [
   (id) => "https://assets2.lxns.net/chunithm/jacket/" + id + ".png?imageMogr2/thumbnail/64x64/format/webp/quality/30",
   (id) => "https://chunithm.beerpsi.cc/assets/jackets/" + id + ".png",
-  (id) => "../chart/jackets/" + id + ".jpg",
+  (id) => [11451,11452,11453,9588,9589,9600,9603,9604,9605,9606,9617,9636,9641,9642,9876,9966,9971,9978].includes(Number(id)) ? "../chart/jackets/" + id + ".jpg" : "",
 ];
 
 const drop = document.getElementById("drop");

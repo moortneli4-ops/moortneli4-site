@@ -1,0 +1,62 @@
+/* Layout transforms stay on the art. Entrance uses individual translate / scale. */
+.cucumber{padding:0;line-height:0;display:grid;place-items:center}
+.cucumber img{display:block;width:100%;max-height:inherit}
+.doll{width:100%;padding:0;display:block;isolation:isolate}
+.doll img{pointer-events:none}
+.doll img.look{visibility:hidden}
+.doll.respond img.look{visibility:visible}
+.doll.respond img:not(.look){visibility:hidden}
+.doll .bubble{white-space:nowrap;transform-origin:25% 100%}
+.doll:hover{filter:none}
+.spark{pointer-events:none}
+.ticket,.owner,nav button,.return,.cucumber,.doll,.x,#clear{touch-action:manipulation}
+.ticket:focus-visible{border-radius:18px;outline:4px solid #842235}
+nav button:focus-visible,.owner:focus-visible,.doll:focus-visible{outline-color:#ffcf4d}
+.ticket .slip i{display:inline-block}
+.pop-slice{position:fixed;pointer-events:none;width:26px;z-index:5}
+dialog::backdrop{background:rgba(28,20,32,.6)}
+@media(min-width:721px){
+ .doll{pointer-events:auto}
+ /* Extend the left edge past the full travel of the tab, including press
+    and overshoot. Keep the visible label and rotation pivot in place. */
+ aside{--bleed:calc(32px + max(0px, 52vw - 956.8px))}
+ nav button,.owner{
+  margin-left:calc(-6px - var(--bleed));
+  padding-left:calc(2vw + var(--bleed));
+  transform-origin:calc(50% + var(--bleed) / 2) 50%;
+ }
+ nav .on{width:calc(100% + 18px + var(--bleed))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cucumber img{transform-origin:18% 80%;animation:nod 6.5s 1s infinite}
+ .spark{animation:glint 3.4s infinite}
+ .tiny{animation-delay:-1.7s}
+ .ticket .slip,.ticket .face,.prop,.slip i,nav button,.owner,.return,.ticket,.x,#clear,.doll{transition:transform .16s cubic-bezier(.18,.88,.34,1.36),scale .14s ease,translate .16s ease,rotate .18s ease}
+ .ticket:active,.owner:active,nav button:active,.return:active,#clear:active,.x:active{scale:.965;transition-duration:.045s}
+ .ticket:focus-visible .prop{rotate:7deg}
+ #list:not(.plugins) .ticket:focus-visible .slip{transform:translate(5px,4px) skew(-3deg)}
+ .plugins .ticket:focus-visible{translate:0 -4px}
+ dialog[open]::backdrop{animation:dim .16s ease-out}
+ dialog.closing::backdrop{animation:dim .11s ease-in reverse both}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #list:not(.plugins) .ticket:hover .slip{transform:translate(6px,4px) skew(-3deg)}
+ #list:not(.plugins) .ticket:hover .face{transform:translateY(-2px) skew(-3deg)}
+ .ticket:hover .prop{rotate:8deg;scale:1.075}
+ .ticket:hover .slip i{translate:3px 0}
+ .ticket[download]:hover .slip i{translate:0 3px}
+ .ticket[target]:hover .slip i{translate:2px -2px}
+ .plugins .ticket:hover{translate:0 -4px;rotate:-.75deg}
+ .owner:hover,.return:hover{translate:2px -2px}
+ .x:hover{rotate:12deg}
+}
+@media(min-width:721px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ nav button:hover:not(.on){transform:translateX(6px)}
+}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+@keyframes glint{0%,24%,100%{scale:1;rotate:0deg}9%{scale:.7;rotate:-12deg}15%{scale:1.17;rotate:6deg}}
+@keyframes nod{0%,75%,100%{rotate:0deg}80%,90%{rotate:-7deg}84%,95%{rotate:3deg}}
+
+@media(max-width:720px){
+ button.doll{width:66px;pointer-events:auto}
+}
