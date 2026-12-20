@@ -136,7 +136,10 @@ function bind() {
   });
   stage.addEventListener("pointerdown", (event) => {
     if (event.target !== stage && event.target !== app?.canvas) return;
-    if (!clip) play("jump");
+    if (!clip) {
+      play("jump");
+      window.stageSound?.cue("pat2");
+    }
   });
   retry.addEventListener("click", () => location.reload());
   window.addEventListener("resize", fit);

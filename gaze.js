@@ -17,10 +17,15 @@ window.mountGaze=async function(T,renderer,face){
   const o=new T.Mesh(geo,new T.MeshBasicMaterial({map:atlas,transparent:true,depthTest:false,side:T.DoubleSide}));
   o.frustumCulled=false;o.material.forceSinglePass=true;scene.add(o);return o
  });
- let lastX,lastY;
+ let lastX,lastY,lastPat=0;
+ const stand=face.parent.parent;
  function update(x,y){
-  if(Math.abs(lastX-x)<.003&&Math.abs(lastY-y)<.003)return;
-  lastX=x;lastY=y;
+  const t=stand.userData.pat||0;
+  if(t===lastPat&&Math.abs(lastX-x)<.003&&Math.abs(lastY-y)<.003)return;
+  lastX=x;lastY=y;lastPat=t;
+  const envelope=(1-t)**2;
+  params.values[params.ids.indexOf('Param3')]=.85*Math.sin(t*15)*envelope;
+  params.values[params.ids.indexOf('Param4')]=.54*Math.sin(t*12)*envelope;
   for(const [key,value] of Object.entries({ParamEyeBallX:-x,ParamEyeBallY:y,ParamAngleX:-23*x,ParamAngleY:22*y})){
    params.values[params.ids.indexOf(key)]=value
   }

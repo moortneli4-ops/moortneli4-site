@@ -1,8 +1,11 @@
-window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,draw,request,titleFace,makeTitle,medallion})=>{
+window.runShow=({lens,ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,draw,request,titleFace,makeTitle,medallion})=>{
  const {T}=kit,$=s=>document.querySelector(s),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const {gramophone,drum,ticket,vinyl}=instruments;
  const names=['欢迎光临','中二自制相关','实用工具收藏','与睦头尬聊','关于我','创作之城'];
  const cards=[...document.querySelectorAll('.card')],secret=$('#secret'),speech=$('#speech');
+ const sound=window.stageSound;
+ const fxButton=document.querySelector('[data-fx]');
+ fxButton.onclick=()=>sound.toggle(fxButton);
  const drape=buildDrape(kit),panel=$('#panel'),content=panel.querySelector('section');
  const read=k=>{try{return Number(localStorage.getItem(k))||0}catch{return 0}};
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -16,9 +19,16 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
  const permanent={obj:gramophone,label:'唱片机 · 播放 / 暂停',action:'gram'};
  for(const rows of acts)for(const item of rows)item.home=item.obj.position.clone();
  const paths={collect:'中二自制工具收集站',chart:'个人自制谱下载',songs:'官谱便捷查询',id:'自制谱 ID 登记',b30:'B30 识图查分',chara:'自定义角色裁切',l2d:'若叶睦 Live2D 剧场',CreationCity:'创作之城'};
- const local=location.protocol==='file:',url=k=>['chara','CreationCity'].includes(k)?'https://moortneli4.top/'+k+'/':k==='l2d'&&local?'https://moortneli4.top/l2d/':'../'+k+'/index.html';
+ const local=location.protocol==='file:',url=k=>['chara','CreationCity'].includes(k)?'https://moortneli4.top/'+k+'/':k==='l2d'&&local?'https://moortneli4.top/l2d/':'./'+k+'/index.html';
  const sites=keys=>keys.map(k=>[paths[k],url(k)]);
+ let selected=null;
+ window.addEventListener('resize',()=>lens.place(panel));
+ panel.addEventListener('close',()=>{if(!panel.open){sound.cue(panel.classList.contains('beside')?'return':'close');panel.classList.remove('beside');lens.home()}});
  function open(title,items,description='',search=false){
+  const nearby=lens.can(selected);
+  panel.classList.toggle('beside',nearby);
+  if(nearby){sound.cue('near',selected.x>50?.32:-.32);lens.zoom(selected);lens.place(panel);mark(null);speech.hidden=true}
+  else lens.home();
   panel.querySelector('h2').textContent=title;content.replaceChildren();
   if(description){const p=document.createElement('p');p.textContent=description;content.append(p)}
   let field;
@@ -37,7 +47,7 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
    field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)links.find(n=>!n.hidden)?.click()}
   }
   panel.showModal();panel.scrollTop=0;field?.focus();
-  if(!reduced.matches)panel.animate([{scale:'.88',opacity:0},{scale:'1.03',offset:.72},{scale:'1',opacity:1}],240)
+  if(nearby&&!reduced.matches)panel.animate([{opacity:0},{opacity:0,offset:.42},{opacity:1}],490);else if(!reduced.matches)panel.animate([{scale:'.88',opacity:0},{scale:'1.03',offset:.72},{scale:'1',opacity:1}],240)
  }
  $('#dismiss').onclick=()=>panel.close();
  panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}};
@@ -58,16 +68,28 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
  }
  const slips=['大吉。今天的黄瓜比昨天圆。','小吉。下一张谱不写纵连。','签纸背后画着一盒旧磁带。','宜摸鱼，忌改定数。','今天，也没有练吉他。','上上签。刚才那把算热身。'];
  let slip=Math.floor(Math.random()*slips.length);
+ let pats=0,lastPat=0;
  function trigger(item){
-  if(!item||busy||main.classList.contains('inspecting'))return;
+  if(!item){pats=0;return}
+  if(busy||main.classList.contains('inspecting'))return;
+  selected=item;queueMicrotask(()=>selected=null);
   const {action:a,x,y}=item;
+  const now=performance.now();
+  pats=a==='guest'?(now-lastPat<=750?pats+1:1):0;
+  lastPat=now;
+  sound.cue(a==='guest'?'pat'+pats:a,(x-50)/100);
   switch(a){
    case 'host':say(['欢迎光临。谱呢？','我没有在台上发呆。','灯光师，别照黄瓜了。','试试那边的抽签机。'][beats++%4],x+6,y+1);break;
    case 'record':window.vinyl.shuffle();break;
    case 'gram':window.vinyl.toggle();return;
    case 'slap':say('啪！ × '+(++slaps)+'　拍了不算分。',x,y,980);break;
    case 'draw':break;
-   case 'guest':open('若叶睦 Live2D 剧场',sites(['l2d']),'今晚的特别来宾。进入独立舞台可以切换动作和背景。');return;
+   case 'guest':
+    if(pats===3){
+     pats=0;
+     open('若叶睦 Live2D 剧场',[['进入巨钢的大门',url('l2d')]],'今晚的特别来宾。进入独立舞台可以切换动作和背景。')
+    }
+    break;
    case 'chart':case 'collect':open(item.label,sites([a]));break;
    case 'songs':open(item.label,sites(['songs','id']));break;
    case 'chara':open(item.label,directory);return;
@@ -90,7 +112,7 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
  }
  const ray=new T.Raycaster();
  function pick(e){
-  if(busy||main.classList.contains('inspecting'))return null;
+  if(busy||main.classList.contains('closeup'))return null;
   const [a,b]=localPoint(e.clientX,e.clientY);
   ray.setFromCamera({x:a*2-1,y:1-b*2},cam);
   for(const hit of ray.intersectObjects(targets.map(t=>t.obj),true)){
@@ -125,7 +147,7 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
   });request()
  }
  function mark(item){
-  if(item===hover)return;
+  if(item===hover)return;if(item)sound.cue('hover');
   light(hover,false);hover?.btn.classList.remove('hovered');hover=item;light(item,true);
   hover?.btn.classList.add('hovered');el.style.cursor=item?'pointer':'default'
  }
@@ -182,6 +204,14 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
  function stageProp(item,t){
   const data=item.obj.userData,s=Math.sin(Math.PI*t);
   switch(item.action){
+   case 'guest':{
+    data.pat=t;
+    const actor=item.obj.getObjectByName('guest');
+    const spring=Math.sin(t*14)*(1-t)**2;
+    actor.scale.set(1+.077*spring,1-.092*spring,1);
+    actor.position.y=21+19*Math.max(0,Math.sin((t-.12)*8))*(1-t);
+    break
+   }
    case 'photo':data.snap(t);break;
    case 'album':data.frame.rotation.z=.18*s*Math.sin(9*t);break;
    case 'contact':item.obj.position.y=item.home.y+18*s;break;
@@ -284,10 +314,11 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
   main.hidden=true;main.inert=true;document.body.append(frame)
  };
  function deal(){
-  pending=false;count=6;layout();
+  pending=false;count=6;layout();sound.cue('deal');
   if(!reduced.matches)cards[5].animate([{translate:'12cqw 17cqw',rotate:'24deg'},{translate:'0 -2cqw',offset:.8},{translate:'0 0'}],540)
  }
  function interrupt(e){
+  if(e.target!==el&&!e.target.closest('#targets'))pats=0;
   if(!e.target.closest('.deck .card,.arrow')&&count===5){streak=0;pending=false}
  }
  document.addEventListener('click',interrupt,true);
@@ -297,25 +328,36 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
   if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stepBy(e.key==='ArrowLeft'?-1:1)}
  });
- drape(1);gate.disabled=false;
+ // Warm the camera and shader behind the opaque gate.
+ drape(1);
+ if(!reduced.matches){
+  lens.prepare($('.traveller'));
+  lens.entry(0,0);
+  draw()
+ }
+ gate.disabled=false;
  gate.onclick=()=>{
-  gate.disabled=true;window.vinyl.toggle();busy=true;
+  gate.disabled=true;try{sound.init();sound.cue('open')}catch{}window.vinyl.toggle();busy=true;
   main.classList.add('opening');
   const start=performance.now();
   function enter(now){
-   const t=reduced.matches?1:clamp((now-start-130)/1140);
-   drape(1-ease(t));
-   if(t<1)return requestAnimationFrame(enter);
+   const ms=reduced.matches?2100:Math.max(0,now-start);
+   const push=1-(1-clamp(ms/960))**2;
+   const opening=ease(clamp((ms-1010)/865));
+   drape(1-opening);
+   lens.entry(push,opening);draw();
+   if(opening<1)return requestAnimationFrame(enter);
    gate.remove();main.classList.remove('waiting','opening');busy=false
   }
   requestAnimationFrame(enter)
  };
  function change(i){
+  pats=0;
   if(i>=acts.length||i===3&&current===3&&!busy)return;
   if(busy){queued=i;return}
   if(i>=count)return;
   if(count===5&&i!==current&&++streak>=6)pending=true;
-  window.vinyl.setCity(i===5);
+  sound.cue('scene');window.vinyl.setCity(i===5);
 
   if(reduced.matches){finishFX();quiet();stage(i);if(pending)deal();labels();request();say(names[i],50,33);return}
   finishFX();quiet();mark(null);speech.hidden=true;
@@ -345,6 +387,7 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
  function shift(now){
   const t=reduced.matches?1700:Math.max(0,now-transition.start);
   const close=ease(clamp((t-196)/515)),open=ease(clamp((t-845)/550));
+  lens.pull(ease(clamp(t/652))-ease(clamp((t-792)/742)));
   drape(close-open);
   if(t>=711&&!transition.swapped){stage(transition.target);transition.swapped=true}
   // Resample shadows during the visible parts of the scene change.
@@ -383,14 +426,5 @@ window.runShow=({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,dra
  secret.hidden=true;
  main.dataset.act=1;labels();idle();main.dataset.curtain='open'
 };
-
-
-
-
-
-
-
-
-
 
 

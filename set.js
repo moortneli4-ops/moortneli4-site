@@ -96,6 +96,15 @@ for(let i=0;i<24;i++){
 }
 for(let [h,y,m] of [[20,-10,wood],[6,-23,rim],[15,-35,ebony],[62,-73,berry],[7,-109,rim]])box(deck,0,y,608,1660,h,20,m);
 for(let i=-10;i<=10;i++)star(deck,i*78,-72,619,13,rim);
+// Inlaid brass border and diamond marquetry along the stage lip.
+for(const z of [541,548,587,592])box(deck,0,.6,z,1658,1,z===548?3:1.5,rim);
+for(let i=-14;i<=14;i++){
+ const tile=group(i*56,1,568,deck);
+ tile.scale.z=.6;
+ box(tile,0,0,0,31,1,31,rim).rotation.y=P/4;
+ box(tile,0,.7,0,27,1,27,i%2?green:berry).rotation.y=P/4;
+ box(tile,0,1.5,0,8,1,8,brass).rotation.y=P/4
+}
 window.buildRug?.(kit);
 const wall=group(0,0,-540);wall.name='Mortis • gallery';
 box(wall,0,346,-28,1650,700,44,ebony);
@@ -337,17 +346,17 @@ async function actor(key,p,base,height){
 }
 const el=renderer.domElement,main=document.querySelector('main');
 let yaw=0,pitch=.39,dist=1650,focus=new T.Vector3(0,123,0),pending=false;
-const follow=stageView(request,cam,guestStand);
+const lens=theatreLens(kit,cam,main,request);const follow=stageView(request,cam,guestStand);
 function draw(){
  pending=false;
- cam.position.setFromSphericalCoords(dist,P/2-pitch,yaw).add(focus);follow();cam.lookAt(focus);
- renderer.render(scene,cam)
+ cam.position.setFromSphericalCoords(dist,P/2-pitch,yaw).add(focus);follow();lens.apply();
+ lens.render(renderer)
 }
 function request(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 async function init(){
  const acts=buildActs(kit);acts[5]=await buildPaperCity(kit);
  acts[0]=[{obj:stand,label:'和小睦打招呼',action:'host',perch:[-96,89,67]},
-  {obj:guestStand,label:'若叶睦 Live2D 剧场',action:'guest'},
+  {obj:guestStand,label:'连拍三次进入若叶睦 Live2D 剧场',action:'guest'},
   {obj:table,label:'拍黄瓜',action:'slap'},
   {obj:instruments.lottery,label:'抽一签',action:'draw'}];
  await Promise.all([actor('guest',guestStand,21,308),...[0,1,2,4].map(async(i,j)=>{
@@ -364,12 +373,9 @@ async function init(){
   main.dataset.gaze='live';
  }catch(e){console.error(e);main.dataset.gaze='static'}
  renderer.shadowMap.needsUpdate=true;draw();
- window.runShow({ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,draw,request,titleFace,makeTitle,medallion});
+ window.runShow({lens,ambient,key,kit,main,cam,renderer,el,acts,instruments,fruit,draw,request,titleFace,makeTitle,medallion});
  main.dataset.ready='yes';
 }
 init();
 })();
-
-
-
 

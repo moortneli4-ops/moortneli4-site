@@ -67,7 +67,7 @@
  let interference;
  function prepareAudio(){
    if(window.AudioContext&&!interference)try{
-    context??=new AudioContext();context.resume();
+    context??=window.stageSound.init()||new AudioContext();context.resume();
     const rate=context.sampleRate,buf=context.createBuffer(1,Math.floor(rate*4.7),rate);
     const data=buf.getChannelData(0);
     let haze=0,hold=0,period=0,offset=0;
@@ -87,7 +87,7 @@
    // file: media can be silenced by MediaElementAudioSource's origin check.
    if(local||!window.AudioContext)return;
    try{
-     context??=new AudioContext();
+     context??=window.stageSound.init()||new AudioContext();
      context.resume().then(()=>{
        if(gate||context.state!=='running')return;
        const low=context.createBiquadFilter(),gain=context.createGain();
@@ -174,7 +174,7 @@
    const path=encodeURIComponent(file);
    sources=['audio/'+path+'.mp3',(local?'../../legacy-archive/歌单/':legacy)+path+'.wav'];
    audio.src=sources.shift();
-   cover.src=jacket?'../chart/jackets/'+jacket+'.jpg':'audio/'+path+'.jpg';
+   cover.src=jacket?'./chart/jackets/'+jacket+'.jpg':'audio/'+path+'.jpg';
    dock.querySelector('strong').textContent=$('h3').textContent=title;
    dock.querySelector('[data-open]').setAttribute('aria-label','打开唱片柜 · '+title);
    state(false,'唱片就绪');progress();
@@ -225,6 +225,4 @@
  window.vinyl={open,toggle,setBroken,setCity,stop(){inCity=false;clearTimeout(fadeTimer);audio.pause();city.pause();context?.suspend()},shuffle(){change(index+1+Math.floor(Math.random()*(tracks.length-1)))},get playing(){return playing}};
  setVolume();load(0);
 })();
-
-
 
