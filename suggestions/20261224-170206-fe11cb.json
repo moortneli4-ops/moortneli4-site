@@ -1,11 +1,12 @@
 {
   "id": "20261224-170206-fe11cb",
   "receivedAt": "2026-12-24T17:02:06.564Z",
-  "status": "pending",
+  "status": "rejected",
   "source": "collect",
   "name": "本人测试",
   "url": "https://i.sjtu.edu.cn/kbcx/xskbcx_cxXskbcxIndex.html?gnmkdm=N2151&layout=default",
   "description": "12321",
   "category": "资源类",
-  "contact": "鸡鸡"
+  "contact": "鸡鸡",
+  "decidedAt": "2026-12-24T17:04:28.734Z"
 }
