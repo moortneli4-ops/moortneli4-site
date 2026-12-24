@@ -288,3 +288,17 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .entry-bar { grid-template-columns: 1fr 1fr; }
   .table-wrap { max-height: none; }
 }
+
+/* 2026-12-24 难度标识：自制（可多选五难度） */
+.field { display: grid; gap: 4px; font-size: 13px; }
+.diff-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.diff-pick[hidden] { display: none; }
+.diff-pick label { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 2px 6px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; cursor: pointer; }
+.diff-pick input[type="checkbox"] { width: 15px; height: 15px; margin: 0; padding: 0; }
+#diff-preview { font-size: 12px; color: var(--wine); }
+.pill.green { background: #b7e8a4; }
+.pill.yellow { background: #ffe487; }
+/* 2026-12-25 官谱占用冲突：拒绝导入提示（无覆盖按钮） */
+.clash.blocked { border-style: solid; border-color: var(--ink); background: #f4e9d2; animation: none; }
+.clash.blocked header { font-weight: 700; }
+.clash.blocked header em { font-style: normal; color: var(--wine); font-weight: 900; }

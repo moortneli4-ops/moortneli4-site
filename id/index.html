@@ -8,10 +8,10 @@
 
 
 
-  <link rel="stylesheet" href="./id.css?v=3-20261219">
-<link rel="stylesheet" href="../shared/stage.css?v=3-20261219">
-<link rel="stylesheet" href="theme.css?v=3-20261219">
-<link rel="stylesheet" href="../shared/motion.css?v=3-20261219"></head>
+  <link rel="stylesheet" href="./id.css?v=3-20261224c">
+<link rel="stylesheet" href="../shared/stage.css?v=3-20261224c">
+<link rel="stylesheet" href="theme.css?v=3-20261224c">
+<link rel="stylesheet" href="../shared/motion.css?v=3-20261224c"></head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <header class="bill"><a class="back" href="../collect/index.html">◀ 返回</a><div class="play"><img src="../collect/cuke.svg" alt="">自制谱 ID 登记</div><span class="act">ID BOOK</span><form class="find" role="search">
@@ -60,19 +60,24 @@
         <h2>手动登记</h2>
         <form id="entry" class="entry-bar">
           <label>ID <input id="f-id" inputmode="numeric" required aria-label="歌曲 ID"></label>
-          <label>占用
+          <div class="field">占用
             <select id="f-status">
               <option value="">先空着</option>
               <option>空置</option>
               <option>官谱</option>
               <option>WE</option>
-              <option>自制紫</option>
-              <option>自制红</option>
-              <option>自制黑</option>
+              <option>自制</option>
               <option>自制WE</option>
-              <option>自制紫/黑</option>
             </select>
-          </label>
+            <div class="diff-pick" id="diff-pick" role="group" aria-label="自制难度（可多选）" hidden>
+              <label><input type="checkbox" name="fdiff" value="绿">绿</label>
+              <label><input type="checkbox" name="fdiff" value="黄">黄</label>
+              <label><input type="checkbox" name="fdiff" value="红">红</label>
+              <label><input type="checkbox" name="fdiff" value="紫">紫</label>
+              <label><input type="checkbox" name="fdiff" value="黑">黑</label>
+              <output id="diff-preview" aria-live="polite"></output>
+            </div>
+          </div>
           <label>曲名 <input id="f-title" autocomplete="off"></label>
           <label>谱师 <input id="f-charter" autocomplete="off"></label>
           <label>作谱
@@ -114,9 +119,9 @@
       <div id="zones"></div>
     </section>
   </div>
-  <script src="./config.js?v=3-20261219"></script>
-  <script src="./registry-core.js?v=3-20261219"></script>
-  <script src="./readers.js?v=3-20261219"></script>
-  <script src="./id.js?v=3-20261219"></script>
-<script src="../shared/motion.js?v=3-20261219"></script><script src="cues.js?v=3-20261219"></script><script data-subsite src="../sfx.js?v=4"></script><script src="../shared/sounds.js?v=4"></script></body>
+  <script src="./config.js?v=3-20261224c"></script>
+  <script src="./registry-core.js?v=3-20261224c"></script>
+  <script src="./readers.js?v=3-20261224c"></script>
+  <script src="./id.js?v=3-20261224c"></script>
+<script src="../shared/motion.js?v=3-20261224c"></script><script src="cues.js?v=3-20261224c"></script><script data-subsite src="../sfx.js?v=4"></script><script src="../shared/sounds.js?v=4"></script></body>
 </html>

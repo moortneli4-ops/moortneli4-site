@@ -33,6 +33,11 @@
     return emptyRest && (status === "" || status === "空置");
   }
 
+  // 官谱 / WE 是官方占用；批量导入不允许把这类 ID 盖成自制。
+  function isOfficialOccupied(row) {
+    return !!row && (row.status === "官谱" || row.status === "WE");
+  }
+
   function hasConflict(existing, incoming) {
     if (isBlankSlot(existing)) return false;
     for (const key of COMPARE_FIELDS) {
@@ -124,6 +129,7 @@
   function applyImport(registry, op) {
     const overwrite = new Set((op.overwriteIds || []).map(Number));
     const conflicts = [];
+    const blocked = [];
     let applied = 0;
     let same = 0;
     for (const raw of op.entries || []) {
@@ -133,6 +139,15 @@
       const existing = index < 0 ? null : registry.entries[index];
       if (raw.cueOnly && existing && !isBlankSlot(existing)) {
         same += 1;
+        continue;
+      }
+      if (existing && isOfficialOccupied(existing) && !isOfficialOccupied(incoming)) {
+        blocked.push({
+          id: incoming.id,
+          file: cleanText(raw.file),
+          existing: publicEntry(existing),
+          incoming: publicEntry(incoming),
+        });
         continue;
       }
       if (existing && hasConflict(existing, incoming) && !overwrite.has(incoming.id)) {
@@ -154,7 +169,7 @@
       applied += 1;
     }
     if (applied) touch(registry);
-    return { status: 200, changed: applied > 0, body: { applied, same, conflicts } };
+    return { status: 200, changed: applied > 0, body: { applied, same, conflicts, blocked } };
   }
 
   function parseReserveSpans(text) {

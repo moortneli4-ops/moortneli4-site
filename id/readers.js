@@ -1,4 +1,43 @@
 (function (root) {
+  // 五个常规难度共用一个 ID，WE 单独占一个 ID。
+  // 难度色按 typeId 顺序：0 绿 / 1 黄 / 2 红 / 3 紫 / 4 黑；5 是 WE。
+  const DIFF_COLORS = ["绿", "黄", "红", "紫", "黑"];
+
+  function statusFromTypes(types) {
+    const set = new Set((types || []).map(Number).filter((n) => Number.isInteger(n)));
+    if (set.has(5)) return "自制WE";
+    const colors = DIFF_COLORS.filter((_, index) => set.has(index));
+    return colors.length ? "自制" + colors.join("/") : "";
+  }
+
+  // Margrete / UMIGURI 的 mgxc `diff` 枚举和 Music.xml 的 typeId 不一样：
+  // 0 Basic / 1 Advanced / 2 Expert / 3 Master / 4 World's End / 5 Ultima
+  // （来源：PenguinTools UmiguriParserCommon.DifficultyFromValue）
+  // 所以 mgxc 里 5 是 Ultima（黑），4 才是 WE，不能和 Music.xml 的 typeId 混用。
+  const MGXC_DIFF_NAMES = ["Basic", "Advanced", "Expert", "Master", "World's End", "Ultima"];
+  const MGXC_DIFF_STATUS = ["自制绿", "自制黄", "自制红", "自制紫", "自制WE", "自制黑"];
+
+  function statusFromMgxcDiff(diff) {
+    return MGXC_DIFF_STATUS[Number(diff)] || "";
+  }
+
+  function colorsOfStatus(status) {
+    const text = String(status || "").trim();
+    if (text === "自制WE") return ["WE"];
+    if (!text.startsWith("自制")) return [];
+    return text.slice(2).split("/").map((part) => part.trim()).filter((part) => DIFF_COLORS.includes(part));
+  }
+
+  function mergeStatus(left, right) {
+    if (!left) return right || "";
+    if (!right) return left;
+    if (left === right) return left;
+    if (left === "自制WE" || right === "自制WE") return left === right ? left : "自制WE";
+    const set = new Set([...colorsOfStatus(left), ...colorsOfStatus(right)]);
+    const colors = DIFF_COLORS.filter((color) => set.has(color));
+    return colors.length ? "自制" + colors.join("/") : (left || right);
+  }
+
   function findTag(bytes, tag) {
     const a = tag.charCodeAt(0);
     const b = tag.charCodeAt(1);
@@ -42,8 +81,8 @@
     }
     const id = Number(fields.sgid);
     if (!Number.isInteger(id) || id <= 0) return null;
-    const diffName = { 0: "Basic", 1: "Advanced", 2: "Expert", 3: "Master", 4: "Ultima", 5: "WE" }[fields.diff] || "";
-    const status = { 2: "自制红", 3: "自制紫", 4: "自制黑", 5: "自制WE" }[fields.diff] || "";
+    const diffName = MGXC_DIFF_NAMES[fields.diff] || "";
+    const status = statusFromMgxcDiff(fields.diff);
     const level = typeof fields.cnst === "number" && fields.cnst > 0
       ? trimNum(fields.cnst)
       : (fields.plvl || "");
@@ -57,6 +96,8 @@
       chart: "已完成",
       convert: "未完成",
       note: [levelBit, artist].filter(Boolean).join(" / "),
+      levelBits: levelBit ? [levelBit] : [],
+      artist,
       file: file || "",
       origin: "mgxc",
     };
@@ -80,4 +121,5 @@
 
   root.parseMgxcBytes = parseMgxcBytes;
   root.parseRanges = parseRanges;
+  root.ChuniDiff = { colors: DIFF_COLORS, statusFromTypes, statusFromMgxcDiff, colorsOfStatus, mergeStatus, mgxcDiffNames: MGXC_DIFF_NAMES };
 })(typeof globalThis !== "undefined" ? globalThis : window);

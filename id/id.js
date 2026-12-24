@@ -30,6 +30,7 @@ let showOfficial = false;
 let spans = [];
 let spanLabel = "";
 let pendingImport = [];
+let blockedImport = [];
 let folderClashes = [];
 let shownClashes = [];
 let pendingManual = null;
@@ -44,10 +45,44 @@ function esc(value) {
   }[ch]));
 }
 
-function tone(status) {
-  const text = status || "";
+const DIFF_ORDER = ["绿", "黄", "红", "紫", "黑"];
+const DIFF_TONE = { 绿: "green", 黄: "yellow", 红: "red", 紫: "purple", 黑: "black" };
+
+function statusClass(status) {
+  const text = String(status || "").trim();
   if (!text || text === "空置") return "empty";
-  if (text === "官谱") return "off";
+  if (text === "官谱") return "official";
+  if (text === "WE") return "we";
+  if (text === "自制WE") return "customWe";
+  if (text.startsWith("自制")) return "custom";
+  return "other";
+}
+
+function isCustomStatus(status) {
+  return statusClass(status) === "custom";
+}
+
+function customColors(status) {
+  const text = String(status || "").trim();
+  if (text === "自制WE" || !text.startsWith("自制")) return [];
+  return text.slice(2).split("/").map((part) => part.trim()).filter((part) => DIFF_ORDER.includes(part));
+}
+
+function tone(status) {
+  const text = String(status || "").trim();
+  const kind = statusClass(text);
+  if (kind === "empty") return "empty";
+  if (kind === "official") return "off";
+  if (kind === "we" || kind === "customWe") return "we";
+  if (kind === "custom") {
+    const colors = customColors(text);
+    for (const color of ["黑", "紫", "红", "黄", "绿"]) if (colors.includes(color)) return DIFF_TONE[color];
+    if (text.includes("WE")) return "we";
+    if (text.includes("黑")) return "black";
+    if (text.includes("红")) return "red";
+    if (text.includes("紫")) return "purple";
+    return "custom";
+  }
   if (text.includes("WE")) return "we";
   if (text.includes("黑")) return "black";
   if (text.includes("红")) return "red";
@@ -60,14 +95,15 @@ function indexEntries() {
 }
 
 function counts() {
-  const tally = { used: 0, custom: 0, official: 0, we: 0, empty: 0 };
+  const tally = { used: 0, empty: 0, official: 0, we: 0, custom: 0, customWe: 0 };
   for (const row of registry.entries) {
-    const status = row.status || "";
-    if (!status || status === "空置") tally.empty += 1;
+    const kind = statusClass(row.status);
+    if (kind === "empty") tally.empty += 1;
     else tally.used += 1;
-    if (status.startsWith("自制")) tally.custom += 1;
-    if (status === "官谱") tally.official += 1;
-    if (status === "WE" || status === "自制WE") tally.we += 1;
+    if (kind === "official") tally.official += 1;
+    else if (kind === "we") tally.we += 1;
+    else if (kind === "custom") tally.custom += 1;
+    else if (kind === "customWe") tally.customWe += 1;
   }
   return tally;
 }
@@ -84,9 +120,11 @@ function renderStats() {
   const tally = counts();
   const chips = [
     ["used", "", "已占用", tally.used],
-    ["status", "自制", "自制", tally.custom],
+    ["status", "空置", "空置", tally.empty],
     ["status", "官谱", "官谱", tally.official],
     ["status", "WE", "WE", tally.we],
+    ["status", "自制", "自制", tally.custom],
+    ["status", "自制WE", "自制WE", tally.customWe],
   ];
   const line = ruleLine();
   statsEl.innerHTML = chips.map(([nextMode, filter, label, count]) => {
@@ -422,9 +460,10 @@ function visibleRows() {
     rows = registry.entries.filter((row) => row.id >= from && row.id <= to);
   } else if (mode === "spans") rows = registry.entries.filter((row) => inSpans(row.id));
   else if (mode === "status") {
-    if (statusFilter === "自制") rows = registry.entries.filter((row) => (row.status || "").startsWith("自制"));
-    else if (statusFilter === "WE") rows = registry.entries.filter((row) => row.status === "WE" || row.status === "自制WE");
+    if (statusFilter === "自制") rows = registry.entries.filter((row) => isCustomStatus(row.status));
+    else if (statusFilter === "空置") rows = registry.entries.filter((row) => isVacant(row));
     else rows = registry.entries.filter((row) => row.status === statusFilter);
+    return rows;
   } else rows = registry.entries;
   if (!showEmpty) rows = rows.filter((row) => !isVacant(row));
   if (!showOfficial && statusFilter !== "官谱") rows = rows.filter((row) => row.status !== "官谱");
@@ -522,12 +561,38 @@ function ensureOption(select, value) {
   select.add(new Option(value, value));
 }
 
+function splitCustomStatus(status) {
+  const text = String(status || "").trim();
+  if (text.startsWith("自制") && text !== "自制WE") {
+    const colors = text.slice(2).split("/").map((part) => part.trim()).filter((part) => DIFF_ORDER.includes(part));
+    return { base: "自制", colors };
+  }
+  return { base: text, colors: [] };
+}
+
+function diffPickEls() {
+  return [...document.querySelectorAll('#diff-pick input[name="fdiff"]')];
+}
+
+function syncDiffPick() {
+  const pick = document.getElementById("diff-pick");
+  const isCustom = document.getElementById("f-status").value === "自制";
+  pick.hidden = !isCustom;
+  const picked = diffPickEls().filter((box) => box.checked).map((box) => box.value);
+  const colors = DIFF_ORDER.filter((color) => picked.includes(color));
+  document.getElementById("diff-preview").textContent = !isCustom ? "" : colors.length ? `→ 自制${colors.join("/")}` : "至少选一个难度";
+  return colors;
+}
+
 function fillForm(row) {
+  const parsed = splitCustomStatus(row && row.status);
   setField("f-id", row ? row.id : "");
-  ensureOption(document.getElementById("f-status"), row && row.status);
+  ensureOption(document.getElementById("f-status"), parsed.base);
   ensureOption(document.getElementById("f-chart"), row && row.chart);
   ensureOption(document.getElementById("f-convert"), row && row.convert);
-  setField("f-status", row ? row.status || "" : "");
+  setField("f-status", parsed.base);
+  for (const box of diffPickEls()) box.checked = parsed.colors.includes(box.value);
+  syncDiffPick();
   setField("f-title", row ? row.title : "");
   setField("f-charter", row ? row.charter : "");
   setField("f-chart", row ? row.chart : "");
@@ -539,9 +604,11 @@ function fillForm(row) {
 }
 
 function readForm() {
+  const base = document.getElementById("f-status").value.trim();
+  const colors = syncDiffPick();
   return {
     id: Number(document.getElementById("f-id").value),
-    status: document.getElementById("f-status").value.trim(),
+    status: base === "自制" ? "自制" + colors.join("/") : base,
     title: document.getElementById("f-title").value.trim(),
     charter: document.getElementById("f-charter").value.trim(),
     chart: document.getElementById("f-chart").value.trim(),
@@ -632,10 +699,14 @@ function parseMusicXml(xml, file) {
     }))
     .filter((chart) => chart.enabled);
   charts.sort((a, b) => b.typeId - a.typeId);
-  const chart = charts[0];
-  const designer = charts.map((item) => item.designer).find(Boolean) || "";
-  const status = chart ? { 2: "自制红", 3: "自制紫", 4: "自制黑", 5: "自制WE" }[chart.typeId] || "" : "";
-  const levelBit = chart && chart.level ? `${chart.level} ${chart.diff || ""}`.trim() : "";
+  const designer = [...new Set([...charts].sort((a, b) => a.typeId - b.typeId).map((item) => item.designer).filter(Boolean))].join(" / ");
+  // 五个常规难度（0 绿 / 1 黄 / 2 红 / 3 紫 / 4 黑）共用一个 ID；5 是独立 ID 的 WE。
+  // 不再只取最高难度，而是把所有 enable=true 的常规难度并成「自制紫/黑」这样的组合标。
+  const status = ChuniDiff.statusFromTypes(charts.map((item) => item.typeId));
+  const levelBits = [...charts]
+    .sort((a, b) => a.typeId - b.typeId)
+    .map((item) => item.level && Number(item.level) > 0 ? `${item.level} ${item.diff || ""}`.trim() : item.diff)
+    .filter(Boolean);
   return {
     id,
     title,
@@ -643,7 +714,9 @@ function parseMusicXml(xml, file) {
     status,
     chart: "已完成",
     convert: "已完成",
-    note: [levelBit, artist].filter(Boolean).join(" / "),
+    note: [...levelBits, artist].filter(Boolean).join(" / "),
+    levelBits,
+    artist,
     file,
     origin: "xml",
     chartFiles: charts.map((item) => item.file).filter(Boolean),
@@ -662,6 +735,31 @@ function fieldsDiffer(left, right) {
   return ["status", "title", "charter", "note"].some((key) => left[key] && right[key] && left[key] !== right[key]);
 }
 
+function composeNote(levelBits, artist) {
+  return [...new Set((levelBits || []).filter(Boolean)), artist].filter(Boolean).join(" / ");
+}
+
+function sameCustomSong(left, right) {
+  return isCustomStatus(left.status) && isCustomStatus(right.status) &&
+    (!left.title || !right.title || left.title === right.title);
+}
+
+function mergeCustomRecords(left, right) {
+  const row = {
+    ...left,
+    status: ChuniDiff.mergeStatus(left.status, right.status),
+    title: left.title || right.title,
+    charter: [...new Set([left.charter, right.charter].filter(Boolean))].join(" / "),
+    chart: left.chart || right.chart,
+    convert: left.convert === "已完成" || right.convert === "已完成" ? "已完成" : (left.convert || right.convert),
+    levelBits: [...new Set([...(left.levelBits || []), ...(right.levelBits || [])])],
+    artist: left.artist || right.artist || "",
+    file: [...new Set([left.file, right.file].filter(Boolean))].join(" + "),
+  };
+  row.note = composeNote(row.levelBits, row.artist) || left.note || right.note;
+  return row;
+}
+
 function combineWithXml(xml, other) {
   const row = {
     ...xml,
@@ -672,7 +770,13 @@ function combineWithXml(xml, other) {
   if (!row.charter && other.charter) row.charter = other.charter;
   if (!row.title && other.title) row.title = other.title;
   if (!row.status && other.status) row.status = other.status;
+  else if (isCustomStatus(row.status) && isCustomStatus(other.status)) row.status = ChuniDiff.mergeStatus(row.status, other.status);
   if (!row.note && other.note) row.note = other.note;
+  if (Array.isArray(xml.levelBits) || Array.isArray(other.levelBits)) {
+    row.levelBits = [...new Set([...(xml.levelBits || []), ...(other.levelBits || [])])];
+    row.artist = xml.artist || other.artist || "";
+    row.note = composeNote(row.levelBits, row.artist);
+  }
   delete row.origin;
   delete row.chartFiles;
   return row;
@@ -711,6 +815,10 @@ function foldRecords(records) {
         map.set(record.id, combineWithXml(xml, other));
         continue;
       }
+      if (sameCustomSong(musicSide, otherSide)) {
+        map.set(record.id, mergeCustomRecords(musicSide, otherSide));
+        continue;
+      }
       if (fieldsDiffer(musicSide, otherSide)) {
         local.push({
           id: record.id,
@@ -730,6 +838,8 @@ function foldRecords(records) {
     delete entry.origin;
     delete entry.chartFiles;
     delete entry.cueOnly;
+    delete entry.levelBits;
+    delete entry.artist;
   }
   return { entries: [...map.values()], local };
 }
@@ -806,11 +916,23 @@ async function readFolder(files) {
   }
   await fillCharters(records, charts);
   const folded = foldRecords(records.filter(Boolean));
-  pendingImport = folded.entries.sort((a, b) => a.id - b.id);
+  blockedImport = [];
+  pendingImport = [];
+  for (const row of folded.entries.sort((a, b) => a.id - b.id)) {
+    const existing = byId.get(row.id);
+    const official = (item) => item && (item.status === "官谱" || item.status === "WE");
+    if (official(existing) && !official(row) && !row.cueOnly) blockedImport.push({ id: row.id, file: row.file, existing, incoming: row });
+    else pendingImport.push(row);
+  }
   folderClashes = folded.local;
+  const blockedNote = blockedImport.length
+    ? `已拒绝 ${blockedImport.length} 条与官谱占用冲突的 ID：${blockedImport.map((item) => item.id).join("、")}。`
+    : "";
   importMsg.textContent = pendingImport.length
-    ? `读到 ${pendingImport.length} 条。先看列表，不需要的删掉，再确认导入。`
-    : "没有能写入的条目。";
+    ? `读到 ${pendingImport.length} 条。${blockedNote}先看列表，不需要的删掉，再确认导入。`
+    : blockedImport.length
+      ? `没有能导入的条目。${blockedNote}`
+      : "没有能写入的条目。";
   shownClashes = folderClashes.slice();
   renderPreview();
   renderClashes();
@@ -845,8 +967,18 @@ function renderPreview() {
   </table>`;
 }
 
+function blockedClashHtml() {
+  return blockedImport.map((clash) => `<article class="clash blocked">
+    <header>${clash.id} · ${esc(clash.file || "")} · <em>官谱占用冲突，已拒绝这个 ID 的导入</em></header>
+    <div class="vs">
+      <div><b>已登记（官方占用）</b><p>${detail(clash.existing)}</p></div>
+      <div><b>这次的谱面（不会导入）</b><p>${detail(clash.incoming)}</p></div>
+    </div>
+  </article>`).join("");
+}
+
 function renderClashes() {
-  conflictsEl.innerHTML = shownClashes.map((clash, index) => `<article class="clash">
+  conflictsEl.innerHTML = blockedClashHtml() + shownClashes.map((clash, index) => `<article class="clash">
     <header>${clash.id} · ${esc(clash.file || "")}</header>
     <div class="vs">
       <div><b>${clash.local ? "前一份" : "已经登记"}</b><p>${detail(clash.existing)}</p></div>
@@ -874,9 +1006,13 @@ async function postImport(entries, overwriteIds) {
 
 async function reload(options) {
   const soft = options && options.soft;
+  // 本地预览验收：首次载入（含每次刷新）带 ?pull=1，让本地 server 重拉线上 API 最新状态。
+  // 线上域名不带这个参数，照旧直接读真实登记 API。
+  const localPreview = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  const pull = !!(options && options.pull) && localPreview;
   let payload = null;
   try {
-    const response = await fetch(apiUrl("/api/ids"), { cache: "no-store" });
+    const response = await fetch(apiUrl("/api/ids") + (pull ? "?pull=1" : ""), { cache: "no-store" });
     const type = response.headers.get("content-type") || "";
     if (response.ok && type.includes("json")) payload = await response.json();
   } catch {}
@@ -905,10 +1041,13 @@ async function runImport() {
     const overwriteIds = pendingImport.map((row) => row.id);
     const result = await postImport(pendingImport, overwriteIds);
     if (!result.conflicts || !result.conflicts.length) await reload({ soft: true });
+    for (const item of result.blocked || []) {
+      if (!blockedImport.some((blocked) => blocked.id === item.id)) blockedImport.push(item);
+    }
     shownClashes = folderClashes.concat(result.conflicts || []);
     folderClashes = [];
     pendingImport = [];
-    importMsg.textContent = `新写入 ${result.applied} 条，本来就一样的 ${result.same} 条，对不上 ${shownClashes.length} 条。`;
+    importMsg.textContent = `新写入 ${result.applied} 条，本来就一样的 ${result.same} 条，对不上 ${shownClashes.length} 条。${blockedImport.length ? `已拒绝 ${blockedImport.length} 条与官谱占用冲突。` : ""}`;
     renderPreview();
     renderClashes();
   } catch (error) {
@@ -1007,8 +1146,14 @@ form.addEventListener("submit", (event) => {
     formMsg.textContent = "ID 不能空着。";
     return;
   }
+  if (entry.status === "自制") {
+    formMsg.textContent = "自制要选至少一个难度（绿 / 黄 / 红 / 紫 / 黑）。";
+    return;
+  }
   saveEntry(entry, false);
 });
+document.getElementById("f-status").addEventListener("change", syncDiffPick);
+document.getElementById("diff-pick").addEventListener("change", syncDiffPick);
 document.getElementById("form-clear").addEventListener("click", () => fillForm(null));
 folderInput.addEventListener("change", () => {
   if (folderInput.files.length) readFolder(folderInput.files);
@@ -1096,7 +1241,7 @@ function startRegistrySync() {
   }, 20000);
 }
 
-reload().then(() => {
+reload({ pull: true }).then(() => {
   boot.hidden = true;
   app.hidden = false;
   startRegistrySync();

@@ -61,7 +61,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (req.method === "GET" && reqUrl.pathname === "/api/ids") {
-      await handleIdGet(res);
+      await handleIdGet(req, res, reqUrl);
       return;
     }
     if (req.method === "POST" && reqUrl.pathname === "/api/ids") {
@@ -280,7 +280,36 @@ function persistRegistry() {
   return saveChain;
 }
 
-async function handleIdGet(res) {
+// 本地预览专用：`GET /api/ids?pull=1` 重拉线上正式 API 的最新登记状态。
+// 只在本地 server.js 生效；线上（Netlify）走的是真实登记 API，没有这个分支。
+const LIVE_REGISTRY_API = process.env.LIVE_REGISTRY_API || "https://moortneli4-id-api.netlify.app/api/ids";
+
+async function pullLiveRegistry() {
+  if (typeof fetch !== "function") return null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(`${LIVE_REGISTRY_API}?pull=${Date.now()}`, {
+        headers: { "Cache-Control": "no-cache" },
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (data && Array.isArray(data.entries)) return data;
+    } catch {}
+  }
+  return null;
+}
+
+async function handleIdGet(req, res, url) {
+  let source = "local";
+  if (url && url.searchParams.get("pull") === "1") {
+    const live = await pullLiveRegistry();
+    if (live) {
+      registryCache = live;
+      source = "live";
+    }
+  }
+  res.setHeader("X-Registry-Source", source);
   const payload = await ensureRegistryLoaded();
   sendJson(res, 200, payload, true);
 }
