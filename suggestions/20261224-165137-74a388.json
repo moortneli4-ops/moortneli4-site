@@ -1,11 +1,12 @@
 {
   "id": "20261224-165137-74a388",
   "receivedAt": "2026-12-24T16:51:37.448Z",
-  "status": "pending",
+  "status": "accepted",
   "source": "collect",
   "name": "测试收录",
   "url": "https://example.com/",
   "description": "这是一条接口自测记录，稍后会删掉。",
   "category": "资源类",
-  "contact": "自测"
+  "contact": "自测",
+  "decidedAt": "2026-12-24T16:51:41.752Z"
 }
