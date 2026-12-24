@@ -97,3 +97,10 @@ main:is(.closeup,.opening) :is(.deck,header,footer,#v2,nav,.arrow,#targets){opac
 #panel.beside #dismiss{top:calc(clamp(14px,1.9 * var(--unit),24px) * 1.32 - 14px)}
 .waiting .traveller{display:none!important}
 .opening #premiere{transition:opacity .075s linear}
+
+/* 2026-12-24 手牌加描述：卡面加高，标题下一小段说明 */
+.card{height:17.8cqw}
+.card .blurb{display:block;margin-top:.2cqw;font-size:.8cqw;line-height:1.32;font-weight:700;text-align:center;color:#655550;letter-spacing:.01em;text-shadow:none;-webkit-text-stroke:0}
+.card.black-ticket .blurb{color:#d8c5a4}
+/* 2026-12-24 手牌略展开，让描述文字不再被相邻牌压住（10.45cqw → 11.6cqw 已同步） */
+.card .blurb{font-size:.78cqw}

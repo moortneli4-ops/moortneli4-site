@@ -111,9 +111,9 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
   box(a,0,20,77,288,5,38,copper);box(a,0,24,80,275,3,30,red);
   const t=truck(1,370,128,-.24,226,141,'chart','个人自制谱');
   trunk(t,226,127,141,red,'个人自制谱');
-  const c=truck(1,56,193,-.1,256,125,'collect','中二自制工具收集站');
+  const c=truck(1,56,193,-.1,256,125,'collect','中二相关工具收集站');
   trunk(c,256,110,125,pine,'工具收集站');
-  badge(c,'中二自制',0,87,69,112,34,'#321b27','#ffe1a2');
+  badge(c,'中二相关',0,87,69,112,34,'#321b27','#ffe1a2');
   for(const [g,w,h,d] of [[t,226,127,141],[c,256,110,125]]){
    for(const side of [-1,1]){
     const x=side*w*.32;

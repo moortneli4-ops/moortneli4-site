@@ -45,17 +45,21 @@
     [[53,30],[62,17],[78,11],[95,16],[104,28],[105,44],[98,59],[85,69],[68,69],[55,58],[51,44]].map(([x,y])=>dot(x,y,3.25,'#fff3bc',1.2)).join('')+
     p('M41 61Q45 55 66 72Q85 53 89 64L85 83 67 75 43 82Z','#de425c',2.3)+dot(66,72,5,gold));
   const items=[
-    ['欢迎光临','#f9b83b',ticket],['中二自制相关','#70bfef',cab],['实用工具收藏','#72d6ac',toolbox],
-    ['与睦头尬聊','#afa1b7',radio],['关于我','#f78a80',mirror],['创作之城','#16141e','']
+    ['欢迎光临','#f9b83b',ticket,'点一下舞台上的道具，<br>或翻翻手牌。'],
+    ['中二自制相关','#70bfef',cab,'官谱查询、自制谱登记，<br>还有工具收集站。'],
+    ['实用工具收藏','#72d6ac',toolbox,'在线工具目录、分站索引，<br>还有 B30 识图查分。'],
+    ['与睦头尬聊','#afa1b7',radio,'停演时，和小睦聊两句。'],
+    ['关于我','#f78a80',mirror,'关于站主、B 站主页<br>和站主交流群。'],
+    ['创作之城','#16141e','','六位创作者的记忆，<br>藏在创作之城里。']
   ];
-  document.querySelector('.deck').innerHTML=items.map(([name,color,art],i)=>{
+  document.querySelector('.deck').innerHTML=items.map(([name,color,art,blurb],i)=>{
     const k=i-2.5;
-    return `<div class="card${i===0?' on':''}" style="--paint:${color};--x:${k*10.45}cqw;--y:${-2.32+.22*k*k}cqw;--a:${k*4.8}deg">
+    return `<div class="card${i===0?' on':''}" style="--paint:${color};--x:${k*11.6}cqw;--y:${-2.32+.22*k*k}cqw;--a:${k*4.8}deg">
       <div class="art"><svg aria-hidden="true" viewBox="0 0 150 100" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round">
        ${p('M0 16L78 50 0 39ZM0 89L78 50 34 100H22ZM150 13L78 50 131 0H145ZM150 75L78 50 150 91Z','#fffad961',0)}
        ${star(14,59,9)+star(32,23,5)+star(126,19,7)+star(134,30,4)+star(130,78,8)+art}
       </svg><small>0${i+1}</small>${i===3?'<b class="stamp">停演</b>':''}</div>
-      <strong>${name}</strong></div>`;
+      <strong>${name}</strong>${blurb?'<span class="blurb">'+blurb+'</span>':''}</div>`;
   }).join('');
   const city=document.querySelector('.deck .card:last-child');
   city.classList.add('black-ticket');

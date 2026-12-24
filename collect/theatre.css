@@ -78,3 +78,109 @@ nav button{border-color:#231f23}
 @media(min-width:981px){.caption{margin-left:1.8vw}.cucumber{max-height:8.3vh}#list:not(.plugins) .face{gap:6%}}
 @media(max-width:980px) and (min-width:721px){.decor:before{clip-path:polygon(0 0,26% 0,21% 100%,0 100%)}.caption{padding-left:1vw}}
 @media(max-width:720px){aside{min-height:0}header:before{left:-22px}.heading{justify-content:flex-start}.doll{margin-top:0}.owner{color:white}.decor:after{display:none}}
+
+/* ===== 固定导航（2026-12-24）：桌面左栏不动、只滚右侧列表；手机标签固定上方、只滚下方列表 ===== */
+@media (min-width:721px){
+ html,body{height:100%}
+ body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ body>header{flex:none}
+ main{flex:1 1 auto;min-height:0;width:100%}
+ main>section{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:16px;scrollbar-gutter:stable}
+ main>aside{height:100%;min-height:0;overflow:visible}
+}
+@media (max-width:720px){
+ html,body{height:100%}
+ body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ body>header{flex:none}
+ main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%}
+ main>aside{flex:none;min-height:0}
+ main>section{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ nav{flex-wrap:wrap;justify-content:flex-start;row-gap:5px}
+ nav button,nav .on{white-space:nowrap;flex:none}
+}@media (min-width:721px){
+ main>aside{display:flex;flex-direction:column}
+ main>aside>nav{flex:none;margin-top:clamp(8px,2vh,26px)}
+ main>aside>.doll{flex:1 1 0;min-height:0}
+ main>aside>.owner{flex:none}
+}
+@media (min-width:721px) and (max-height:740px){
+ main>aside>nav{gap:6px;margin-top:6px}
+ main>aside nav button,main>aside .owner{height:42px;font-size:16px}
+}@media (max-width:720px){
+ main>aside .doll,main>aside .owner{transition:opacity .2s}
+ .pane-scrolled main>aside .doll,.pane-scrolled main>aside .owner{opacity:0;pointer-events:none}
+}@media (min-width:721px){
+ main>aside nav{gap:clamp(6px,1.35vh,16px)}
+ main>aside nav button,main>aside .owner{height:clamp(42px,5.4vh,60px);font-size:clamp(16px,1.4vw,24px)}
+}
+/* 2026-12-24 颜色标记（黄=站主旗下 / 红=中文站 / 绿=外文·繁體站）＋排序控件 */
+#list:not(.plugins) .ticket.c-y{--accent:#e5bd68}
+#list:not(.plugins) .ticket.c-r{--accent:#e89182}
+#list:not(.plugins) .ticket.c-g{--accent:#aacd91}
+.sorter{display:flex;align-items:center;gap:5px;flex:none}
+.sorter select{font:700 13px "Microsoft YaHei",sans-serif;color:var(--ink);background:#fff9ea;border:2px solid var(--ink);border-radius:14px;padding:2px 4px 2px 8px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.sorter button{width:29px;height:27px;padding:0;border:2px solid var(--ink);border-radius:50%;background:#fff9ea;font:900 15px/1 "Microsoft YaHei",sans-serif;box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;cursor:pointer}
+.sorter button:hover{background:#e2ebc4}
+body.plugin .sorter{display:none}
+@media (max-width:720px){
+ .sorter{gap:4px}
+ .sorter select{font-size:12px;padding:1px 2px 1px 5px}
+ .sorter button{width:24px;height:24px;font-size:13px}
+ .caption{gap:8px}
+}
+@media (max-width:720px){
+ .caption{flex-wrap:wrap;height:auto;row-gap:6px}
+ .sorter{flex:0 0 100%;justify-content:flex-start}
+}
+/* 2026-12-24 排序控件 v2：一体胶囊（左：展开下拉 / 右：Excel 风格从大到小方块图标，无分割线） */
+.sorter{display:flex;align-items:stretch;gap:0;flex:none;background:#fff9ea;border:2px solid var(--ink);border-radius:16px;box-shadow:2px 2px 0 var(--ink)}
+.sortpick{position:relative;display:flex}
+#sortbtn{display:block;width:auto;height:auto;padding:3px 4px 3px 12px;border:0;border-radius:14px 0 0 14px;background:none;box-shadow:none;font:700 13px/1.45 "Microsoft YaHei",sans-serif;color:var(--ink);white-space:nowrap;cursor:pointer}
+#sortbtn:hover{background:#e2ebc4}
+#sortdir{display:grid;place-items:center;width:27px;height:auto;padding:0 5px 0 3px;border:0;border-radius:0 14px 14px 0;background:none;box-shadow:none;cursor:pointer}
+#sortdir:hover{background:#e2ebc4}
+#sortdir svg{display:block;width:17px;height:17px;fill:currentColor}
+#sortmenu{position:absolute;left:-2px;top:calc(100% + 8px);z-index:40;display:grid;gap:2px;min-width:100%;padding:4px;background:#fff9ea;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+#sortmenu[hidden]{display:none}
+#sortmenu button{display:block;width:100%;height:auto;padding:4px 10px;border:0;border-radius:8px;background:none;box-shadow:none;text-align:left;font:700 13px/1.5 "Microsoft YaHei",sans-serif;white-space:nowrap;color:var(--ink)}
+#sortmenu button:hover{background:#e2ebc4}
+#sortmenu button[aria-selected="true"]{background:#425d3b;color:#fffce6}
+@media (max-width:720px){
+ .sorter{flex:0 0 100%;justify-content:flex-start}
+ #sortbtn{font-size:12px;padding:2px 3px 2px 9px}
+ #sortdir{width:24px;padding:0 4px 0 2px}
+ #sortdir svg{width:15px;height:15px}
+ #sortmenu button{font-size:12px;padding:3px 8px}
+}
+/* 2026-12-24 排序控件 v2 手机端：.sortrow 占一行，胶囊按钮保持内容宽度（不再拉满） */
+.sortrow{display:contents}
+@media (max-width:720px){
+ .sortrow{display:flex;flex:0 0 100%;justify-content:flex-start}
+ .sorter{flex:none}
+}
+/* 2026-12-24 标题加长为「中二相关工具收集站」后，手机端略缩字号以留出右缘（防止音效按钮贴边/裁切） */
+@media (max-width:720px){
+ .heading h1{font-size:clamp(16px,5.3vw,28px)}
+}
+/* 2026-12-24 右侧滚动条：贴窗边 + 票据风（奶油点纹轨道 + 酒红/金黄圆头滑块，无箭头） */
+@media (min-width:721px){
+ main>section{margin-right:calc((min(100vw,1840px) - 100vw)/2 - .03*min(100vw,1840px));padding-right:calc(16px + .03*min(100vw,1840px) + (100vw - min(100vw,1840px))/2)}
+}
+@media (max-width:720px){
+ main>section{margin-right:-5vw;padding-right:5vw}
+}
+main>section::-webkit-scrollbar{width:14px;height:14px}
+main>section::-webkit-scrollbar-button{display:none;width:0;height:0}
+main>section::-webkit-scrollbar-track{background:radial-gradient(#d2b784 1.2px,transparent 1.5px) 0 0/8px 8px,#f7ecd3;border-left:2px solid var(--ink)}
+main>section::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a2294b,#7c1830);border:3px solid #f7ecd3;border-radius:99px;min-height:44px}
+main>section::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffd028,#e2ad1d);border-color:#201924}
+main>section::-webkit-scrollbar-corner{background:transparent}
+@media (max-width:720px){
+ main>section::-webkit-scrollbar{width:9px}
+ main>section::-webkit-scrollbar-track{border-left-width:1px}
+ main>section::-webkit-scrollbar-thumb{border-width:2px;border-radius:99px}
+}
+/* Firefox 没有 ::-webkit-scrollbar 时的简化配色（不会命中 Chromium） */
+@supports not selector(::-webkit-scrollbar){
+ main>section{scrollbar-width:thin;scrollbar-color:#8c1f3a #f7ecd3}
+}

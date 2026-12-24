@@ -289,7 +289,7 @@ function showScene(index, opts = {}) {
         <div class="pair">
           <a class="pair-btn" href="/collect/">
             <img src="./assets/cuke-3.svg?v=2" alt="">
-            <span>打开中二自制<br>工具收集站</span>
+            <span>打开中二相关<br>工具收集站</span>
           </a>
           <a class="pair-btn" href="/chart/">
             <b>谱</b>

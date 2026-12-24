@@ -18,7 +18,7 @@ window.runShow=({lens,ambient,key,kit,main,cam,renderer,el,acts,instruments,frui
  let current=0,queued=null,busy=false,fx=null,hover=null,targets=[],talkTimer,beats=0;
  const permanent={obj:gramophone,label:'唱片机 · 播放 / 暂停',action:'gram'};
  for(const rows of acts)for(const item of rows)item.home=item.obj.position.clone();
- const paths={collect:'中二自制工具收集站',chart:'个人自制谱下载',songs:'官谱便捷查询',id:'自制谱 ID 登记',b30:'B30 识图查分',chara:'自定义角色裁切',l2d:'若叶睦 Live2D 剧场',CreationCity:'创作之城'};
+ const paths={collect:'中二相关工具收集站',chart:'个人自制谱下载',songs:'官谱便捷查询',id:'自制谱 ID 登记',b30:'B30 识图查分',chara:'自定义角色裁切',l2d:'若叶睦 Live2D 剧场',CreationCity:'创作之城'};
  const local=location.protocol==='file:',url=k=>['chara','CreationCity'].includes(k)?'https://moortneli4.top/'+k+'/':k==='l2d'&&local?'https://moortneli4.top/l2d/':'./'+k+'/index.html';
  const sites=keys=>keys.map(k=>[paths[k],url(k)]);
  let selected=null;
@@ -300,7 +300,7 @@ window.runShow=({lens,ambient,key,kit,main,cam,renderer,el,acts,instruments,frui
   cards.forEach((card,i)=>{
    const k=i-(count-1)/2;
    card.hidden=i>=count;
-   card.style.setProperty('--x',k*10.45+'cqw');
+   card.style.setProperty('--x',k*11.6+'cqw');
    card.style.setProperty('--y',(-2.32+.22*k*k)+'cqw');
    card.style.setProperty('--a',k*4.8+'deg')
   })
@@ -313,9 +313,30 @@ window.runShow=({lens,ambient,key,kit,main,cam,renderer,el,acts,instruments,frui
   frame.id='oldsite';frame.title='莫特奈利斯 V2';frame.src='./v2/index.html';
   main.hidden=true;main.inert=true;document.body.append(frame)
  };
+ let handDealt=false
+ function handIn(){
+  if(handDealt)return;handDealt=true;
+  if(reduced.matches)return;
+  cards.forEach((card,i)=>{
+   if(card.hidden)return;
+   card.animate([
+    {translate:'0 21cqw',rotate:'3deg',opacity:0},
+    {translate:'0 -2.4cqw',rotate:'-1deg',opacity:1,offset:.62},
+    {translate:'0 1cqw',rotate:'.4deg',opacity:1,offset:.82},
+    {translate:'0 0',rotate:'0deg',opacity:1}
+   ],{duration:620,delay:i*70,easing:'cubic-bezier(.2,.75,.3,1)',fill:'backwards'})
+  })
+ }
  function deal(){
-  pending=false;count=6;layout();sound.cue('deal');
-  if(!reduced.matches)cards[5].animate([{translate:'12cqw 17cqw',rotate:'24deg'},{translate:'0 -2cqw',offset:.8},{translate:'0 0'}],540)
+  pending=false;count=6;
+  const old=cards.slice(0,5).map(c=>c.getBoundingClientRect());
+  layout();sound.cue('deal');
+  if(reduced.matches)return;
+  cards[5].animate([{translate:'12cqw 17cqw',rotate:'24deg'},{translate:'0 -2cqw',offset:.8},{translate:'0 0'}],{duration:540,easing:'cubic-bezier(.2,.72,.25,1)'});
+  cards.slice(0,5).forEach((card,i)=>{
+   const b=card.getBoundingClientRect();
+   card.animate([{translate:(old[i].left-b.left)+'px '+(old[i].top-b.top)+'px',rotate:'2.4deg'},{translate:'0 0',rotate:'0deg'}],{duration:460,delay:300,easing:'cubic-bezier(.22,.72,.25,1)',fill:'backwards'})
+  })
  }
  function interrupt(e){
   if(e.target!==el&&!e.target.closest('#targets'))pats=0;
@@ -347,7 +368,7 @@ window.runShow=({lens,ambient,key,kit,main,cam,renderer,el,acts,instruments,frui
    drape(1-opening);
    lens.entry(push,opening);draw();
    if(opening<1)return requestAnimationFrame(enter);
-   gate.remove();main.classList.remove('waiting','opening');busy=false
+   gate.remove();main.classList.remove('waiting','opening');busy=false;handIn()
   }
   requestAnimationFrame(enter)
  };
