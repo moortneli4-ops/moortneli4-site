@@ -1,9 +1,9 @@
-const marks=['sdvx.png','logo.ico','chunithm-constants.png','logo.ico','pgko.png',null,'penguin.svg','logo.ico','logo.ico','rhythmarchive.svg','performai.svg','deepchuni.ico','lxns.png','rinnet.svg','munet.png',null,'mysterianet.svg','otogame.svg','chunisupport.png','reiwa.png','wikiwiki.png',null]
+const marks=['sdvx.png','logo.ico','chuni-const.svg','logo.ico','pgko.png',null,'penguin.svg','logo.ico','logo.ico','rhythmarchive.svg','performai.svg','deepchuni.ico','lxns.png','rinnet.svg','munet.png',null,'mysterianet.svg','otogame.svg','chunisupport.png','reiwa.png','wikiwiki.png',null]
 const drawings=[0,1,2,3,5,6,7,8,9,0,1,2,3,4,5,4,7,8,7,0,1,2]
 const tools=[
 ['官谱谱面预览','按曲风、难度浏览官谱视频','sdvx.in','https://sdvx.in/chunithm.php'],
 ['官谱便捷查询','查歌名、等级与 BPM','moortneli4.top/songs','/songs/'],
-['CHUNITHM 定数时光机','按版本追溯官谱定数变化','incimathcal.github.io','https://incimathcal.github.io/chunithm-constants/'],
+['CHUNITHM 定数时光机','按版本追溯官谱定数变化','unknnownnn003.github.io','https://unknnownnn003.github.io/chuni-const/'],
 ['自制谱 ID 登记','查询占用、登记编号或批量导入','moortneli4.top/id','/id/'],
 ['自制谱文件库','浏览、下载与分享自制谱源文件','pgko.dev','https://pgko.dev/'],
 ['Margrete RPC','用 Python 脚本编辑自制谱','mg.foahh.com','https://mg.foahh.com/'],
