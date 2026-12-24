@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>收录意见收件箱 · 中二相关工具收集站</title>
+<style>
+  :root { --ink:#201924; --paper:#fff9ea; --wine:#8c1f3a; --yellow:#ffd028; --moss:#425d3b; --cream:#f7eed7; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100dvh; color:var(--ink); font:700 15px/1.55 "Microsoft YaHei",sans-serif;
+    background:radial-gradient(#d2b78442 1.2px, transparent 1.6px) 0 0/8px 8px, #f7eed7; }
+  a { color:var(--wine); }
+  header.bar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:14px 4vw;
+    background:var(--wine); color:#fff8e7; border-bottom:4px solid var(--ink); position:sticky; top:0; z-index:5;
+    box-shadow:0 4px 0 #00000022; }
+  header.bar h1 { margin:0; font-size:clamp(20px,2.4vw,30px); letter-spacing:.02em; }
+  header.bar .back { color:#fff8e7; text-decoration:none; border:2px solid #fff8e7; border-radius:14px; padding:2px 10px; font-size:13px; }
+  header.bar .tag { font-size:11px; background:var(--yellow); color:var(--ink); border-radius:10px; padding:1px 8px; }
+  header.bar .spacer { flex:1; }
+  header.bar button { font:inherit; font-size:13px; cursor:pointer; background:transparent; color:#fff8e7; border:2px solid #fff8e7; border-radius:14px; padding:3px 10px; }
+  main { max-width:980px; margin:0 auto; padding:20px 4vw 60px; }
+  .gate { max-width:460px; margin:8vh auto 0; background:var(--paper); border:3px solid var(--ink); border-radius:18px;
+    box-shadow:5px 6px 0 var(--ink); padding:26px 26px 22px; }
+  .gate h2 { margin:0 0 6px; font-size:22px; }
+  .gate p { margin:6px 0 12px; font-size:13px; color:#6a5b52; }
+  .gate form { display:flex; gap:8px; }
+  .gate input { flex:1; min-width:0; border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font:inherit; background:#fffdf7; }
+  .gate button, .toolbar button { font:inherit; cursor:pointer; border:2px solid var(--ink); border-radius:12px; padding:6px 14px; background:var(--ink); color:var(--yellow); font-weight:900; }
+  .gate .err { color:#bb2f3b; min-height:1.4em; font-size:13px; margin:8px 0 0; }
+  .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:4px 0 16px; }
+  .toolbar .counts { font-size:13px; color:#6a5b52; margin-left:auto; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tabs button { font:inherit; font-size:13px; cursor:pointer; border:2px solid var(--ink); border-radius:14px; padding:3px 12px; background:#fff9ea; color:var(--ink); }
+  .tabs button.on { background:var(--ink); color:var(--yellow); }
+  .toolbar .refresh { background:#fff9ea; color:var(--ink); border-radius:14px; font-size:13px; padding:3px 12px; font-weight:800; }
+  .list { display:grid; gap:12px; }
+  .item { background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:14px 16px 12px; box-shadow:3px 4px 0 #00000024; }
+  .item.accepted { border-color:var(--moss); }
+  .item.rejected { opacity:.72; }
+  .item.wide { border-left-width:8px; }
+  .item.wide.accepted { border-left-color:#2c8a52; }
+  .item.wide.rejected { border-left-color:#aa3644; }
+  .item.wide.pending { border-left-color:#c08c16; }
+  .item .head { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 12px; }
+  .item h3 { margin:0; font-size:18px; }
+  .item h3 a { text-decoration:none; }
+  .item h3 a:hover { text-decoration:underline; }
+  .item .host { font-size:12px; color:#8a776a; }
+  .item time { font-size:12px; color:#8a776a; margin-left:auto; }
+  .item .desc { margin:8px 0 8px; white-space:pre-wrap; word-break:break-word; font-weight:600; }
+  .item .meta { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:#6a5b52; align-items:center; }
+  .item .chip { background:#efe2c5; border-radius:8px; padding:1px 8px; }
+  .item .id { font-family:Consolas,monospace; font-size:11px; color:#a39281; }
+  .item .actions { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .item .actions button { font:inherit; font-size:13px; cursor:pointer; border:2px solid var(--ink); border-radius:12px; padding:3px 12px; background:#fff9ea; }
+  .item .actions button[data-act="accepted"] { background:var(--moss); color:#fffbee; }
+  .item .actions button[data-act="rejected"] { background:#8c1f3a; color:#fff8e7; }
+  .item .actions button:disabled { opacity:.5; cursor:default; }
+  .empty { text-align:center; padding:28px; color:#6a5b52; }
+  .note { font-size:12px; color:#6a5b52; margin:0 0 14px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="./">← 回收集站</a>
+  <h1>收录意见收件箱</h1>
+  <span class="tag">站主用</span>
+  <span class="spacer"></span>
+  <button type="button" id="logout" hidden>换口令</button>
+</header>
+<main>
+  <section id="gate" class="gate" hidden>
+    <h2>要管理口令</h2>
+    <p>这里是收集站收录意见的收件箱，只有站主能看。</p>
+    <form id="gate-form">
+      <input id="gate-token" type="password" placeholder="管理口令" autocomplete="off" aria-label="管理口令">
+      <button type="submit">进去</button>
+    </form>
+    <p class="err" id="gate-err"></p>
+  </section>
+
+  <section id="inbox" hidden>
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button type="button" data-filter="pending">待定</button>
+        <button type="button" data-filter="accepted">已收录</button>
+        <button type="button" data-filter="rejected">未收录</button>
+        <button type="button" data-filter="all">全部</button>
+      </div>
+      <button type="button" class="refresh" id="refresh">刷新</button>
+      <span class="counts" id="counts"></span>
+    </div>
+    <p class="note">别人在收集站点「推荐网站」提交的内容会出现在这里。点「收录 / 不收录」只改这里的标记，收录后还需要自己去改 <code>collect/page.js</code>。</p>
+    <div class="list" id="list"></div>
+    <p class="empty" id="empty" hidden>这里没有收录意见。</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const API = "https://moortneli4-collect-api.netlify.app";
+  const $ = (s) => document.querySelector(s);
+  const gate = $("#gate"), inbox = $("#inbox"), list = $("#list"), empty = $("#empty");
+  const tabs = $("#tabs"), counts = $("#counts"), logout = $("#logout"), gateErr = $("#gate-err");
+  let token = "";
+  let items = [];
+  let filter = "pending";
+  let busy = false;
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[ch]));
+  }
+
+  function showGate(message) {
+    gate.hidden = false;
+    inbox.hidden = true;
+    logout.hidden = true;
+    gateErr.textContent = message || "";
+    $("#gate-token").focus();
+  }
+
+  function showInbox() {
+    gate.hidden = true;
+    inbox.hidden = false;
+    logout.hidden = false;
+  }
+
+  function hostOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+  }
+
+  function when(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleString("zh-CN", { hour12: false, month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function visible() {
+    return filter === "all" ? items : items.filter((item) => (item.status || "pending") === filter);
+  }
+
+  function render() {
+    const tally = { pending: 0, accepted: 0, rejected: 0 };
+    for (const item of items) {
+      const st = item.status || "pending";
+      if (tally[st] != null) tally[st] += 1;
+    }
+    for (const btn of tabs.querySelectorAll("button")) {
+      const f = btn.dataset.filter;
+      btn.classList.toggle("on", f === filter);
+      const n = f === "all" ? items.length : tally[f] || 0;
+      btn.textContent = ({ pending: "待定", accepted: "已收录", rejected: "未收录", all: "全部" }[f]) + " " + n;
+    }
+    counts.textContent = `待定 ${tally.pending} · 已收录 ${tally.accepted} · 未收录 ${tally.rejected}`;
+    const rows = visible();
+    empty.hidden = rows.length > 0;
+    list.innerHTML = rows.map((item) => {
+      const st = item.status || "pending";
+      const name = item.name || hostOf(item.url) || item.url;
+      const isPending = st === "pending";
+      return `<article class="item wide ${esc(st)}" data-id="${esc(item.id)}">
+        <div class="head">
+          <h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a></h3>
+          <span class="host">${esc(hostOf(item.url))}</span>
+          <time>${esc(when(item.receivedAt))}</time>
+        </div>
+        <p class="desc">${esc(item.description)}</p>
+        <div class="meta">
+          ${item.category ? `<span class="chip">建议分类：${esc(item.category)}</span>` : ""}
+          ${item.contact ? `<span>联络：${esc(item.contact)}</span>` : ""}
+          <span class="id">${esc(item.id)}</span>
+        </div>
+        <div class="actions">
+          <button type="button" data-act="accepted" ${st === "accepted" ? "disabled" : ""}>收录</button>
+          <button type="button" data-act="rejected" ${st === "rejected" ? "disabled" : ""}>不收录</button>
+          ${isPending ? "" : `<button type="button" data-act="pending">放回待定</button>`}
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  async function load() {
+    if (!token) { showGate(""); return; }
+    try {
+      const response = await fetch(`${API}/api/suggestions?token=${encodeURIComponent(token)}`, { cache: "no-store" });
+      let body = {};
+      try { body = await response.json(); } catch {}
+      if (response.status === 401) {
+        localStorage.removeItem("collect-review-token");
+        token = "";
+        showGate("口令不对。");
+        return;
+      }
+      if (!response.ok || !body.ok) throw new Error(body.error || "读不到收件箱。");
+      items = Array.isArray(body.items) ? body.items : [];
+      showInbox();
+      render();
+    } catch (error) {
+      showGate(error && error.message ? error.message : "没连上收件箱。");
+    }
+  }
+
+  async function decide(id, decision, button) {
+    if (busy) return;
+    busy = true;
+    if (button) button.disabled = true;
+    try {
+      const response = await fetch(`${API}/api/suggestions/decision`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, decision, token }),
+      });
+      let body = {};
+      try { body = await response.json(); } catch {}
+      if (!response.ok || !body.ok) throw new Error(body.error || "没写上。");
+      const index = items.findIndex((item) => item.id === id);
+      if (index >= 0) items[index] = body.item;
+      render();
+    } catch (error) {
+      alert(error && error.message ? error.message : "没写上。");
+      render();
+    } finally {
+      busy = false;
+    }
+  }
+
+  $("#gate-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    token = $("#gate-token").value.trim();
+    if (!token) { gateErr.textContent = "口令还没填。"; return; }
+    localStorage.setItem("collect-review-token", token);
+    load();
+  });
+
+  $("#gate-token").addEventListener("keydown", (event) => event.stopPropagation());
+  $("#gate-token").addEventListener("input", () => { gateErr.textContent = ""; });
+
+  tabs.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-filter]");
+    if (!btn) return;
+    filter = btn.dataset.filter;
+    render();
+  });
+
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-act]");
+    if (!button) return;
+    const id = button.closest(".item").dataset.id;
+    decide(id, button.dataset.act, button);
+  });
+
+  $("#refresh").addEventListener("click", () => load());
+  logout.addEventListener("click", () => {
+    localStorage.removeItem("collect-review-token");
+    token = "";
+    items = [];
+    showGate("");
+  });
+
+  const params = new URLSearchParams(location.search);
+  const fromUrl = params.get("token");
+  token = fromUrl || localStorage.getItem("collect-review-token") || "";
+  if (fromUrl) localStorage.setItem("collect-review-token", fromUrl);
+  if (token) load(); else showGate("");
+})();
+</script>
+</body>
+</html>

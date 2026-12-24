@@ -1,0 +1,24 @@
+"use strict";
+
+const store = require("../lib/github-store");
+const { CORS, json, readEventBody, isAdmin } = require("../lib/http");
+
+exports.handler = async (event) => {
+  const method = String(event.httpMethod || "GET").toUpperCase();
+  if (method === "OPTIONS") return { statusCode: 204, headers: CORS, body: "" };
+  if (method !== "POST") return json(405, { error: "只接受 POST。" });
+  let body;
+  try {
+    body = readEventBody(event);
+  } catch {
+    return json(400, { error: "提交内容不是有效的 JSON。" });
+  }
+  if (!isAdmin(event, body)) return json(401, { error: "需要管理口令。" });
+  try {
+    const record = await store.decideSuggestion(process.env, String(body.id || ""), String(body.decision || ""));
+    return json(200, { ok: true, item: record });
+  } catch (error) {
+    console.error("suggestion decision:", error.status || 500, error.message || error);
+    return json(error.status || 503, { error: error.status ? error.message : "处理结果没有写上，请稍后再试。" });
+  }
+};

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收录意见 API · 中二相关工具收集站</title>
+<style>
+  :root { --ink:#201924; --paper:#fff9ea; --wine:#8c1f3a; --yellow:#ffd028; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100dvh; display:grid; place-items:center; padding:24px;
+    background: radial-gradient(#11674128 1.6px, transparent 2px) 0 0/10px 10px, linear-gradient(115deg,#fff285,#ffcb25);
+    color:var(--ink); font:700 15px/1.6 "Microsoft YaHei",sans-serif; }
+  main { max-width:640px; background:var(--paper); border:4px solid var(--ink); border-radius:20px;
+    box-shadow:7px 7px 0 var(--ink); padding:30px 34px; transform:rotate(-.7deg); }
+  h1 { margin:0 0 6px; font-size:28px; letter-spacing:.02em; }
+  p { margin:8px 0; }
+  code { background:#f1e6c8; border-radius:6px; padding:1px 6px; font-family:Consolas,monospace; }
+  .tag { display:inline-block; background:var(--wine); color:#fff; border-radius:20px; padding:2px 12px; font-size:12px; }
+  a { color:var(--wine); }
+  ul { margin:8px 0 0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">API</span>
+  <h1>收集站 · 收录意见 API</h1>
+  <p>给「<a href="https://moortneli4.top/collect/">中二相关工具收集站</a>」收网友的收录意见用的独立小接口。</p>
+  <ul>
+    <li><code>POST /api/suggestions</code> — 提交一条收录意见（网址、描述等）</li>
+    <li><code>GET /api/suggestions?token=…</code> — 管理列表（需要管理口令）</li>
+    <li><code>POST /api/suggestions/decision</code> — 标记收录 / 不收录（需要管理口令）</li>
+  </ul>
+  <p>吐槽请去收集站页面点「推荐网站」。</p>
+</main>
+</body>
+</html>
