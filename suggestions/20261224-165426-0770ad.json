@@ -1,11 +1,12 @@
 {
   "id": "20261224-165426-0770ad",
   "receivedAt": "2026-12-24T16:54:26.288Z",
-  "status": "pending",
+  "status": "accepted",
   "source": "collect",
   "name": "",
   "url": "https://example.net/suggest-ui-test-2",
   "description": "第二次 UI 自测（等待响应）。",
   "category": "",
-  "contact": ""
+  "contact": "",
+  "decidedAt": "2026-12-24T16:55:32.876Z"
 }
