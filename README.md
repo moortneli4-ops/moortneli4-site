@@ -4,7 +4,7 @@
 
 **中二节奏（CHUNITHM）玩家的个人站 —— 一座小剧场，加一圈顺手做的小站**
 
-[🌐 主站](https://moortneli4.top) ・ [🧰 工具收集站](https://moortneli4.top/collect/) ・ [🏷️ 自制谱 ID 登记](https://moortneli4.top/id/) ・ [📖 开发手册](./运营与开发手册.md)
+[🌐 主站](https://moortneli4.top) ・ [🧰 工具收集站](https://moortneli4.top/collect/) ・ [🏷️ 自制谱 ID 登记](https://moortneli4.top/id/) ・ [📺 B 站主页](https://space.bilibili.com/500049877) ・ [📖 开发手册](./运营与开发手册.md)
 
 </div>
 
@@ -89,6 +89,13 @@ data/             登记表只读镜像（权威数据在 registry 分支）
 - [运维日志](./运维日志.md) — 改动流水
 - [优化说明（2026-12-24～25）](./优化说明-2026-12-24-25.md) — 对外版更新介绍
 - [收录意见 API 说明](./collect-api/README.md)
+
+## 关于作者
+
+莫特奈利斯，来自上海交通大学设计学院。平时打中二节奏（CHUNITHM），偶尔写点自制谱。
+
+- 🌐 个人站：<https://moortneli4.top>
+- 📺 B 站主页：<https://space.bilibili.com/500049877>
 
 ## 致谢
 
