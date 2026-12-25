@@ -91,7 +91,7 @@
       <button type="button" class="refresh" id="refresh">刷新</button>
       <span class="counts" id="counts"></span>
     </div>
-    <p class="note">别人在收集站点「推荐网站」提交的内容会出现在这里。点「收录 / 不收录」只改这里的标记，收录后还需要自己去改 <code>collect/page.js</code>。</p>
+    <p class="note">别人在收集站点「推荐网站」提交的内容会出现在这里。点「收录」会公开网址、名称、描述和分类。改为待定或不收录会撤下投稿卡片。自动同步可能需要几分钟，内置站点不受影响。</p>
     <div class="list" id="list"></div>
     <p class="empty" id="empty" hidden>这里没有收录意见。</p>
   </section>
@@ -174,7 +174,7 @@
           <span class="id">${esc(item.id)}</span>
         </div>
         <div class="actions">
-          <button type="button" data-act="accepted" ${st === "accepted" ? "disabled" : ""}>收录</button>
+          <button type="button" data-act="accepted" ${st === "accepted" ? "disabled" : ""}>收录并公开</button>
           <button type="button" data-act="rejected" ${st === "rejected" ? "disabled" : ""}>不收录</button>
           ${isPending ? "" : `<button type="button" data-act="pending">放回待定</button>`}
         </div>

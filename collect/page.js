@@ -41,6 +41,9 @@ function compareTools(a,b){
  else d=volumes[a]-volumes[b]
  return d?sortAsc?d:-d:a-b
 }
+function escapeCard(value){
+ return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+}
 function render(reason){
  const empty=!!$('.zero')
  $('nav').innerHTML=plugin?'<button class="on" data-tab="back">◀ 回到架子</button>':cats.map((c,i)=>'<button data-tab="'+i+'" class="'+(cat===i?'on':'')+'"><svg viewBox="0 0 30 30"><path d="'+glyph[i]+'"/></svg>'+c+' <span>'+(i?kinds.filter(k=>k===i).length:tools.length)+'</span></button>').join('')
@@ -61,7 +64,7 @@ function render(reason){
   const external=path.startsWith('http'), download=plugin||path.endsWith('.exe')||flag==='下载站', out=external&&!download, act=download?'下载':out?'外站':path==='#plugins'?'查看':'打开'
   const url=download?(external?path:'https://moortneli4.top/collect/files/'+encodeURIComponent(path)):path.startsWith('/')?'https://moortneli4.top'+path:path
   const attrs=out||(download&&external)?'target="_blank" rel="noopener"':download?'download="'+path+'"':''
-  return '<a class="ticket '+(plugin?'t3':'c-'+hues[i])+'" data-i="'+i+'" title="'+(plugin?'':hueName[hues[i]])+'" href="'+url+'" '+attrs+'>'+(flag?'<span class="flag">'+flag+'</span>':'')+'<div class="slip"><small>'+host+'</small><b>'+act+' <i>'+(download?'↓':out?'↗':'›')+'</i></b></div><div class="face"><div class="prop">'+(plugin?stamp([8,3,2,6,0,1,1,1,9,0,4][i]):marks[i]?'<img class="original" src="marks/'+marks[i]+'" alt="">'+(marks[i]==='logo.ico'?stamp(drawings[i]):''):stamp(drawings[i]))+'</div><div class="copy"><h3>'+name+'</h3><p>'+desc+'</p></div></div></a>'
+  return '<a class="ticket '+(plugin?'t3':'c-'+hues[i])+'" data-i="'+i+'" title="'+(plugin?'':hueName[hues[i]])+'" href="'+escapeCard(url)+'" '+attrs+'>'+(flag?'<span class="flag">'+flag+'</span>':'')+'<div class="slip"><small>'+escapeCard(host)+'</small><b>'+act+' <i>'+(download?'↓':out?'↗':'›')+'</i></b></div><div class="face"><div class="prop">'+(plugin?stamp([8,3,2,6,0,1,1,1,9,0,4][i]):marks[i]?'<img class="original" src="marks/'+marks[i]+'" alt="">'+(marks[i]==='logo.ico'?stamp(drawings[i]):''):stamp(drawings[i]))+'</div><div class="copy"><h3>'+escapeCard(name)+'</h3><p>'+escapeCard(desc)+'</p></div></div></a>'
  }).join('')||'<div class="zero">一根瓜也没找到。<button>清空搜索</button></div>'
  $('#num').textContent=n+' 件'
  document.body.classList.toggle('plugin',plugin)
@@ -162,3 +165,30 @@ syncSortUI()
 pane.addEventListener('scroll',()=>document.body.classList.toggle('pane-scrolled',pane.scrollTop>8),{passive:true})
 render()
 stageMotion.enter(plugin?'plugins':'shelf')
+
+// Only load the public projection. Never download the submission inbox here.
+async function loadApprovedSites(){
+ const response=await fetch('https://raw.githubusercontent.com/moortneli4-ops/moortneli4-site/collect-suggestions/catalog.json',{cache:'no-cache'})
+ if(!response.ok)throw new Error('收录目录暂不可用')
+ const entries=await response.json()
+ if(!Array.isArray(entries))return
+ const known=new Set(tools.map(t=>new URL(t[3],'https://moortneli4.top/collect/').href))
+ const initial=tools.length
+ for(const item of entries){
+  if(!item||typeof item.url!=='string')continue
+  let url
+  try{url=new URL(item.url)}catch{continue}
+  if(!['https:','http:'].includes(url.protocol)||url.username||url.password||known.has(url.href))continue
+  known.add(url.href)
+  const category=cats.indexOf(item.category)
+  const name=String(item.name||url.hostname).slice(0,60)
+  const desc=String(item.description||'').slice(0,300)
+  tools.push([name,desc,url.hostname,url.href])
+  kinds.push(category>0?category:2)
+  hues.push('r')
+  volumes.push(1)
+  drawings.push(4)
+ }
+ if(tools.length!==initial&&!plugin)askSort()
+}
+loadApprovedSites().catch(()=>console.warn('未能更新投稿目录，保留内置工具。'))
