@@ -215,3 +215,5 @@ body.plugin .suggest-open{display:none}
  .suggest-two{grid-template-columns:1fr}
  .suggest-actions button{padding:7px 14px}
 }
+/* 2026-12-25 下载站标记：卡片右上角的小贴纸 */
+.ticket .flag{position:absolute;top:-11px;right:12px;z-index:4;background:var(--ink);color:var(--yellow);border:2px solid var(--ink);border-radius:9px;padding:0 7px;font:900 11px/1.55 "Microsoft YaHei",sans-serif;letter-spacing:.04em;box-shadow:0 0 0 2px #fff9ea;transform:rotate(4deg);white-space:nowrap;pointer-events:none}

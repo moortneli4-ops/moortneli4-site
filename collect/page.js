@@ -1,5 +1,5 @@
-const marks=['sdvx.png','logo.ico','chuni-const.svg','logo.ico','pgko.png',null,'penguin.svg','logo.ico','logo.ico','rhythmarchive.svg','performai.svg','deepchuni.ico','lxns.png','rinnet.svg','munet.png',null,'mysterianet.svg','otogame.svg','chunisupport.png','reiwa.png','wikiwiki.png',null]
-const drawings=[0,1,2,3,5,6,7,8,9,0,1,2,3,4,5,4,7,8,7,0,1,2]
+const marks=['sdvx.png','logo.ico','chuni-const.svg','logo.ico','pgko.png',null,'penguin.svg','logo.ico','logo.ico','rhythmarchive.svg','performai.svg','deepchuni.ico','lxns.png','rinnet.svg','munet.png',null,'mysterianet.svg','otogame.svg','chunisupport.png','reiwa.png','wikiwiki.png',null,'chusearchsong.png','chusearchsong.png']
+const drawings=[0,1,2,3,5,6,7,8,9,0,1,2,3,4,5,4,7,8,7,0,1,2,3,4]
 const tools=[
 ['官谱谱面预览','按曲风、难度浏览官谱视频','sdvx.in','https://sdvx.in/chunithm.php'],
 ['官谱便捷查询','查歌名、等级与 BPM','moortneli4.top/songs','/songs/'],
@@ -22,10 +22,13 @@ const tools=[
 ['ChuniSupport','CHUNITHM 成绩管理 · 谱面记录统计（查鸟率）· chunirec 替代','chunisupport.net','https://chunisupport.net/tools/chart-stats'],
 ['音ゲーツール置き場','Qman 的音游小工具：定数表、Best 枠图片、平均分计算、馅蜜 checker','reiwa.f5.si','https://reiwa.f5.si/'],
 ['CHUNITHM 攻略 Wiki','CHUNITHM 日文攻略维基：乐曲 / 角色 / 地图 / 更新情报','wikiwiki.jp/chunithmwiki','https://wikiwiki.jp/chunithmwiki/'],
-['Chunithm Stories Project','CHUNITHM 原创曲人物故事中文翻译 · 剧情站','copel-popn.github.io','https://copel-popn.github.io/#/']]
-const cats=['全部工具','自制工具','资源类','查分服务类','私服类','Wiki','剧情站'], kinds=[2,2,2,1,1,1,1,1,1,2,2,3,3,4,4,4,4,4,3,2,5,6]
-const hues=['g','y','r','y','r','r','r','y','y','r','r','r','r','r','r','r','r','r','g','g','g','r']
-const volumes=[5,3,4,3,3,2,1,2,2,4,3,4,4,4,3,3,3,3,4,4,5,4]
+['Chunithm Stories Project','CHUNITHM 原创曲人物故事中文翻译 · 剧情站','copel-popn.github.io','https://copel-popn.github.io/#/'],
+['chusearchsong','中二查歌 · 谱面预览 · 吃分推荐，可下载的查歌软件','chusearchsong.devintom.top','https://chusearchsong.devintom.top/'],
+['中二查歌 网页版','中二查歌的网页版 · 免下载，直接用浏览器查（部分功能受限）','zecgweb.devintom.top','https://zecgweb.devintom.top/']]
+const cats=['全部工具','自制工具','资源类','查分服务类','私服类','Wiki','剧情站'], kinds=[2,2,2,1,1,1,1,1,1,2,2,3,3,4,4,4,4,4,3,2,5,6,3,3]
+const hues=['g','y','r','y','r','r','r','y','y','r','r','r','r','r','r','r','r','r','g','g','g','r','r','r']
+const volumes=[5,3,4,3,3,2,1,2,2,4,3,4,4,4,3,3,3,3,4,4,5,4,4,4]
+const flags={22:'下载站',23:'网页版'}
 const hueName={y:'黄色 · 站主旗下',r:'红色 · 中文站',g:'绿色 · 外文 / 繁體站'}, hueOrder={y:0,r:1,g:2}
 let sortBy='tag',sortAsc=true,sorting=false,sortQueued=false
 const $=s=>document.querySelector(s), q=$('input'), pane=$('main>section')
@@ -54,10 +57,11 @@ function render(reason){
  const n=list.length
  $('#list').innerHTML=list.map(i=>{
   const [name,desc,host,path]=plugin?plugins[i]:tools[i]
-  const external=path.startsWith('http'), download=plugin||path.endsWith('.exe'), out=external&&!download, act=download?'下载':out?'外站':path==='#plugins'?'查看':'打开'
+  const flag=plugin?'':flags[i]||''
+  const external=path.startsWith('http'), download=plugin||path.endsWith('.exe')||flag==='下载站', out=external&&!download, act=download?'下载':out?'外站':path==='#plugins'?'查看':'打开'
   const url=download?(external?path:'https://moortneli4.top/collect/files/'+encodeURIComponent(path)):path.startsWith('/')?'https://moortneli4.top'+path:path
   const attrs=out||(download&&external)?'target="_blank" rel="noopener"':download?'download="'+path+'"':''
-  return '<a class="ticket '+(plugin?'t3':'c-'+hues[i])+'" data-i="'+i+'" title="'+(plugin?'':hueName[hues[i]])+'" href="'+url+'" '+attrs+'><div class="slip"><small>'+host+'</small><b>'+act+' <i>'+(download?'↓':out?'↗':'›')+'</i></b></div><div class="face"><div class="prop">'+(plugin?stamp([8,3,2,6,0,1,1,1,9,0,4][i]):marks[i]?'<img class="original" src="marks/'+marks[i]+'" alt="">'+(marks[i]==='logo.ico'?stamp(drawings[i]):''):stamp(drawings[i]))+'</div><div class="copy"><h3>'+name+'</h3><p>'+desc+'</p></div></div></a>'
+  return '<a class="ticket '+(plugin?'t3':'c-'+hues[i])+'" data-i="'+i+'" title="'+(plugin?'':hueName[hues[i]])+'" href="'+url+'" '+attrs+'>'+(flag?'<span class="flag">'+flag+'</span>':'')+'<div class="slip"><small>'+host+'</small><b>'+act+' <i>'+(download?'↓':out?'↗':'›')+'</i></b></div><div class="face"><div class="prop">'+(plugin?stamp([8,3,2,6,0,1,1,1,9,0,4][i]):marks[i]?'<img class="original" src="marks/'+marks[i]+'" alt="">'+(marks[i]==='logo.ico'?stamp(drawings[i]):''):stamp(drawings[i]))+'</div><div class="copy"><h3>'+name+'</h3><p>'+desc+'</p></div></div></a>'
  }).join('')||'<div class="zero">一根瓜也没找到。<button>清空搜索</button></div>'
  $('#num').textContent=n+' 件'
  document.body.classList.toggle('plugin',plugin)
