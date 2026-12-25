@@ -1,0 +1,31 @@
+name: Publish approved collection entries
+on:
+  push:
+    branches: [collect-suggestions]
+    paths: ['suggestions/*.json', '.github/catalog.cjs', '.github/workflows/catalog.yml']
+permissions:
+  contents: write
+concurrency:
+  group: collect-catalog
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: collect-suggestions
+      - name: Export approved public fields only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin collect-suggestions
+            git checkout --detach FETCH_HEAD
+            node .github/catalog.cjs
+            git add -- catalog.json
+            git diff --cached --quiet && exit 0
+            git commit -m '刷新公开收录目录'
+            git push origin HEAD:collect-suggestions && exit 0
+          done
+          exit 1
