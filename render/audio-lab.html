@@ -78,14 +78,14 @@ async function run(){
     say("STREAMINFO "+JSON.stringify(flacInfo(raw)));
     say("\n[2] 新建 AudioContext ({sampleRate:48000}) …");
     let ctx; try{ctx=new AudioContext({sampleRate:48000});say("AudioContext ok state="+ctx.state+" rate="+ctx.sampleRate)}catch(e){say("AudioContext FAIL "+e.name+": "+e.message);return}
-    say("\n[3] 解码原始 FLAC（先测 3 个）:");
-    for(const e of samples.slice(0,3)){
+    say("\n[3] 解码原始 FLAC（全部 18 个）:");
+    for(const e of samples){
       const bytes=b.slice(e.offset,e.offset+e.length); const r=await attempt(ctx,bytes.buffer);
       say(e.name+" "+(r.ok?"OK "+r.frames+"f/"+r.rate+"Hz/"+r.channels+"ch/"+r.ms+"ms":"FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)"));
       await sleep(50);
     }
-    say("\n[4] 把 STREAMINFO 的 total samples 从 0 改成 meta.frames 后再解码（先测 3 个）:");
-    for(const e of samples.slice(0,3)){
+    say("\n[4] 把 STREAMINFO 的 total samples 从 0 改成 meta.frames 后再解码（全部 18 个）:");
+    for(const e of samples){
       const patched=patchTotal(b.slice(e.offset,e.offset+e.length),e.meta.frames); const info=flacInfo(patched);
       const r=await attempt(ctx,patched.buffer);
       say(e.name+" total="+info.total+" "+(r.ok?"OK "+r.frames+"f/"+r.rate+"Hz/"+r.channels+"ch/"+r.ms+"ms":"FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)"));
@@ -98,6 +98,16 @@ async function run(){
       const r=await attempt(ctx,mb,30000);
       say(r.ok?"MP3 OK "+r.frames+"f/"+r.rate+"Hz/"+r.channels+"ch/"+r.dur.toFixed(2)+"s/"+r.ms+"ms":"MP3 FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)");
     }catch(e){say("MP3 fetch FAIL "+e.name+": "+e.message)}
+    say("\n[6] 模拟 app 的 repair+并发解码（每批 4 个）:");
+    let ctx2; try{ctx2=new AudioContext({sampleRate:48000});}catch(e){say("ctx2 FAIL "+e.message);ctx2=ctx;}
+    for(let at=0;at<samples.length;at+=4){
+      const batch=samples.slice(at,at+4);
+      const rs=await Promise.all(batch.map(async e=>{
+        const patched=patchTotal(b.slice(e.offset,e.offset+e.length),e.meta.frames);
+        return [e.name, await attempt(ctx2,patched.buffer,30000)];
+      }));
+      for(const [name,r] of rs)say(name+" "+(r.ok?"OK "+r.frames+"f/"+r.ms+"ms":"FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)"));
+    }
     say("\n诊断结束。");
   }catch(e){say("\nERROR "+e.name+": "+e.message+"\n"+(e.stack||""))}
 }
