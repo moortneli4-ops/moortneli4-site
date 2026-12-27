@@ -69,24 +69,29 @@ a{color:#8c1f3a}
 }`);
     };
     const noAlpha=s=>s.replace(/\bbool\s+alphaPass\s*\([^)]*\)\s*\{[\s\S]*?\n\}/,"bool alphaPass(float a) { return true; }");
-    const variants=[["原样",s=>s],["局部 int（已上线回退）",copy],["float(uAlphaFunc) 转换",floatCast],["bool uniform 标志",boolFlags],["switch 选择",switchForm],["关闭 alphaPass（仅对照）",noAlpha]];
+    const renamed=s=>s.replace(/\buAlphaFunc\b/g,"uAlphaFunctionCode");
+    const arrayOne=s=>s.replace(/\buAlphaFunc\s*==/g,"uAlphaFunc[0] ==").replace(/\buniform\s+int\s+uAlphaFunc\s*;/,"uniform int uAlphaFunc[1];");
+    const variants=[["原样",s=>s],["局部 int（已上线回退）",copy],["float(uAlphaFunc) 转换",floatCast],["bool uniform 标志",boolFlags],["switch 选择",switchForm],["改名 uAlphaFunctionCode",renamed],["声明为 int[1] 并取 [0]",arrayOne],["关闭 alphaPass（仅对照）",noAlpha]];
     const rows=[];
     for(const [label,xf] of variants){
-      let ok=0;let firstLog="";let first="";
+      let ok=0;let firstLog="";let first="";const marks=[];
       for(const f of frags){
         const source=xf(f.fragment);const sh=gl.createShader(gl.FRAGMENT_SHADER);
         gl.shaderSource(sh,source);gl.compileShader(sh);
-        if(gl.getShaderParameter(sh,gl.COMPILE_STATUS))ok++;else if(!firstLog){first=f.name;firstLog=gl.getShaderInfoLog(sh)||"(无日志)";}
+        const good=gl.getShaderParameter(sh,gl.COMPILE_STATUS);marks.push(good?"✓":"✗");
+        if(good)ok++;else if(!firstLog){first=f.name;firstLog=gl.getShaderInfoLog(sh)||"(无日志)";}
         gl.deleteShader(sh);
       }
-      rows.push({label,ok,first,firstLog});
+      rows.push({label,ok,first,firstLog,marks});
     }
     const tb=document.getElementById("result");
     for(const r of rows){
       const tr=tb.insertRow();tr.insertCell().textContent=r.label;
       const c2=tr.insertCell();c2.className=r.ok===frags.length?"ok":"bad";c2.textContent=r.ok+"/"+frags.length;
+      const c3=tr.insertCell();c3.className=r.ok===frags.length?"ok":"bad";c3.textContent=r.marks.map((x,i)=>(i+1)+x).join(" ");
       tr.insertCell().textContent=r.ok===frags.length?"全部通过":r.first+"\n"+r.firstLog;
     }
+    const legend=document.createElement("div");legend.className="box";legend.textContent="编号："+frags.map((f,i)=>(i+1)+"="+f.name).join("  ");document.getElementById("result").after(legend);
     out.className="box "+(rows[0].ok===frags.length?"ok":"bad");
     out.textContent="共 "+frags.length+" 个 Fragment Shader。原样结果供确认是否命中同一驱动问题。";
   }catch(e){out.className="box bad";out.textContent="诊断失败: "+(e&&e.stack||e);}
