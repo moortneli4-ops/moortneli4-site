@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shader 编译诊断 · 中二谱面渲染器</title>
+<style>
+body{margin:0;background:#f3e6c8;color:#1c1420;font:16px/1.7 sans-serif}
+main{max-width:960px;margin:auto;padding:18px}
+h1{font-size:24px;margin:0 0 10px}
+.box{background:#fffdf7;border:2px solid #1c1420;border-radius:12px;padding:14px 18px;margin:12px 0}
+code,pre{white-space:pre-wrap;word-break:break-word;font-family:Consolas,monospace;font-size:13px}
+table{border-collapse:collapse;width:100%;background:#fffdf7}
+th,td{border:1px solid #5d5148;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f5c518}
+.ok{color:#187a35;font-weight:700}.bad{color:#c12617;font-weight:700}.pending{color:#7a5b00}
+a{color:#8c1f3a}
+</style>
+</head>
+<body>
+<main>
+<h1>Shader 编译诊断 <small>· 2026-12-28</small></h1>
+<p><a href="./">← 返回中二谱面渲染器</a></p>
+<p>本页只做离线着色器编译测试，不修改任何设置。请把本页结果截图给站主。</p>
+<div id="env" class="box">正在读取 GPU 信息…</div>
+<div id="out" class="box pending">正在获取落雪当前音符 Shader…</div>
+<table id="result"></table>
+<div class="box">测试方法：从落雪 manifest → <code>chunithm.bin</code> 取出 6 个 Fragment Shader，原样及几种改写后分别调用 <code>gl.compileShader</code>。只测试编译，不渲染。</div>
+</main>
+<script>
+(async()=>{
+  const out=document.getElementById("out");
+  const env=document.getElementById("env");
+  try{
+    const c=document.createElement("canvas");
+    const gl=c.getContext("webgl2",{failIfMajorPerformanceCaveat:false});
+    if(!gl)throw Error("此浏览器没有 WebGL2");
+    const dbg=gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+    env.textContent="UA: "+navigator.userAgent+"\nGPU: "+gpu+"\nVendor: "+(dbg?gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR));
+    const manifest=await (await fetch("https://assets2.lxns.net/chunithm/engine/manifest.json",{cache:"no-store"})).json();
+    const buffer=await (await fetch(new URL("chunithm.bin",manifest.base).href,{cache:"no-store"})).arrayBuffer();
+    const bytes=new Uint8Array(buffer),dv=new DataView(buffer),n=dv.getUint32(8,true);
+    const idx=JSON.parse(new TextDecoder().decode(bytes.subarray(12,12+n)));
+    const shaders=idx.entries.filter(e=>e.kind==="shader");
+    const frags=shaders.map(e=>({name:e.name,fragment:new TextDecoder().decode(bytes.subarray(e.offset,e.offset+e.length)).split("\0")[1]}));
+    if(!frags.length||frags.some(x=>!x.fragment))throw Error("Shader 解析失败");
+    const copy=s=>s.replace(/\buAlphaFunc\s*==/g,"alphaFunctionValue ==").includes("uAlphaFunc ==")?s:s.replace(/(bool\s+alphaPass\s*\([^)]*\)\s*\{)/,"$1\n  int alphaFunctionValue = uAlphaFunc;").replace(/\buAlphaFunc\s*==/g,"alphaFunctionValue ==");
+    const floatCast=s=>s.replace(/\buAlphaFunc\s*==\s*(\d+)/g,"float(uAlphaFunc) == $1.0");
+    const boolFlags=s=>{
+      let k=0; let t=s.replace(/\buAlphaFunc\s*==\s*(\d+)/g,(_,d)=>"alphaFuncIs"+d);
+      let decl=""; for(let i=1;i<=8;i++)decl+="uniform bool alphaFuncIs"+i+";\n";
+      return t.replace(/\bbool\s+alphaPass\s*\(/g,decl+"bool alphaPass(");
+    };
+    const switchForm=s=>{
+      const re=/\bbool\s+alphaPass\s*\([^)]*\)\s*\{[\s\S]*?\n\}/;
+      return s.replace(re,`bool alphaPass(float a) {
+  switch (uAlphaFunc) {
+    case 1: return false;
+    case 2: return a < uAlphaRef;
+    case 3: return a == uAlphaRef;
+    case 4: return a <= uAlphaRef;
+    case 5: return a > uAlphaRef;
+    case 6: return a != uAlphaRef;
+    case 7: return a >= uAlphaRef;
+    case 8: return true;
+    default: return false;
+  }
+}`);
+    };
+    const noAlpha=s=>s.replace(/\bbool\s+alphaPass\s*\([^)]*\)\s*\{[\s\S]*?\n\}/,"bool alphaPass(float a) { return true; }");
+    const variants=[["原样",s=>s],["局部 int（已上线回退）",copy],["float(uAlphaFunc) 转换",floatCast],["bool uniform 标志",boolFlags],["switch 选择",switchForm],["关闭 alphaPass（仅对照）",noAlpha]];
+    const rows=[];
+    for(const [label,xf] of variants){
+      let ok=0;let firstLog="";let first="";
+      for(const f of frags){
+        const source=xf(f.fragment);const sh=gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(sh,source);gl.compileShader(sh);
+        if(gl.getShaderParameter(sh,gl.COMPILE_STATUS))ok++;else if(!firstLog){first=f.name;firstLog=gl.getShaderInfoLog(sh)||"(无日志)";}
+        gl.deleteShader(sh);
+      }
+      rows.push({label,ok,first,firstLog});
+    }
+    const tb=document.getElementById("result");
+    for(const r of rows){
+      const tr=tb.insertRow();tr.insertCell().textContent=r.label;
+      const c2=tr.insertCell();c2.className=r.ok===frags.length?"ok":"bad";c2.textContent=r.ok+"/"+frags.length;
+      tr.insertCell().textContent=r.ok===frags.length?"全部通过":r.first+"\n"+r.firstLog;
+    }
+    out.className="box "+(rows[0].ok===frags.length?"ok":"bad");
+    out.textContent="共 "+frags.length+" 个 Fragment Shader。原样结果供确认是否命中同一驱动问题。";
+  }catch(e){out.className="box bad";out.textContent="诊断失败: "+(e&&e.stack||e);}
+})();
+</script>
+</body>
+</html>
