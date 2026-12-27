@@ -63,3 +63,14 @@ netlify deploy --prod --site d584be28-8b23-42ce-95e2-98b92219d503 --dir public -
 （.netlify 状态不会自动写到 collect-api 子目录，所以用 `--site` 指定。）
 `build.cjs` 用 esbuild 把 `lib/render-feedback.mjs`（含 `@netlify/blobs`）打包成
 `functions/render-feedback.mjs`，后者是生成文件，不入库。
+
+## 渲染器资源代理 `/api/render-asset?url=...`
+
+QQ 的 Android WebView（Chrome 114）无法解码落雪 `assets2.lxns.net` 的
+`Content-Encoding: br` immutable 引擎资产（2026-12-28 实机诊断：未压缩的 manifest、
+谱面、jacket 正常，带 br 的 judge-timing.bin / chunithm.bin / resources.json 全部
+TypeError: Failed to fetch）。`lib/render-asset.mjs`（构建到
+`functions/render-asset.mjs`）只代理 `https://assets2.lxns.net/` 的 GET/HEAD 资源：
+Node fetch 解码上游 br/gzip 后重新流式返回，**不复制 Content-Encoding 与压缩
+Content-Length**；允许跨域、可长期缓存。前端 `render` 的 `fetchRetry.ts` 只在
+直连 CDN 出现网络错误后切到此路径，并记住本会话剩余请求。
