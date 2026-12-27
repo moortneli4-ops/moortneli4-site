@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网络诊断 · 中二谱面渲染器</title>
+<style>
+body{margin:0;background:#f3e6c8;color:#1c1420;font:16px/1.6 sans-serif}
+main{max-width:980px;margin:auto;padding:16px}
+h1{font-size:23px;margin:0 0 10px}.box{background:#fffdf7;border:2px solid #1c1420;border-radius:12px;padding:10px 14px;margin:10px 0}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 Consolas,monospace;margin:0}
+table{border-collapse:collapse;width:100%;background:#fffdf7}th,td{border:1px solid #5d5148;padding:5px 8px;text-align:left;vertical-align:top;font-size:14px}th{background:#f5c518}
+.ok{color:#187a35;font-weight:700}.bad{color:#c12617;font-weight:700}
+a{color:#8c1f3a}
+</style>
+</head>
+<body><main>
+<h1>网络诊断 <small>· 2026-12-28</small></h1>
+<p><a href="./">← 返回中二谱面渲染器</a>　<a href="./shader-lab.html">Shader 诊断</a></p>
+<p>此页只测试对落雪资源站的请求，不改任何设置。请把本页文字或截图发给站主。</p>
+<div id="env" class="box">正在读取浏览器信息…</div>
+<div id="progress" class="box">正在测试，请等几秒…</div>
+<table id="result"></table>
+<button id="again" type="button" style="margin-top:12px;padding:8px 16px">全部重新测试</button>
+<p style="font-size:13px">测试只下载以下资源：manifest.json、2891.txt（谱面）、judge-timing.bin（471 字节）、chunithm.bin（约 1.4 MB）。</p>
+</main>
+<script>
+const judge="https://assets2.lxns.net/chunithm/engine/releases/20261121-tap-miss/judge-timing.bin";
+const tests=[
+ ["manifest","https://assets2.lxns.net/chunithm/engine/manifest.json",{cache:"no-store"}],
+ ["chart 2891","https://assets2.lxns.net/chunithm/chart/2891.txt",{}],
+ ["judge-timing.bin 普通",""+judge,{}],
+ ["judge-timing.bin no-store",""+judge,{cache:"no-store"}],
+ ["judge-timing.bin 加 query",""+judge+"?netlab="+Date.now(),{}],
+ ["judge-timing.bin no-cors（仅看是否解析）",""+judge,{mode:"no-cors"}],
+ ["manifest 再加 query","https://assets2.lxns.net/chunithm/engine/manifest.json?netlab="+Date.now(),{cache:"no-store"}],
+ ["chunithm.bin 1.4MB","https://assets2.lxns.net/chunithm/engine/releases/20261121-tap-miss/chunithm.bin",{cache:"no-store"}],
+ ["同站 about 页","https://moortneli4.top/render/about.html",{cache:"no-store"}],
+];
+const env=document.getElementById("env"),prog=document.getElementById("progress"),tb=document.getElementById("result");
+function info(){let lines=["UA: "+navigator.userAgent];try{lines.push("UAData: "+JSON.stringify(navigator.userAgentData));}catch{}lines.push("Platform: "+navigator.platform+" | vendor: "+navigator.vendor);lines.push("onLine: "+navigator.onLine+" | secure: "+window.isSecureContext+" | origin: "+location.origin);return lines.join("\n");}
+env.innerText=info();
+async function run(){
+ tb.innerHTML="";let i=0;prog.innerText="正在测试…";
+ for(const [label,url,opts] of tests){
+  const row=tb.insertRow();row.insertCell().innerText=label;const c=row.insertCell();const d=row.insertCell();c.innerText="…";
+  const started=performance.now();
+  try{
+   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);
+   const r=await fetch(url,{...opts,signal:ac.signal});clearTimeout(timer);
+   const ct=r.headers.get("content-encoding"),cl=r.headers.get("content-length"),type=r.type;
+   let n="";
+   if(r.type!=="opaque"){const b=await r.arrayBuffer();n=" bytes="+b.byteLength;}
+   c.innerText="HTTP "+r.status+" "+r.statusText;c.className=r.ok||r.type==="opaque"?"ok":"bad";
+   d.innerText=Math.round(performance.now()-started)+"ms type="+type+(cl?" cl="+cl:"")+(ct?" enc="+ct:"")+n;
+  }catch(e){
+   c.innerText="失败";c.className="bad";d.innerText=Math.round(performance.now()-started)+"ms "+String(e&&e.name)+": "+(e&&e.message||e);
+  }
+  i++;prog.innerText="已测 "+i+"/"+tests.length+" 项";
+  await new Promise(r=>setTimeout(r,80));
+ }
+ // XHR is a separate network stack entry; see whether it reaches the same URL.
+ {
+  const row=tb.insertRow();row.insertCell().innerText="judge-timing.bin 用 XHR";const c=row.insertCell();const d=row.insertCell();c.innerText="…";const st=performance.now();
+  try{await new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open("GET",judge+"?xhr="+Date.now());x.responseType="arraybuffer";x.onload=()=>{c.innerText="HTTP "+x.status;c.className=x.status===200?"ok":"bad";d.innerText=Math.round(performance.now()-st)+"ms bytes="+(x.response?x.response.byteLength:0);res();};x.onerror=()=>{c.innerText="失败";c.className="bad";d.innerText=Math.round(performance.now()-st)+"ms onerror";res();};x.ontimeout=()=>{c.innerText="超时";c.className="bad";d.innerText="timeout";res();};x.timeout=12000;x.send();});}catch(e){c.innerText="失败";c.className="bad";d.innerText=String(e);}
+ }
+ prog.innerText="测试完成（共 "+tb.rows.length+" 项）";
+}
+document.getElementById("again").onclick=()=>run();
+run();
+</script>
+</body></html>
