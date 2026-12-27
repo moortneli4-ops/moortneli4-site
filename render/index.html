@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="image" href="./score-frames/frame-00000005.png"><link rel="icon" href="/render/renderer-slice.svg"><title>中二谱面渲染器 · 莫特奈利斯</title>  <script type="module" crossorigin src="/render/assets/index-DHtQP4UC.js"></script>
+<link rel="preload" as="image" href="./score-frames/frame-00000005.png"><link rel="icon" href="/render/renderer-slice.svg"><title>中二谱面渲染器 · 莫特奈利斯</title>  <script type="module" crossorigin src="/render/assets/index-CxsFknXZ.js"></script>
   <link rel="stylesheet" crossorigin href="/render/assets/index-BDx_DeTQ.css">
 </head>
 <body data-status="loading">
@@ -23,7 +23,7 @@
 <select disabled="" id="difficulty-select"></select>
 </label><div class="tools views"><button id="focus">专注</button><button id="fullscreen">全屏</button></div></div>
 <p class="error-box" hidden="" id="error-box" role="alert"></p>
-<button class="button secondary retry-button" hidden="" id="retry-button" type="button">重新加载</button><button type="button" id="choose-audio" hidden>选择本地音频</button><input id="local-audio" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" hidden>
+<button class="button secondary retry-button" hidden="" id="retry-button" type="button">重新加载</button><button type="button" id="choose-audio" hidden>选择本地音频</button><input id="local-audio" type="file" accept="audio/*,.awb,.wav,.mp3,.ogg,.m4a,.flac" hidden>
 <section aria-label="谱面画面" class="stage-card">
 <div class="canvas-wrap">
 <canvas aria-label="CHUNITHM 谱面预览" id="chart-canvas" tabindex="0">
@@ -375,7 +375,7 @@
 <div id="results"></div><div class="tools"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button><span class="note">点曲目播放，点 ＋ 加入全曲导出队列</span></div></div></dialog>
 <dialog class="studio" id="tools-dialog"><div class="sheet"><h2>懒人设置<button class="close" aria-label="关闭">×</button></h2>
 <h3>画面预设</h3><div class="modes"><button id="clean-mode">纯净观感</button><button id="full-mode">火力全开</button><button id="profile-out">导出设置</button><button id="profile-in">导入设置</button></div><input hidden type="file" accept=".json" id="profile-file"><p class="note" id="profile-note" role="status"></p><h3>资源管理</h3><div id="resources"></div>
-<h3>本机 HDD</h3><div class="tools"><button id="link-hdd">绑定目录</button><button id="restore-hdd">重新授权</button><button id="load-hdd">读取曲库</button><button id="unlink-hdd">解除绑定</button></div><p id="hdd-state" class="note">选择包含 data 的目录。授权后可读取曲库与名片。仅有 AWB 时另选 WAV、MP3 或 OGG。</p></div></dialog>
+<h3>本机 HDD</h3><div class="tools"><button id="link-hdd">绑定目录</button><button id="restore-hdd">重新授权</button><button id="load-hdd">读取曲库</button><button id="unlink-hdd">解除绑定</button></div><p id="hdd-state" class="note">选择包含 data 的目录。授权后可读取曲库与名片；AWB 音频会在浏览器本地解码，不上传。</p></div></dialog>
 <dialog class="studio" id="jump-dialog"><div class="sheet"><h2>精确定位<button class="close">×</button></h2><input id="jump-value" placeholder="01:23.456、秒数或 #12"><div class="tools"><button id="jump-prev">上一帧</button><button id="jump-next">下一帧</button><button id="jump-now">跳转</button></div><p class="note" id="jump-note">按导出帧率步进 · 暂停时也可按 , 和 .</p></div></dialog>
 <footer class="credits">
 <p>引擎源码：<a href="https://github.com/Lxns-Network/maimai-prober-frontend/tree/main/packages/chunithm-chart-engine" rel="noreferrer" target="_blank">Lxns-Network / maimai-prober-frontend</a></p>

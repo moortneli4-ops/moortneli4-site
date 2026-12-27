@@ -7,8 +7,9 @@
 - Upstream frontend runtime files under `src/pages/public/Chart/`:
   https://github.com/Lxns-Network/maimai-prober-frontend
   (MIT); see `licenses/maimai-prober-frontend.LICENSE`.
-- `cricodecs@1.0.2` (ISC) by LeadRDRK / kohos, used only by the local Vite
-  middleware to decode CRI AWB/HCA audio. See `licenses/cricodecs.LICENSE`.
+- `cricodecs@1.0.2` (ISC) by LeadRDRK / kohos, used for in-browser WASM and
+  local Vite-middleware decoding of CRI AWB/HCA audio. See
+  `licenses/cricodecs.LICENSE`.
 - Local-only changes to the copied engine: `src/notes/airSlideParts.ts` maps
   pink AIR slides to the available green geometry because the public note pack
   does not ship the PNK marker models. All other engine production files are
