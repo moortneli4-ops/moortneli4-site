@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目说明 · 中二谱面渲染器</title>
+<meta name="description" content="中二谱面渲染器：为自制谱 / 官谱谱面预览、自定义演出与录制而生的网页渲染器。">
+<link rel="icon" href="./favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1420; --paper:#f3e6c8; --cream:#fffdf7; --moss:#46b86a; --tomato:#e23d2a;
+  --sun:#f5c518; --wine:#8c1f3a; --muted:#5d5148; --line:#2e2630;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); line-height:1.85;
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(28,20,32,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(28,20,32,.035) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--wine);text-underline-offset:3px}
+a:hover{color:var(--tomato)}
+.bar{background:var(--ink);color:var(--cream);padding:12px 22px;font-size:14px}
+.bar .in{max-width:1060px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bar a{color:var(--cream);text-decoration:none}
+.bar a:hover{color:var(--sun)}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 60px}
+.hero{
+  position:relative;display:flex;gap:22px;align-items:center;
+  background:var(--cream);border:3px solid var(--ink);border-radius:18px;
+  box-shadow:8px 8px 0 var(--ink);padding:26px 30px;
+}
+.hero img{width:92px;height:auto;flex:none}
+.eyebrow{margin:0;color:var(--wine);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{margin:2px 0 4px;font-size:clamp(28px,5vw,48px);line-height:1.25;font-family:"ZCOOL KuaiLe","Noto Serif SC",sans-serif;font-weight:400}
+.tagline{margin:0;color:var(--muted);font-size:clamp(16px,2vw,20px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.button{
+  display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:8px 22px;
+  background:var(--tomato);color:#fff;text-decoration:none;font-weight:700;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.button.alt{background:var(--moon,#f5c518);color:var(--ink)}
+.button:hover{color:#fff;transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+.toc a{font-size:13px;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:3px 13px;background:#fff8e8}
+.toc a:hover{background:var(--sun)}
+section{background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:20px 30px;margin-top:22px;box-shadow:4px 4px 0 rgba(28,20,32,.85)}
+h2{display:flex;align-items:center;gap:10px;font-size:24px;margin:0 0 8px;line-height:1.35}
+h2:before{content:"";flex:none;width:12px;height:24px;border-radius:4px;background:var(--moss);border:2px solid var(--ink);transform:rotate(-4deg)}
+h3{font-size:18px;margin:20px 0 4px;color:var(--wine)}
+p{margin:7px 0}
+ul,ol{margin:5px 0;padding-left:1.4em}
+li{margin:5px 0}
+.lead{font-size:18px}
+.note{background:#fff1be;border:1px solid #b18a18;border-left:6px solid var(--sun);border-radius:8px;padding:10px 16px;margin:12px 0}
+.warning{background:#fff0ea;border:1px solid #cf998b;border-left:6px solid var(--tomato);border-radius:8px;padding:10px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.card{border:2px solid var(--ink);border-radius:10px;background:#fffaf0;padding:8px 16px 10px;break-inside:avoid}
+.card h3{margin:0 0 2px}
+.card p,.card ul{font-size:15px;margin:4px 0}
+.thanks{border-color:#b18a18;background:#fff5cf}
+.thanks h2:before{background:var(--sun)}
+.thanks strong{font-size:1.04em}
+.muted{color:var(--muted);font-size:14px}
+.footer{color:var(--muted);text-align:center;font-size:14px;margin-top:28px}
+.footer a{margin:0 5px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;background:#efe2bf;border-radius:4px;padding:1px 5px;word-break:break-word}
+.toplink{text-align:right;font-size:13px;margin:0}
+@media(max-width:720px){
+  .wrap{padding:16px 12px 40px}
+  .hero{padding:18px 18px;gap:14px}
+  .hero img{width:58px}
+  section{padding:16px 18px}
+  .grid{grid-template-columns:1fr}
+  h2{font-size:21px}
+}
+@media print{.bar,.toc,.actions,.toplink{display:none}body{background:#fff}section,.hero{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in"><span>中二谱面渲染器 · 项目说明</span><span><a href="./">← 返回渲染器</a> · <a href="/collect/">工具收集站</a></span></div></div>
+<main class="wrap">
+  <header class="hero">
+    <img src="./renderer-cuke.svg" alt="">
+    <div>
+      <p class="eyebrow">CHUNITHM · 网页渲染器</p>
+      <h1>中二谱面渲染器</h1>
+      <p class="tagline">为自制谱 / 官谱谱面预览、自定义演出与录制而生的网页渲染器</p>
+      <div class="actions">
+        <a class="button" href="./">打开渲染器 →</a>
+        <a class="button alt" href="/collect/">站内入口</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="本页目录">
+    <a href="#what">它是什么</a><a href="#start">一分钟上手</a><a href="#features">主要功能</a>
+    <a href="#loading">首次加载</a><a href="#privacy">隐私</a><a href="#limits">当前边界</a><a href="#thanks">致谢</a>
+  </nav>
+
+  <section id="what">
+    <h2>它是什么</h2>
+    <p class="lead">中二谱面渲染器把 <strong>CHUNITHM（中二节奏）谱面</strong>、官机风格的演出和视频导出放进浏览器里。</p>
+    <p>不需要安装客户端，也不用本地录屏或剪片：导入一份 C2S / UGC 自制谱，或者选一首
+      落雪线上官谱，就能在网页里预览、调整画面与声音，并直接渲染成 MP4。</p>
+    <p>适合想给自己的谱面留一份好看演出录像、试做谱面效果，或录制官谱的玩家和谱师。
+      项目仅用于个人学习、研究与非商业试用。</p>
+  </section>
+
+  <section id="start">
+    <h2>一分钟上手</h2>
+    <ol>
+      <li>打开 <a href="./">https://moortneli4.top/render/</a>（推荐使用桌面版 <strong>Chrome / Edge</strong>）。</li>
+      <li>点「<strong>导入谱面</strong>」选择本地 C2S / UGC 谱面文件夹；或者在「<strong>线上官谱</strong>」中搜索曲名、曲师或 ID。</li>
+      <li>等待谱面、舞台和音源加载。新版会<strong>先放出可预览的谱面</strong>，音频可以边下边播；可以在这时拖动时间轴、调整设置。</li>
+      <li>在「<strong>导出视频</strong>」里选起止时间、分辨率、帧率、速度、保调、码率等，再开始渲染。导出会等完整音频就绪后使用完整音轨。</li>
+    </ol>
+  </section>
+
+  <section id="features">
+    <h2>主要功能</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>谱面自动配齐</h3>
+        <ul>
+          <li>本地 C2S / UGC 直接导入，自动读取谱面、封面、音频（支持 AWB 浏览器内解码）、舞台、线色与定制挡板。</li>
+          <li>线上官谱支持搜索，自动加载谱面、曲绘、MP3 与官方舞台。</li>
+          <li>可绑定本机 HDD 目录补充素材；背景、挡板、舞台可自动也可手动更换。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>官机级演出与 HUD</h3>
+        <ul>
+          <li>FIELD INFO（当前分 / 最高可达分 / 目标余量）、官方名片版式、位图字体、称号与 Rating。</li>
+          <li>角色立绘、头像、技能栏与 12 个技能的自动演奏槽量模拟。</li>
+          <li>角色登场、技能发动、READY / START、谱首打拍等开场演出，可按需开关。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>高度自由的设置</h3>
+        <ul>
+          <li>判定与按键特效强度、显示窗口、判定位置、流速、挡板、镜像、轨道颜色、背景可调。</li>
+          <li>0.10×–2.00× 倍速与保调；背景图/视频、挡板皮肤、名片、文字、角色、头像可替换。</li>
+          <li>纯净观感 / 火力全开预设；设置 JSON 导入导出与等效流速联动。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>浏览器内直接导出视频</h3>
+        <ul>
+          <li>无需 FFmpeg 或录屏；浏览器内直接输出 H.264 + AAC 的 MP4。</li>
+          <li>最高 1080p60；1080p / 720p / 540p / 360p，60 / 30 / 24 / 15 fps。</li>
+          <li>全曲或选区、倍速、保调、自定义码率、静默渲染、PNG 序列、批量队列、进度与取消。</li>
+        </ul>
+      </div>
+    </div>
+    <h3>加载与播放优化（2026-12-28 合并的社区优化）</h3>
+    <ul>
+      <li><strong>预览先行</strong>：谱面与音频分开加载，音频没下完也能先看谱、拖时间轴。</li>
+      <li><strong>流式音频</strong>：在线 MP3 边下边播；缓冲时支持暂停、跳转、回拖、断流重试，完整后自动接管；导出等待完整音频。</li>
+      <li><strong>缓存复用</strong>：音频用内存缓存与 IndexedDB 持久缓存；谱面 Worker 计算结果也能复用。</li>
+      <li>本地曲库并发读取；已加载的舞台与音符资源跨会话复用；音频与引擎素材有独立下载队列。</li>
+    </ul>
+  </section>
+
+  <section id="loading">
+    <h2>关于首次加载：为什么慢？</h2>
+    <p>网页版不安装客户端，但<strong>引擎包、舞台、角色、音乐等高清资源要在需要时从落雪的公共资源站
+      （<code>assets2.lxns.net</code>）下载</strong>。第一次打开要下载的内容较多，速度取决于当时的网络，较慢时可能要等几分钟。</p>
+    <div class="note">
+      <p>页面会先显示可预览的谱面，音频与其余资源继续加载；成功获取的内容会被浏览器缓存，之后刷新或重选会快很多。</p>
+      <p>如果遇到 <code>Failed to fetch</code> 或加载失败，新版会自动重试并显示具体资源路径。也可以点页面内的「重新加载」；已完成的部分无需全部重下。请尽量保持页面打开，不要连续强制刷新。</p>
+    </div>
+    <p class="muted">当前落雪公共资源站偶尔不稳定。已完成的资源会进入浏览器缓存；首次仍取决于资源站与您的网络。</p>
+  </section>
+
+  <section id="privacy">
+    <h2>隐私与本地数据</h2>
+    <ul>
+      <li>导入的谱面文件夹、音频及本机资源只在浏览器本地读取与处理，<strong>不会上传</strong>。</li>
+      <li>设置、谱面计算缓存与音频缓存存在当前浏览器的本地存储 / IndexedDB 中，可在站点设置里清除。</li>
+      <li>只有您主动提交的「问题反馈」会发送文字与可选截图到站主反馈接口。</li>
+      <li>线上官谱的谱面、曲绘、音频与舞台素材由落雪资源站提供。</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>环境与当前边界</h2>
+    <ul>
+      <li>推荐桌面版 <strong>Chrome / Edge</strong>（需要 WebCodecs、WebGL2 等现代浏览器能力）；其他 Chromium 浏览器未逐一保证。</li>
+      <li>线上版无需安装 Node.js；Node.js 仅用于本地开发与构建。</li>
+      <li>本机 HDD 官方素材及部分角色素材需要您自行拥有，并在「懒人设置 → 本机 HDD」授权目录；公开静态包不包含这些版权素材。</li>
+      <li>企鹅 Avatar 与谱尾结算暂未启用。谱面、音乐、角色、曲绘等游戏素材版权归各自权利人所有。</li>
+      <li>当前为<strong>非商业学习 / 研究 / 试用</strong>项目，商业使用需另行取得相关授权。</li>
+    </ul>
+  </section>
+
+  <section id="thanks" class="thanks">
+    <h2>致谢</h2>
+    <p><strong>落雪 LXNS / Lxns-Network</strong>：本项目基于其开源 CHUNITHM 谱面引擎及前端运行时二次开发；
+      在线官谱索引、谱面、音乐、曲绘、舞台与引擎资源也来自落雪公共资源。没有落雪的开源与资源支持，
+      就没有这个渲染器。<br>
+      <span class="muted">相关链接：</span>
+      <a href="https://maimai.lxns.net/docs/api/chunithm" target="_blank" rel="noreferrer">落雪 CHUNITHM API 文档</a> ·
+      <a href="https://github.com/Lxns-Network/maimai-prober-frontend" target="_blank" rel="noreferrer">Lxns-Network / maimai-prober-frontend</a>
+    </p>
+    <p><strong>特别感谢朋友 Togetherstt</strong>：在 GitHub PR #1 中完成了谱面先行预览、谱面计算缓存和
+      流式音频三版加载优化，显著改善了慢网与再次选曲时的体验。这些改动已完成源码级回迁并上线。<br>
+      <a href="https://github.com/moortneli4-ops/moortneli4-site/pull/1" target="_blank" rel="noreferrer">查看 GitHub PR #1 →</a>
+    </p>
+    <p>也感谢 cricodecs、Mediabunny、mp4-muxer、gifenc、html2canvas 等开源依赖，以及所有测试、反馈与提出建议的朋友。</p>
+    <p class="muted">CHUNITHM 及相关音乐、谱面、角色、图片、字体、音效等素材权利归 SEGA 及各自权利人所有；本项目与 SEGA 无关联。</p>
+  </section>
+
+  <section>
+    <h2>更多</h2>
+    <p><a href="./">← 返回中二谱面渲染器</a>　·　<a href="/collect/">工具收集站</a>　·　<a href="./notices.txt">许可与第三方声明</a></p>
+    <p class="muted">本页为项目说明的在线版。页面标题与正文如与最新版本有细微差异，以渲染器页面与项目源码文档为准。</p>
+  </section>
+
+  <p class="footer">中二谱面渲染器 · 莫特奈利斯　|　<a href="./">进入渲染器</a></p>
+</main>
+</body>
+</html>
