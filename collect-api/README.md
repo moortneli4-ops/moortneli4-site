@@ -14,8 +14,18 @@
 | POST | `/api/suggestions` | 提交收录意见：`{url, name?, description, category?, contact?}`；`website` 是蜜罐字段（正常留空） |
 | GET | `/api/suggestions?token=管理口令` | 收件箱列表（需要 `COLLECT_ADMIN_TOKEN`） |
 | POST | `/api/suggestions/decision` | 标记：`{id, decision: "accepted"\|"rejected"\|"pending", token}` |
+| POST | `/api/render-feedback` | 渲染器问题反馈：`{text, image?}`。`text` 为 1–2000 字；`image` 可选，为前端压缩后的 JPEG data URL（上限 1.5 MB 请求体） |
+| GET | `/api/render-feedback` | 用管理口令读取反馈编号列表（`Authorization: Bearer <口令>`） |
+| GET | `/api/render-feedback?id=...` | 读取单条反馈及截图 |
+| DELETE | `/api/render-feedback?id=...` | 删除单条反馈及截图 |
 
 `GET` 也可以把口令放 `Authorization: Bearer <token>`。返回 `{ok:true, items:[...]}`。
+
+渲染器问题反馈只接受来自 `https://moortneli4.top`、`https://www.moortneli4.top`
+和本地预览的来源；数据写入 Netlify Blobs 的 `render-feedback` 存储，不走 GitHub
+数据分支。收件箱在 `/collect/render-review.html`，管理口令沿用 `COLLECT_ADMIN_TOKEN`。
+前端入口在 `/render/` 页脚：「问题反馈」可填文字并附 JPEG/PNG/WebP 截图，浏览器会先
+缩成 JPEG；`collect-api/lib/render-feedback.mjs` 负责校验与存储。
 
 ## 环境变量（Netlify 站点设置）
 
@@ -34,6 +44,7 @@ collect-api/
   netlify.toml              重写 /api/suggestions → functions
   functions/suggestions.js          GET 管理列表 / POST 提交
   functions/suggestion-decision.js  标记 收录 / 不收录 / 待定
+  lib/render-feedback.mjs           /api/render-feedback（Netlify Functions v2）
   lib/suggestions-core.js           校验 + 编号
   lib/github-store.js               GitHub 分支读写
   lib/http.js                       CORS / 口令 / 限流（每 IP 10 分钟 8 次）
@@ -44,7 +55,11 @@ collect-api/
 
 ```powershell
 cd collect-api
+npm install
+node build.cjs
 netlify deploy --prod --site d584be28-8b23-42ce-95e2-98b92219d503 --dir public --functions functions
 ```
 
 （.netlify 状态不会自动写到 collect-api 子目录，所以用 `--site` 指定。）
+`build.cjs` 用 esbuild 把 `lib/render-feedback.mjs`（含 `@netlify/blobs`）打包成
+`functions/render-feedback.mjs`，后者是生成文件，不入库。

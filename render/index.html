@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="./score-frames/frame-00000005.png"><link rel="icon" href="/render/renderer-slice.svg"><title>中二谱面渲染器 · 莫特奈利斯</title>  <script type="module" crossorigin src="/render/assets/index-01Aa1m3e.js"></script>
+  <link rel="stylesheet" crossorigin href="/render/assets/index-BDx_DeTQ.css">
+</head>
+<body data-status="loading">
+<div id="app">
+<header>
+<div class="brand"><img src="/render/renderer-cuke.svg" alt=""><h1>中二谱面渲染器</h1><b>CHUNITHM</b></div>
+<span class="status-pill" data-state="loading" id="status-pill">加载中</span>
+<div class="tools top-tools"><button id="manage">懒人设置</button></div><button class="export" aria-haspopup="dialog" aria-controls="export-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span id="export-label">导出视频</span></button></header>
+<main>
+<div class="player">
+<div class="library">
+<div class="library-actions" role="group" aria-label="谱面来源">
+<button class="button secondary compact-button" disabled="" id="import-button" aria-pressed="true" type="button">导入谱面</button><button id="online-button" type="button" aria-pressed="false" disabled>线上官谱</button>
+<input hidden="" id="folder-input" multiple="" type="file" webkitdirectory=""/>
+</div>
+<div class="choose">
+<label class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="song-search" placeholder="歌名 / 曲师 / ID" aria-label="搜索歌名、曲师或 ID" aria-controls="song-select" disabled autocomplete="off"></label><select aria-label="选择本地谱面库曲目" disabled id="song-select"></select><span><span id="song-list-label">本地谱面</span> <span class="count-badge" id="song-count"></span></span></div>
+<button id="browse">曲库</button><label class="field">
+<span>难度</span>
+<select disabled="" id="difficulty-select"></select>
+</label><div class="tools views"><button id="focus">专注</button><button id="fullscreen">全屏</button></div></div>
+<p class="error-box" hidden="" id="error-box" role="alert"></p>
+<button class="button secondary retry-button" hidden="" id="retry-button" type="button">重新加载</button><button type="button" id="choose-audio" hidden>选择本地音频</button><input id="local-audio" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" hidden>
+<section aria-label="谱面画面" class="stage-card">
+<div class="canvas-wrap">
+<canvas aria-label="CHUNITHM 谱面预览" id="chart-canvas" tabindex="0">
+                当前浏览器不支持 Canvas。
+              </canvas>
+<div class="hud-text-overlay" data-rarity="0" hidden="" id="hud-text-overlay">
+<canvas id="skill-stock" aria-hidden="true" hidden width="460" height="42" style="position:absolute;top:11.666667%;left:37.1875%;width:23.958333%;height:auto"></canvas>
+<canvas aria-hidden="true" class="hud-text-canvas" height="228" id="hud-text-canvas" width="576"></canvas>
+</div>
+<div class="field-info-overlay" hidden="" id="field-info-overlay"></div>
+<div aria-live="polite" class="loading-overlay closed" id="loading-overlay" role="status">
+<div class="cue"><img aria-hidden="true" alt="" src="/render/renderer-slice.svg">
+<span id="loading-text">正在加载谱面引擎…</span></div>
+</div>
+<div class="opening">
+<div class="disc"><img alt="" src="/render/renderer-slice.svg"/></div>
+<h2>把谱面搬上舞台</h2><p>选择包含 C2S 或 UGC 谱面的文件夹</p>
+<button id="open-library"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 6h8l2 2h10l-3 12H2zM2 6V4h7l2 2"></path></svg>导入谱面文件夹</button></div></div>
+</section>
+<div class="scrub"><button id="current-time" title="精确跳转或逐帧查看">00:00</button><div class="rail" title="拖动两侧黄色手柄设置区间，双击手柄恢复对应端点"><canvas id="density" aria-label="谱面密度、小节和变速点"></canvas><div id="selection"></div><input aria-label="播放进度" disabled="" id="timeline" max="0" min="0" step="0.01" type="range" value="0"/><button type="button" class="grip" id="left-grip" aria-label="选区起点" role="slider"></button><button type="button" class="grip" id="right-grip" aria-label="选区终点" role="slider"></button></div><span id="duration">00:00</span></div>
+<div class="transport-info"><span id="position-info"></span><div class="range-tools"><button type="button" id="mark-in" title="将选区起点设为当前播放位置" aria-label="设置选区起点" disabled>设起点</button><button type="button" id="mark-out" title="将选区终点设为当前播放位置" aria-label="设置选区终点" disabled>设终点</button><span id="range-info"></span></div></div><div id="export-state" hidden><progress id="render-progress" max="100" value="0" aria-label="导出进度"></progress><span id="render-status" role="status"></span><button hidden id="render-cancel" type="button">取消渲染</button></div>
+<div class="transport">
+<button aria-pressed="false" class="button primary" disabled="" id="play-button" type="button">播放</button>
+<button class="button secondary" disabled="" id="restart-button" type="button" title="从选区起点重新播放">重播</button><button id="loop-button" aria-pressed="false" title="循环播放所选区间" disabled>循环</button>
+<div class="range-field pitch-field">
+<span class="range-head"><label for="playback-speed">播放速度</label><label class="checkbox" title="变速不变调 · 预览和导出共用"><input id="preserve-pitch" type="checkbox" aria-label="变速不变调">保调</label><output id="playback-speed-output">1.00x</output></span>
+<input disabled="" id="playback-speed" max="2" min="0" step="0.05" aria-valuemin="0.1" title="预览与导出共用，双击恢复 1.00×" type="range" value="1"/>
+</div>
+<div class="toggles">
+<label class="checkbox">
+<input disabled="" id="hi-speed-checkbox" type="checkbox"/>
+<span title="改变播放速度时，保持音符移动速度">锁定流速</span>
+</label>
+<label class="checkbox">
+<input disabled="" id="mirror-checkbox" type="checkbox"/>
+<span>左右镜像</span>
+</label>
+</div>
+<div class="speed-pair">
+<label>流速<input type="range" id="speed-select" min="0" max="60" step="1" disabled><output id="speed-label">—</output></label>
+<label>挡板<input type="range" id="field-wall-select" min="0" max="16" step="1" disabled><output id="wall-label">—</output></label>
+</div>
+<label class="sync-speed" title="固定勾选时的等效流速，自动匹配最接近的档位"><span><input type="checkbox" id="equivalent-lock" disabled>锁定等效流速</span><output id="equivalent-value">—</output></label>
+</div>
+<section class="info"><h2 id="song-title">正在读取谱面…</h2><p class="muted" id="song-meta">正在加载…</p><p class="library-status" data-state="online" id="library-status">等待导入 C2S 或 UGC 谱面文件夹</p></section>
+</div><aside><nav aria-label="设置分类">
+<button data-page="0" aria-controls="page0" aria-pressed="true" title="音画同步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6h4V4zM13 14v6h4v-6z"/></svg>同步</button>
+<button data-page="1" aria-controls="page1" aria-pressed="false" title="谱面与判定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 0-16 0 8 8 0 1 0 16 0M14 12a2 2 0 1 0-4 0 2 2 0 1 0 4 0"/></svg>判定</button>
+<button data-page="2" aria-controls="page2" aria-pressed="false" title="舞台与轨道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l6-7 5 5 3-3 4 5M16 8h1"/></svg>舞台</button>
+<button data-page="3" aria-controls="page3" aria-pressed="false" title="玩家与 HUD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M4 21v-2a8 6 0 0 1 16 0v2z"/></svg>玩家</button>
+<button data-page="4" aria-controls="page4" aria-pressed="false" title="预览设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM12 17v4m-5 0h10"/></svg>预览</button></nav>
+<div class="sheets">
+<section id="page0" class="sheet " ><h2><i>01</i>音画同步</h2>
+<h3>音量</h3>
+<label class="range-field">
+<span class="range-head"><span>音乐音量</span><output id="music-volume-output">80%</output></span>
+<input disabled="" id="music-volume" max="1" min="0" step="0.01" type="range" value="0.8"/>
+</label>
+<label class="range-field">
+<span class="range-head"><span>音效音量</span><output id="sound-volume-output">60%</output></span>
+<input disabled="" id="sound-volume" max="1" min="0" step="0.01" type="range" value="0.6"/>
+</label>
+<h3>声音偏移</h3>
+<label class="range-field">
+<span class="range-head"><span>音乐偏移</span><output id="music-offset-output">0 ms</output></span>
+<input disabled="" id="music-offset" max="2000" min="-2000" step="10" type="range" value="0"/>
+</label>
+<label class="range-field">
+<span class="range-head"><span>音效偏移</span><output id="sound-offset-output">0 ms</output></span>
+<input disabled="" id="sound-offset" max="200" min="-200" step="5" type="range" value="0"/>
+</label>
+<h3>视频同步</h3>
+<label class="field field-wide">
+<span>视频偏移（毫秒）</span>
+<input disabled="" id="background-offset" inputmode="decimal" max="60000" min="-60000" step="10" type="number" value="0"/>
+</label>
+<div class="offset-step-row">
+<button class="button secondary compact-button" disabled="" id="background-offset-minus" type="button">延后 1 小节</button>
+<button class="button secondary compact-button" disabled="" id="background-offset-plus" type="button">提前 1 小节</button>
+<span class="file-note" id="measure-hint">未读取到当前谱面 BPM</span>
+</div><p class="note">正值让背景提前。UGC 预览额外提前一拍，导出只使用手动偏移。</p></section>
+<section id="page1" class="sheet " hidden><h2><i>02</i>谱面与判定</h2>
+<h3>判定反馈</h3>
+<div class="pair">
+<label class="field">
+<span>判定显示</span>
+<select disabled="" id="judge-display-select"></select>
+</label>
+<label class="field">
+<span>显示位置</span>
+<select disabled="" id="judge-position-select"></select>
+</label></div>
+<div class="pair">
+<label class="field">
+<span>OFFSET A（帧）</span>
+<select disabled="" id="play-timing-select"></select>
+</label>
+<label class="field">
+<span>OFFSET B（帧）</span>
+<select disabled="" id="judge-timing-select"></select>
+</label></div>
+<label class="checkbox">
+<input id="auto-play-toggle" type="checkbox"/>
+<span>自动演奏</span>
+</label>
+<h3>特效强度</h3>
+<label class="effect-tuner-row">
+<span class="effect-tuner-head">
+<span>判定显示强度</span>
+<output class="effect-value" id="judge-effect-output">0 · ×1.00</output>
+</span>
+<input id="judge-effect-input" max="100" min="-100" step="5" type="range" value="0"/>
+<span class="effect-tuner-scale"><span>-100 隐藏</span><span>0 原版</span><span>+100 双倍</span></span>
+</label>
+<label class="effect-tuner-row">
+<span class="effect-tuner-head">
+<span>按键触发特效强度</span>
+<output class="effect-value" id="key-effect-output">0 · ×1.00</output>
+</span>
+<input id="key-effect-input" max="100" min="-100" step="5" type="range" value="0"/>
+<span class="effect-tuner-scale"><span>-100 隐藏</span><span>0 原版</span><span>+100 双倍</span></span>
+</label>
+<button class="button secondary compact-button" id="effect-reset-button" type="button">恢复原版强度（0）</button>
+<details><summary>备用选项 · 仅保存</summary>
+<div class="pair">
+<label class="field">
+<span>AIR OFFSET（帧）</span>
+<select disabled="" id="air-offset-select"></select>
+</label>
+<label class="field">
+<span>TRACK SKIP</span>
+<select id="track-skip-select">
+<option value="0">OFF</option>
+<option value="1">SSS · 975,000</option>
+<option value="2">SSS+ · 990,000</option>
+<option value="3">1,000,000</option>
+<option value="4">1,005,000</option>
+<option value="5">1,007,500</option>
+<option value="6">1,009,000</option>
+<option value="7">BEST + 0（理论）</option>
+</select>
+</label></div><p class="note">这两项暂不影响演奏或导出。</p></details></section>
+<section id="page2" class="sheet " hidden><h2><i>03</i>舞台与轨道</h2>
+<h3>舞台背景</h3>
+<label class="field">官方舞台 · 落雪<select id="stage-library" disabled><option value="">跟随谱面 · 缺失时使用 MATE</option></select></label>
+<label class="checkbox">
+<input checked="" disabled="" id="background-toggle" type="checkbox"/>
+<span>显示谱面背景</span>
+</label>
+<div class="file-row">
+<label class="button secondary compact-button file-button" for="background-file">导入背景图片 / 视频</label>
+<input accept="image/*,video/*" class="visually-hidden" disabled="" id="background-file" type="file"/>
+<button class="button secondary compact-button" disabled="" id="background-clear" type="button">重置背景</button>
+</div><p class="file-note" id="background-file-name">当前使用：内置舞台</p><p class="stage-status" data-state="loading" id="background-status">背景：加载中…</p>
+<label class="field field-wide">
+<span>轨道深度 · FIELD COLOR</span>
+<input id="field-color-input" max="0" min="-5" step="1" type="range" value="0"/>
+<output id="field-color-output">0</output>
+<span class="effect-tuner-scale"><span>−5 全黑</span><span>0 标准</span></span>
+</label>
+<h3>轨道外观</h3>
+<div class="pair">
+<label class="field">
+<span>轨道分割线</span>
+<select disabled="" id="guide-line-select">
+<option value="">等待引擎场地数据…</option>
+</select>
+</label>
+<label class="field">
+<span>侧线颜色</span>
+<select id="field-line-color-select">
+<option value="-1">自动（跟随谱面 / 舞台）</option>
+<option value="8">White · 白</option>
+<option value="6">Red · 红</option>
+<option value="0">Orange · 橙</option>
+<option value="9">Yellow · 黄</option>
+<option value="4">Olive · 黄绿</option>
+<option value="2">Green · 绿</option>
+<option value="7">Sky Blue · 青</option>
+<option value="1">Blue · 蓝</option>
+<option value="5">Purple · 紫</option>
+</select>
+</label></div>
+<label class="field">
+<span>轨道信息 · FIELD INFO</span>
+<select id="field-info-select">
+<option value="0">OFF · 关闭</option><option value="1">COMBO · 连击</option>
+<option value="2">SCORE (+) · 累计得分</option><option value="3">SCORE (−) · 最高可达分</option>
+<option value="4">BORDER · S</option>
+<option value="5">BORDER · S+</option>
+<option value="6">BORDER · SS</option>
+<option value="7">BORDER · SS+</option>
+<option value="8">BORDER · SSS</option>
+<option value="9">BORDER · SSS+</option>
+<option value="10">BORDER · 自己最佳</option>
+</select></label>
+<label class="field" id="best-field" hidden><span>个人最佳分数（手动填写）</span><input id="field-best" type="number" min="1" max="1010000" step="1"/></label>
+<p class="note">SCORE (+) 显示当前分数，SCORE (−) 假设后续全为 JUSTICE CRITICAL。BORDER 显示距失守目标还剩多少分。</p>
+<h3>挡板皮肤</h3>
+<div class="wall-skin-editor field-wide">
+<div class="avatar-actions">
+<button class="button secondary compact-button" id="wall-skin-upload-button" type="button">导入挡板皮肤…</button>
+<button class="button secondary compact-button" id="wall-skin-clear-button" type="button">恢复原版挡板</button>
+<span class="file-note" id="wall-skin-status">挡板皮肤：原版</span>
+</div>
+<input accept="image/*" hidden="" id="wall-skin-input" type="file"/>
+</div>
+<details><summary>使用说明</summary><p class="card-note">官谱按 Music.xml 的 stageName 编号加载 LXNS 在线舞台。缺失时回退到 CHUNITHM Mate；也可以选择自己的图片或视频。UGC 的 <code>@BGIMG</code> 背景视频和手动选择的视频共用同一个「视频偏移」。视频静音并与谱面时间同步。偏移公式：视频时间 = 谱面时间 + 偏移 ÷ 1000（正值让视频画面提前）。±1 小节按当前谱面默认 BPM 的 4 拍计算。</p></details></section>
+<section id="page3" class="sheet " hidden><h2><i>04</i>玩家与 HUD</h2>
+<h3>玩家信息</h3>
+<div class="pair">
+<label class="checkbox">
+<input id="show-level-toggle" type="checkbox"/>
+<span>显示等级</span>
+</label>
+<label class="checkbox">
+<input id="show-rating-toggle" type="checkbox"/>
+<span>显示 Rating</span>
+</label></div>
+<label class="checkbox">
+<input id="player-card-toggle" type="checkbox"/>
+<span>自定义玩家名片</span>
+</label>
+<div class="pair">
+<label class="field">
+<span>称号文字</span>
+<input autocomplete="off" id="player-title-input" maxlength="36" type="text"/>
+</label>
+<label class="field">
+<span>称号稀有度</span>
+<select id="player-rarity-select">
+<option value="0">Normal（普通）</option>
+<option value="1">Bronze（铜）</option>
+<option value="2">Silver（银）</option>
+<option value="3">Gold（金）</option>
+<option value="4">Platinum（铂金）</option>
+<option value="5">Rainbow（虹）</option>
+<option value="6">A certain danmaku shooting rhythm game</option>
+</select>
+</label></div>
+<div class="pair">
+<label class="field">
+<span>玩家名</span>
+<input autocomplete="off" id="player-name-input" maxlength="24" type="text"/>
+</label>
+<label class="field">
+<span>Rating</span>
+<input autocomplete="off" id="player-rating-input" maxlength="16" type="text"/>
+</label></div>
+<label class="field">
+<span>玩家等级</span><input id="player-level" type="text" maxlength="4" inputmode="numeric"/></label>
+<label class="field">官方名片 · 本机 HDD<input id="plate-filter" type="search" placeholder="搜索名称或编号"/></label>
+<select aria-label="官方名片" id="plate-library"><option value="00000001">ノーマル · 1</option></select>
+<img id="plate-preview" hidden alt="名片预览">
+<label class="field"><span>自定义名片底图 · 576 × 228</span>
+<input accept="image/*" id="player-skin-input" type="file"/>
+</label>
+<h3>角色与技能</h3>
+<div class="portrait-strip" title="点击查看大图"><figure><img alt="头像"><figcaption>头像</figcaption></figure><figure><img alt="技能栏横图"><figcaption>技能栏横图</figcaption></figure><figure><img alt="完整立绘"><figcaption>完整立绘</figcaption></figure></div>
+<div class="pair"><button id="character-import">导入角色</button><button id="character-folder">导入角色文件夹</button></div>
+<input type="file" multiple hidden accept="image/*,.dds" id="character-files"><input type="file" multiple hidden webkitdirectory id="character-dir">
+<p class="note" id="character-status" role="status">单张图可连续裁切，也可一次选择头像、横图和立绘。角色保存在本机浏览器。</p>
+<details><summary>分开选择三张图片</summary>
+<label class="field">角色名<input type="text" id="character-name" maxlength="48" placeholder="默认使用文件名"></label>
+<label class="field">头像 · 1:1<input class="part" type="file" accept="image/*,.dds"></label>
+<label class="field">技能图 · 420 × 295<input class="part" type="file" accept="image/*,.dds"></label>
+<label class="field">完整立绘 · 1024 × 1300<input class="part" type="file" accept="image/*,.dds"></label>
+<button id="add-parts">加入角色库</button></details>
+<label class="checkbox"><input id="show-character" type="checkbox"/><span>显示左侧角色与技能图标</span></label>
+<div class="pair">
+<label class="field"><span>角色库</span><select id="portrait"><option value="toa">不来方 とあ</option><option value="nonoka">Nonoka 1 · 护目镜</option></select></label>
+<label class="field"><span>装备技能</span><select id="skill"></select></label></div>
+<p id="skill-help" class="file-note" aria-live="polite"></p>
+<h3>得分栏</h3>
+<label class="field">
+<span>版本</span>
+<select id="score-frame-select">
+
+<option value="1">NEW</option>
+<option value="2">SUN</option>
+<option value="3">LMN（LUMINOUS）</option>
+<option value="4">VRS（VERSE）</option>
+<option value="5">MATE · 默认</option>
+<option value="1000">LinkedVerse</option>
+<option value="1100">UnlockChallenge</option>
+</select>
+</label>
+<label class="field field-wide">
+<span>自定义底图 · 764 × 140</span>
+<input accept="image/*" id="score-skin-input" type="file"/>
+</label>
+<div class="skin-actions">
+<button class="button secondary compact-button" id="skin-clear" type="button">重置全部皮肤</button>
+<span class="file-note" id="skin-status">皮肤：默认</span>
+</div>
+<details><summary>使用说明</summary><p class="card-note">名片底图按 576×228 等比居中裁切。称号、等级、玩家名和 Rating 按同一版式排布。使用自定义底图时也可以单独替换头像。两张皮肤图片只保存在当前页面里。得分信息栏皮肤会替换右侧 764×140 的整张底图（原版底图烘焙的 MAX COMBO / SCORE 标签也会被替换，实时分数、连击和判定数字仍由引擎绘制）。建议使用相同比例的图片，并在得分栏皮肤里自带标签。</p></details></section>
+<section id="page4" class="sheet " hidden><h2><i>05</i>预览设置</h2>
+<h3>预览性能</h3>
+<div class="pair">
+<label class="field">
+<span>预览分辨率</span>
+<select disabled="" id="resolution-select"></select>
+</label>
+<label class="field">
+<span>帧率上限</span>
+<select disabled="" id="fps-select"></select>
+</label></div>
+<label class="field">
+<span>时间与 BPM</span>
+<select id="clock-select">
+<option value="0">OFF</option>
+<option value="1">显示当前时间</option>
+</select>
+</label><p class="note">这些选项只影响预览。导出规格可在「导出视频」中单独选择。</p>
+<h3>快捷键</h3><dl><dt>播放 / 暂停</dt><dd>空格</dd><dt>上一条 / 下一条小节线</dt><dd>←　→</dd><dt>调节音符流速</dt><dd>↑　↓</dd><dt>手动 AIR</dt><dd>左 / 右 Shift</dd></dl></section>
+</div></aside></main><dialog id="export-dialog" aria-labelledby="export-title"><section class="sheet render-card"><h2 id="export-title">导出视频<button type="button" id="dismiss" aria-label="关闭导出设置">×</button></h2>
+<div class="export-grid"><div><h3>视频规格</h3><div class="tools"><select id="video-profile" aria-label="导出预设"><option value="custom">自定义</option><option value="web">B 站投稿</option><option value="high">高清收藏</option><option value="test">快速试录</option></select><span id="estimate"></span></div>
+<div class="pair">
+<label class="field">分辨率<select id="export-size"><option value="1080p">1920 × 1080</option><option value="720p">1280 × 720</option><option value="540p">960 × 540</option><option value="360p">640 × 360</option></select></label>
+<label class="field">帧率<select id="export-fps"><option>60</option><option>30</option><option>24</option><option>15</option></select></label>
+</div>
+<h3>开场</h3><div class="tools"><label>TRACK <select id="track-number"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>通关格数 <input type="number" id="clear-bars" min="1" max="10" placeholder="自动"></label></div>
+<label class="checkbox"><input type="checkbox" id="export-entry"/>角色立绘与技能登场（4 秒）</label>
+<label class="checkbox"><input type="checkbox" id="export-ready"/>ARE YOU READY? → START!!（约 3.78 秒）</label>
+<label class="checkbox"><input type="checkbox" id="export-count"/>谱首打拍 · 跟随谱面</label>
+<p class="note"><span id="motion-source">优先使用本机 HDD 动画。</span>登场和 READY 依次加在选段前。打拍跟随谱面时间，不延长视频。官方舞台持续播放，自带视频与音乐同时起播。</p>
+</div><div><h3>导出区间</h3><div id="rate-summary"></div>
+<div class="pair">
+<label class="field">
+<span>起点（秒）</span>
+<input disabled="" id="render-start" min="0" step="any" type="number" value="0"/>
+</label>
+<label class="field">
+<span>终点（秒）</span>
+<input disabled="" id="render-end" min="0" placeholder="全曲" step="any" type="number"/>
+</label></div>
+<div class="pair">
+<button type="button" id="whole">恢复全曲</button><button type="button" id="selected">以当前区间</button><button type="button" id="sample">五秒试录</button></div><p class="note" id="range-tip"></p><p id="range-error" role="alert"></p>
+<details id="advanced"><summary>高级选项</summary><div class="tools"><label>视频码率 <input type="number" id="mbps" min="0.5" step="0.5" max="150" placeholder="自动"> Mbps</label><label><input id="silent" type="checkbox"> 静默渲染</label><label><input id="png" type="checkbox"> 无损 PNG 序列</label></div><p class="note">静默时隐藏实时预览。PNG 序列逐帧写入所选目录，不含音频，请预留足够空间。</p></details>
+<details id="jobs"><summary>批量导出队列 <span id="job-count">0</span></summary><div id="job-list"></div><div class="tools"><button id="job-add">添加当前选段</button><button id="job-browse">从曲库添加</button><button id="job-run">开始队列</button><button id="job-clear">清空</button></div><p class="note">开始时选择保存目录，统一使用当前导出规格和开场选项。每项从谱面恢复舞台，失败项保留在队列中。</p></details>
+</div></div><p class="note" id="preflight"></p>
+
+<div class="file-row">
+<button class="button primary compact-button" disabled="" id="render-button" type="button">开始渲染 MP4</button>
+</div><details><summary>使用说明</summary><p class="card-note">沿用当前选曲/难度、镜像、流速、判定显示、特效强度、场线颜色、HUD 皮肤、背景、音乐/音效音量与偏移等页面设置。谱面与音乐跟随播放速度，选区使用谱面时间。角色登场与 READY 保持原时长。先离线混音（整段一次生成，此阶段显示不确定进度条和已用时），再编码 AAC，最后逐帧渲染画面并自动下载；背景视频优先顺序解码，不兼容时自动改用逐帧定位。</p></details></section></dialog>
+<dialog class="studio" id="library-dialog"><div class="sheet"><h2>曲库浏览<button class="close" aria-label="关闭">×</button></h2>
+<div class="tools"><select id="source"><option value="online">线上官谱</option><option value="local">本地全部</option><option value="c2s">C2S</option><option value="ugc">UGC</option></select><input id="query" type="search" placeholder="曲名 / 曲师 / ID"><select id="diff"><option value="">全部难度</option></select><select id="level"><option value="">全部定数</option></select><select id="version"><option value="">全部版本</option></select><select id="genre"><option value="">全部分类</option></select></div>
+<div class="tools"><button id="fav">☆ 收藏</button><button id="history">最近播放</button><button id="random">随机选曲</button><button id="layout">列表</button><span id="result-count"></span></div>
+<div id="results"></div><div class="tools"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button><span class="note">点曲目播放，点 ＋ 加入全曲导出队列</span></div></div></dialog>
+<dialog class="studio" id="tools-dialog"><div class="sheet"><h2>懒人设置<button class="close" aria-label="关闭">×</button></h2>
+<h3>画面预设</h3><div class="modes"><button id="clean-mode">纯净观感</button><button id="full-mode">火力全开</button><button id="profile-out">导出设置</button><button id="profile-in">导入设置</button></div><input hidden type="file" accept=".json" id="profile-file"><p class="note" id="profile-note" role="status"></p><h3>资源管理</h3><div id="resources"></div>
+<h3>本机 HDD</h3><div class="tools"><button id="link-hdd">绑定目录</button><button id="restore-hdd">重新授权</button><button id="load-hdd">读取曲库</button><button id="unlink-hdd">解除绑定</button></div><p id="hdd-state" class="note">选择包含 data 的目录。授权后可读取曲库与名片。仅有 AWB 时另选 WAV、MP3 或 OGG。</p></div></dialog>
+<dialog class="studio" id="jump-dialog"><div class="sheet"><h2>精确定位<button class="close">×</button></h2><input id="jump-value" placeholder="01:23.456、秒数或 #12"><div class="tools"><button id="jump-prev">上一帧</button><button id="jump-next">下一帧</button><button id="jump-now">跳转</button></div><p class="note" id="jump-note">按导出帧率步进 · 暂停时也可按 , 和 .</p></div></dialog>
+<footer class="credits">
+<p>引擎源码：<a href="https://github.com/Lxns-Network/maimai-prober-frontend/tree/main/packages/chunithm-chart-engine" rel="noreferrer" target="_blank">Lxns-Network / maimai-prober-frontend</a></p>
+<p>非商业试用 · <a href="./notices.txt">许可与声明</a> · <a href="/collect/">收集站</a></p>
+</footer></div>
+<dialog id="art-view" class="avatar-crop-dialog"><form method="dialog"><canvas></canvas><button>关闭预览</button></form></dialog>
+<dialog class="avatar-crop-dialog" id="avatar-crop-dialog">
+<form method="dialog"><h3>裁切素材</h3><p class="note">拖动图片调整位置，滚轮或滑杆缩放。白框内为最终画面。</p>
+<label class="field">挡板类型<select id="wall-crop-kind"><option value="short">短挡板 · 4:3</option><option value="long">长挡板 · 734:158</option></select></label>
+<div class="avatar-crop-stage"><canvas width="780" height="570" id="avatar-crop-canvas"></canvas></div>
+<label class="avatar-crop-size">图片缩放<input type="range" id="avatar-crop-size" min="100" max="800" step="1"></label>
+<div class="avatar-crop-actions"><button value="cancel" id="avatar-crop-cancel">取消</button><button value="use" id="avatar-crop-confirm">确认裁切</button></div></form></dialog></body></html>

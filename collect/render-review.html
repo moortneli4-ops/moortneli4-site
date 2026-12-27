@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渲染器反馈收件箱</title>
+<style>body{margin:5vh auto;padding:0 16px;max-width:780px;background:#fff8eb;color:#251c24;font:16px/1.6 system-ui}input,button,article{padding:10px;border:2px solid #251c24;border-radius:10px;background:white;font:inherit}button{cursor:pointer;background:#ffdc72}article{margin:15px 0;padding:18px}p{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;display:block}time{color:#765}article button{float:right;padding:3px 10px}</style>
+<h1>渲染器反馈</h1><form><input type=password placeholder="收集站管理口令" required autocomplete="current-password"><button>查看收件箱</button></form>
+<output></output><main></main><button hidden id=more>再看 5 条</button>
+<script>
+const api='https://moortneli4-collect-api.netlify.app/api/render-feedback';
+const $=s=>document.querySelector(s),note=$('output'),list=$('main'),more=$('#more');
+let ids=[],token='';
+async function call(id='',method='GET'){
+ const r=await fetch(api+(id?'?id='+encodeURIComponent(id):''),{method,headers:{Authorization:'Bearer '+token}});
+ const data=await r.json();if(!r.ok)throw Error(data.error||'加载失败');return data
+}
+async function load(){
+ more.hidden=true;$('form button').disabled=true;
+ try{
+  if(!ids.length)note.textContent='暂无反馈';
+  for(const id of ids.slice(0,5)){
+   const item=await call(id),row=document.createElement('article');
+   row.innerHTML='<button>删除</button><time></time><p></p>';
+   row.querySelector('time').textContent=new Date(item.created).toLocaleString();
+   row.querySelector('p').textContent=item.text;
+   if(item.image?.startsWith('data:image/jpeg;base64,')){const img=new Image();img.alt='反馈截图';img.src=item.image;row.append(img)}
+   row.querySelector('button').onclick=async()=>{if(confirm('永久删除这条反馈和截图？'))try{await call(id,'DELETE');row.remove();note.textContent='已删除'}catch(e){note.textContent=e.message}};
+   list.append(row);ids.shift()
+  }
+ }catch(e){note.textContent=e.message}
+ finally{more.hidden=!ids.length;$('form button').disabled=false}
+}
+more.onclick=load;
+$('form').onsubmit=async e=>{
+ e.preventDefault();list.replaceChildren();more.hidden=true;note.textContent='读取中…';token=$('input').value.trim();$('form button').disabled=true;
+ try{ids=(await call()).ids;note.textContent='共 '+ids.length+' 条';await load()}catch(e){note.textContent=e.message}
+ finally{$('form button').disabled=false}
+}
+</script></html>

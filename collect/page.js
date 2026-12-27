@@ -1,5 +1,5 @@
-const marks=['sdvx.png','logo.ico','chuni-const.svg','logo.ico','pgko.png',null,'penguin.svg','logo.ico','logo.ico','rhythmarchive.svg','performai.svg','deepchuni.ico','lxns.png','rinnet.svg','munet.png',null,'mysterianet.svg','otogame.svg','chunisupport.png','reiwa.png','wikiwiki.png',null,'chusearchsong.png','chusearchsong.png']
-const drawings=[0,1,2,3,5,6,7,8,9,0,1,2,3,4,5,4,7,8,7,0,1,2,3,4]
+const marks=['sdvx.png','logo.ico','chuni-const.svg','logo.ico','pgko.png',null,'penguin.svg','logo.ico','logo.ico','rhythmarchive.svg','performai.svg','deepchuni.ico','lxns.png','rinnet.svg','munet.png',null,'mysterianet.svg','otogame.svg','chunisupport.png','reiwa.png','wikiwiki.png',null,'chusearchsong.png','chusearchsong.png','logo.ico']
+const drawings=[0,1,2,3,5,6,7,8,9,0,1,2,3,4,5,4,7,8,7,0,1,2,3,4,4]
 const tools=[
 ['官谱谱面预览','按曲风、难度浏览官谱视频','sdvx.in','https://sdvx.in/chunithm.php'],
 ['官谱便捷查询','查歌名、等级与 BPM','moortneli4.top/songs','/songs/'],
@@ -24,10 +24,11 @@ const tools=[
 ['CHUNITHM 攻略 Wiki','CHUNITHM 日文攻略维基：乐曲 / 角色 / 地图 / 更新情报','wikiwiki.jp/chunithmwiki','https://wikiwiki.jp/chunithmwiki/'],
 ['Chunithm Stories Project','CHUNITHM 原创曲人物故事中文翻译 · 剧情站','copel-popn.github.io','https://copel-popn.github.io/#/'],
 ['chusearchsong','中二查歌 · 谱面预览 · 吃分推荐，可下载的查歌软件','chusearchsong.devintom.top','https://chusearchsong.devintom.top/'],
-['中二查歌 网页版','中二查歌的网页版 · 免下载，直接用浏览器查（部分功能受限）','zecgweb.devintom.top','https://zecgweb.devintom.top/']]
-const cats=['全部工具','自制工具','资源类','查分服务类','私服类','Wiki','剧情站'], kinds=[2,2,2,1,1,1,1,1,1,2,2,3,3,4,4,4,4,4,3,2,5,6,3,3]
-const hues=['g','y','r','y','r','r','r','y','y','r','r','r','r','r','r','r','r','r','g','g','g','r','r','r']
-const volumes=[5,3,4,3,3,2,1,2,2,4,3,4,4,4,3,3,3,3,4,4,5,4,4,4]
+['中二查歌 网页版','中二查歌的网页版 · 免下载，直接用浏览器查（部分功能受限）','zecgweb.devintom.top','https://zecgweb.devintom.top/'],
+['中二谱面渲染器','预览 C2S 与 UGC 谱面，导出变速视频','moortneli4.top/render','/render/']]
+const cats=['全部工具','自制工具','资源类','查分服务类','私服类','Wiki','剧情站'], kinds=[2,2,2,1,1,1,1,1,1,2,2,3,3,4,4,4,4,4,3,2,5,6,3,3,1]
+const hues=['g','y','r','y','r','r','r','y','y','r','r','r','r','r','r','r','r','r','g','g','g','r','r','r','y']
+const volumes=[5,3,4,3,3,2,1,2,2,4,3,4,4,4,3,3,3,3,4,4,5,4,4,4,4]
 const flags={22:'下载站',23:'网页版'}
 const hueName={y:'黄色 · 站主旗下',r:'红色 · 中文站',g:'绿色 · 外文 / 繁體站'}, hueOrder={y:0,r:1,g:2}
 let sortBy='tag',sortAsc=true,sorting=false,sortQueued=false

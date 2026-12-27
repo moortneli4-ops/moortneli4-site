@@ -21,7 +21,8 @@
 | 入口 | 是什么 |
 |---|---|
 | 🎭 [`/`](https://moortneli4.top/) | **莫特奈利斯小剧场** —— 六幕 3D 舞台、手牌换幕、开幕幕布、交互音效 |
-| 🧰 [`/collect/`](https://moortneli4.top/collect/) | **中二相关工具收集站** —— 24 个站、7 个分类；颜色标记、排序、推荐网站 |
+| 🧰 [`/collect/`](https://moortneli4.top/collect/) | **中二相关工具收集站** —— 25 个站、7 个分类；颜色标记、排序、推荐网站 |
+| 🎼 [`/render/`](https://moortneli4.top/render/) | **中二谱面渲染器** —— C2S / UGC 谱面预览、开场演出与网页端 1080p60 MP4 渲染 |
 | 🏷️ [`/id/`](https://moortneli4.top/id/) | **自制谱 ID 登记** —— 占用查询、登记、批量导入、预选分区 |
 | 🎵 [`/songs/`](https://moortneli4.top/songs/) | **官谱便捷查询** —— 曲名、等级、BPM |
 | 🔍 [`/b30/`](https://moortneli4.top/b30/) | **B30 识图查分** —— 上传成绩截图 |
@@ -34,7 +35,8 @@
 ## 小剧场与几个子站
 
 - **小剧场**：六幕 —— 欢迎光临 / 中二自制相关 / 实用工具收藏 / 与睦头尬聊 / 关于我 / 创作之城。手牌换幕、开场幕布、3D 场景、交互音效；第一次进入手牌会从下方弹出，连续切换六次解锁「创作之城」。
-- **收集站**：24 个站 / 7 个分类（自制工具、资源类、查分服务类、私服类、Wiki、剧情站）。卡片按来源上色（黄 = 站主旗下、红 = 中文站、绿 = 外文 / 繁體站），支持按标签 / 颜色 / 体量排序和换位动画；还有一个「推荐网站」弹窗，投稿会进入站主收件箱。
+- **收集站**：25 个站 / 7 个分类（自制工具、资源类、查分服务类、私服类、Wiki、剧情站）。卡片按来源上色（黄 = 站主旗下、红 = 中文站、绿 = 外文 / 繁體站），支持按标签 / 颜色 / 体量排序和换位动画；还有一个「推荐网站」弹窗，投稿会进入站主收件箱。
+- **谱面渲染器**：本地 C2S 与 UMIGURI UGC 谱面预览、官机风开场、角色与 HUD 自定义，网页端直接导出 MP4；页脚的「问题反馈」支持文字与截图。
 - **ID 登记**：自制谱编号的占用登记。能从 `Music.xml` / `.mgxc` / `CueFile.xml` 整夹读取，自动算难度（`自制紫/黑` 这类多难度组合）；遇到官谱占用的 ID 会拒绝覆盖。
 - **官谱查询**：`songs/songs.json` 驱动的曲名 / 等级 / BPM 查询。
 
@@ -62,7 +64,8 @@ node server.js
 ## 目录结构
 
 ```
-collect/          收集站（page.js 数据 / theatre.css 样式 / review.html 收件箱 / suggest.js 弹窗）
+render/           中二谱面渲染器静态构建（由 chunithm-renderer-demo 以 --base=/render/ 构建）
+collect/          收集站（page.js 数据 / theatre.css 样式 / review.html 收件箱 / suggest.js 弹窗 / render-review.html 渲染器反馈收件箱）
 collect-api/      收录意见 API 源码（独立 Netlify 站）
 id/               自制谱 ID 登记前端（readers.js 读谱面 / id.js 界面）
 songs/            官谱查询（songs.json）
