@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音频诊断 · 中二谱面渲染器</title>
+<style>
+body{margin:0;background:#f3e6c8;color:#1c1420;font:16px/1.6 sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}
+h1{font-size:23px;margin:0 0 10px}
+button{padding:10px 20px;font-size:17px;margin:6px 0}
+pre{background:#fffdf7;border:2px solid #1c1420;border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 Consolas,monospace}
+a{color:#8c1f3a}
+</style>
+</head>
+<body><main>
+<h1>音频诊断 <small>· iPad Safari</small></h1>
+<p><a href="./">← 返回中二谱面渲染器</a>　<a href="./net-lab.html">网络诊断</a></p>
+<p>此页只读落雪资源并在本机解码，不上传任何东西。点下面按钮开始，完成后请把整页文字或截图发给站主。</p>
+<button id="go" type="button">开始音频诊断</button>
+<pre id="out">等待点击…</pre>
+<script>
+const out=document.getElementById("out");
+const say=(s)=>{out.textContent+=s+"\n"};
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+async function attempt(ctx, bytes, ms=15000){
+  const t=performance.now();
+  let timer;
+  try{
+    const ab=await Promise.race([
+      ctx.decodeAudioData(bytes),
+      new Promise((_,rej)=>timer=setTimeout(()=>rej(new Error("timeout "+ms+"ms")),ms)),
+    ]);
+    return {ok:true, ms:Math.round(performance.now()-t), frames:ab.length, channels:ab.numberOfChannels, rate:ab.sampleRate, dur:ab.duration};
+  }catch(e){return {ok:false, ms:Math.round(performance.now()-t), name:e&&e.name, msg:e&&e.message||String(e)}}
+  finally{clearTimeout(timer)}
+}
+function flacInfo(bytes){
+  let p=4; while(p+4<=bytes.length){ const h=bytes[p], type=h&127, len=bytes[p+1]*65536+bytes[p+2]*256+bytes[p+3];
+    if(type===0 && len>=18){
+      const s=p+4, v=bytes;
+      return {
+        minBlock:(v[s]<<8)|v[s+1], maxBlock:(v[s+2]<<8)|v[s+3],
+        rate:(v[s+10]<<12)|(v[s+11]<<4)|(v[s+12]>>4),
+        channels:((v[s+12]>>1)&7)+1,
+        bps:(((v[s+12]&1)<<4)|(v[s+13]>>4))+1,
+        total:(v[s+13]&15)*4294967296+((v[s+14]<<24)|(v[s+15]<<16)|(v[s+16]<<8)|v[s+17])>>>0,
+        totalAt:s+13,
+      };
+    }
+    p+=4+len; if(type===127)break;
+  }
+}
+function patchTotal(src, n){
+  const b=src.slice(); const info=flacInfo(b); const at=info.totalAt;
+  b[at]=(b[at]&240)|Number((BigInt(n)>>32n)&15n);
+  b[at+1]=Number((BigInt(n)>>24n)&255n); b[at+2]=Number((BigInt(n)>>16n)&255n);
+  b[at+3]=Number((BigInt(n)>>8n)&255n); b[at+4]=Number(BigInt(n)&255n);
+  return b;
+}
+async function run(){
+  const url="https://assets2.lxns.net/chunithm/engine/releases/20261121-tap-miss/chunithm-sfx.bin";
+  out.textContent="";
+  say("UA: "+navigator.userAgent);
+  say("平台: "+navigator.platform+" | 在线: "+navigator.onLine+" | secure: "+isSecureContext);
+  try{
+    say("\n[1] 下载 chunithm-sfx.bin …");
+    const t=performance.now(); const res=await fetch(url,{cache:"no-store"});
+    say("HTTP "+res.status+" "+res.statusText+" | "+(res.headers.get("content-type")||"")+" | "+(res.headers.get("content-encoding")||"no encoding"));
+    const buf=await res.arrayBuffer(); say("下载 " + buf.byteLength + " 字节, " + Math.round(performance.now()-t) + "ms");
+    const b=new Uint8Array(buf); if(new TextDecoder().decode(b.subarray(0,8))!=="CHUNPACK")throw Error("不是 CHUNPACK");
+    const n=new DataView(buf).getUint32(8,true);
+    const idx=JSON.parse(new TextDecoder().decode(b.subarray(12,12+n)));
+    const samples=idx.entries.filter(e=>e.kind==="sample"&&e.meta.codec==="flac").sort((a,b)=>a.name.localeCompare(b.name));
+    say("sample entries: "+samples.length+" | "+samples.map(e=>e.name).join(", "));
+    const first=samples[0], raw=b.slice(first.offset,first.offset+first.length);
+    say("sample[0] "+first.name+" "+raw.length+"B meta="+JSON.stringify(first.meta));
+    say("STREAMINFO "+JSON.stringify(flacInfo(raw)));
+    say("\n[2] 新建 AudioContext ({sampleRate:48000}) …");
+    let ctx; try{ctx=new AudioContext({sampleRate:48000});say("AudioContext ok state="+ctx.state+" rate="+ctx.sampleRate)}catch(e){say("AudioContext FAIL "+e.name+": "+e.message);return}
+    say("\n[3] 解码原始 FLAC（先测 3 个）:");
+    for(const e of samples.slice(0,3)){
+      const bytes=b.slice(e.offset,e.offset+e.length); const r=await attempt(ctx,bytes.buffer);
+      say(e.name+" "+(r.ok?"OK "+r.frames+"f/"+r.rate+"Hz/"+r.channels+"ch/"+r.ms+"ms":"FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)"));
+      await sleep(50);
+    }
+    say("\n[4] 把 STREAMINFO 的 total samples 从 0 改成 meta.frames 后再解码（先测 3 个）:");
+    for(const e of samples.slice(0,3)){
+      const patched=patchTotal(b.slice(e.offset,e.offset+e.length),e.meta.frames); const info=flacInfo(patched);
+      const r=await attempt(ctx,patched.buffer);
+      say(e.name+" total="+info.total+" "+(r.ok?"OK "+r.frames+"f/"+r.rate+"Hz/"+r.channels+"ch/"+r.ms+"ms":"FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)"));
+      await sleep(50);
+    }
+    say("\n[5] 测一个官方 MP3（2891.mp3，完整解码）:");
+    try{
+      const mr=await fetch("https://assets2.lxns.net/chunithm/music/2891.mp3",{cache:"no-store"});
+      const mb=await mr.arrayBuffer(); say("MP3 HTTP "+mr.status+" "+mb.byteLength+"B");
+      const r=await attempt(ctx,mb,30000);
+      say(r.ok?"MP3 OK "+r.frames+"f/"+r.rate+"Hz/"+r.channels+"ch/"+r.dur.toFixed(2)+"s/"+r.ms+"ms":"MP3 FAIL "+r.name+": "+r.msg+" ("+r.ms+"ms)");
+    }catch(e){say("MP3 fetch FAIL "+e.name+": "+e.message)}
+    say("\n诊断结束。");
+  }catch(e){say("\nERROR "+e.name+": "+e.message+"\n"+(e.stack||""))}
+}
+document.getElementById("go").onclick=()=>{document.getElementById("go").disabled=true;run().finally(()=>document.getElementById("go").disabled=false)};
+</script>
+</main></body></html>
