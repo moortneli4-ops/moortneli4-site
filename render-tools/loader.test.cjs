@@ -9,7 +9,7 @@ const vm = require('node:vm');
 function deployed() {
   const dir=path.join(__dirname,'../render');
   const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
-  const file=html.match(/src="\/render\/assets\/(index-v3-[a-f0-9]+\.js)"/)[1];
+  const file=html.match(/src="\/render\/assets\/(index-v4-[a-f0-9]+\.js)"/)[1];
   return fs.readFileSync(path.join(dir,'assets',file),'utf8');
 }
 const bundle=deployed();
@@ -182,3 +182,158 @@ test('layout reuse requires exact chart bytes, judge config and worker settings'
   record.size--;record.created-=86400001;
   assert.equal(await compute(),'worker');
 });
+
+// Test the shipped code. These are empty placeholder frames, no media files
+// or browser decoders are involved.
+function streamHelpers(){
+  const start=bundle.indexOf('function __v4Same(');
+  const end=bundle.indexOf('async function __mtnMusic(',start);
+  assert.ok(start>=0 && end>start);
+  const env={Is:2,performance};
+  vm.runInNewContext(bundle.slice(start,end),env);
+  return env;
+}
+function emptyFrames(count,offset=0){
+  const bytes=new Uint8Array(offset+576*count);
+  for(let p=offset;p<bytes.length;p+=576)bytes.set([255,251,180,0],p);
+  return bytes;
+}
+test('walk only complete 48 kHz MPEG-1 layer III frames and reject header changes',()=>{
+  const {__v4Probe:probe}=streamHelpers();
+  const bytes=emptyFrames(500);
+  const meta=probe(bytes,bytes.length,576*7385);
+  assert.equal(meta.seconds,177.24);
+  assert.equal(meta.advance(576*200+70).offset,576*200);
+  assert.equal(meta.advance(576*300).seconds,7.2);
+  bytes[576*300+2]=0xb0;
+  assert.equal(meta.advance(bytes.length),null);
+  assert.equal(probe(new Uint8Array(32768),32768,1000000),false);
+});
+test('ID3v2 and Xing length, encoder delay and padding are separate from playback time',()=>{
+  const {__v4Probe:probe}=streamHelpers();
+  const bytes=emptyFrames(450,30);
+  bytes.set([73,68,51,3,0,0,0,0,0,20]); // 20 bytes plus 10 byte header
+  const x=30+36, tag=x+12;
+  bytes.set([88,105,110,103,0,0,0,1],x);
+  new DataView(bytes.buffer).setUint32(x+8,7385);
+  bytes.set([76,65,77,69],tag);
+  bytes.set([0x24,0x03,0x60],tag+21); // 576 + 864
+  const meta=probe(bytes,bytes.length,576*7386+30);
+  assert.equal(meta.seconds,177.21);
+  assert.equal(meta.advance(bytes.length).seconds,449*1152/48000);
+  bytes[8]=128;
+  assert.equal(probe(bytes,bytes.length,576*7386+30),false);
+});
+test('reject different compressed retries, truncated PCM and channel mismatches',()=>{
+  const {__v4Same:same,__v4Matches:matches}=streamHelpers();
+  const a=Uint8Array.of(12,4,5), b=Uint8Array.of(12,4,5,6);
+  assert.equal(same(a,b.buffer),true);
+  b[1]=0;
+  assert.equal(same(a,b.buffer),false);
+  const pcm=new Float32Array(200000);
+  const base={sampleRate:48000,length:pcm.length,numberOfChannels:1,getChannelData:()=>pcm};
+  const tail=pcm.slice();
+  const next={...base,getChannelData:()=>tail};
+  assert.equal(matches(base,next),true);
+  tail[pcm.length-12]=.25;
+  assert.equal(matches(base,next),false);
+  assert.equal(matches(base,{...base,numberOfChannels:2}),false);
+  assert.equal(matches(base,{...base,length:999}),false);
+});
+
+function transport(){
+  const start=bundle.indexOf('var uo=class extends Error');
+  const end=bundle.indexOf('var yo=65530',start);
+  assert.ok(start>0 && end>start);
+  const voices=[];
+  const ctx={
+    sampleRate:48000,currentTime:1,state:'running',destination:{},
+    getOutputTimestamp(){return {contextTime:this.currentTime,performanceTime:1000};},
+    createBufferSource(){
+      const voice={playbackRate:{},connect(){},disconnect(){},
+        start(at,offset){Object.assign(this,{at,offset});},stop(at){this.end=at;}};
+      voices.push(voice);
+      return voice;
+    }
+  };
+  const env={AbortController,DOMException,Is:2,performance:{now:()=>1000}};
+  vm.runInNewContext(bundle.slice(start,end),env);
+  const buffer=seconds=>({sampleRate:48000,length:48000*seconds});
+  const player=env.vo({context:ctx,buffer:buffer(12),initialSeconds:2,
+    scheduleLeadSeconds:.05,virtualFrames:48000*181});
+  function at(time){ctx.currentTime=time;return player.poll();}
+  return {player,voices,buffer,at};
+}
+test('a blocked seek resumes once, at the last requested sample',()=>{
+  const {player,voices,buffer,at}=transport();
+  player.play();at(1);at(1.1);
+  player.seek(83);
+  assert.ok(at(1.2).waiting);
+  at(1.3);
+  player.seek(92);
+  assert.ok(at(1.4).waiting);
+  assert.equal(voices.length,1);
+  player.install(buffer(181),null);
+  at(1.5);
+  assert.equal(voices.length,2);
+  assert.equal(voices.at(-1).offset,92);
+  assert.equal(at(1.7).waiting,false);
+  player.dispose();
+});
+test('a pause during starvation cancels auto-resume',()=>{
+  const {player,voices,buffer,at}=transport();
+  player.play();at(1);
+  assert.equal(at(12).waiting,true);
+  player.pause();
+  player.install(buffer(181),null);
+  assert.equal(at(13).intendedPlaying,false);
+  assert.equal(voices.length,1);
+  player.play();at(14);
+  assert.equal(voices.at(-1).offset,12);
+});
+test('join uses the output clock, even with less than 50 ms left',()=>{
+  const {player,voices,buffer,at}=transport();
+  player.play();at(1);at(1.1);
+  const end=voices[0].at+10;
+  player.install(buffer(181),null);
+  at(end-.01);
+  assert.ok(Math.abs(voices[1].at-end)<1e-8);
+  assert.ok(Math.abs(voices[1].offset-12)<1e-8);
+  assert.ok(Math.abs(at(end+.05).position.bufferSeconds-12.05)<1e-8);
+});
+
+
+test('reserve a scheduling margin on a fresh streaming start and after a pause',()=>{
+  const {player,voices,at}=transport();
+  player.play();at(1);
+  assert.ok(voices[0].at>=1.023);
+  at(1.2);
+  player.pause();
+  at(1.4);
+  player.play();at(1.6);
+  assert.ok(voices[1].at>=1.623);
+});
+test('an update without a complete track cannot unlock the offline path',async()=>{
+  const start=bundle.indexOf('function __v4Attach(');
+  const end=bundle.indexOf('function __v4Duration(',start);
+  assert.ok(start>=0&&end>start);
+  const env={Is:2};
+  vm.runInNewContext(bundle.slice(start,end),env);
+  const signal=new AbortController();
+  const flow={subscribers:new Set()};
+  const done=Promise.withResolvers(), log=[];
+  const partial={buffer:{},duration:181,flow,complete:done.promise};
+  const observer=env.__v4Attach(partial,{install(){}},
+    {signal:signal.signal,streamChanged(){},streamError:assert.fail},
+    (next,partial)=>log.push(partial?'preview':'full'));
+  assert.ok(observer.pending);
+  for(const fn of flow.subscribers)fn({buffer:{},duration:181});
+  assert.ok(observer.pending);
+  assert.deepEqual(log,['preview']);
+  signal.abort();
+  done.resolve({buffer:{},duration:180});
+  await tick();
+  assert.equal(flow.subscribers.size,0);
+  assert.deepEqual(log,['preview']);
+});
+
