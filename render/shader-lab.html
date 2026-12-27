@@ -71,7 +71,7 @@ a{color:#8c1f3a}
     const noAlpha=s=>s.replace(/\bbool\s+alphaPass\s*\([^)]*\)\s*\{[\s\S]*?\n\}/,"bool alphaPass(float a) { return true; }");
     const renamed=s=>s.replace(/\buAlphaFunc\b/g,"uAlphaFunctionCode");
     const arrayOne=s=>s.replace(/\buAlphaFunc\s*==/g,"uAlphaFunc[0] ==").replace(/\buniform\s+int\s+uAlphaFunc\s*;/,"uniform int uAlphaFunc[1];");
-    const variants=[["原样",s=>s],["局部 int（已上线回退）",copy],["float(uAlphaFunc) 转换",floatCast],["bool uniform 标志",boolFlags],["switch 选择",switchForm],["改名 uAlphaFunctionCode",renamed],["声明为 int[1] 并取 [0]",arrayOne],["关闭 alphaPass（仅对照）",noAlpha]];
+    const variants=[["原样",s=>s],["局部 int（旧回退）",copy],["float(uAlphaFunc) 转换",floatCast],["bool uniform 标志",boolFlags],["switch 选择",switchForm],["改名 uAlphaFunctionCode",renamed],["int[1]（本次修复）",arrayOne],["关闭 alphaPass（仅对照）",noAlpha]];
     const rows=[];
     for(const [label,xf] of variants){
       let ok=0;let firstLog="";let first="";const marks=[];
