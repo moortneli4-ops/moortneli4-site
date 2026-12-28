@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="image" href="./score-frames/frame-00000005.png"><link rel="icon" href="/render/renderer-slice.svg"><title>中二谱面渲染器 · 莫特奈利斯</title>  <script type="module" crossorigin src="/render/assets/index-CjRaH3Hz.js"></script>
-  <link rel="stylesheet" crossorigin href="/render/assets/index-BDx_DeTQ.css">
+<link rel="preload" as="image" href="./score-frames/frame-00000005.png"><link rel="icon" href="/render/renderer-slice.svg"><title>中二谱面渲染器 · 莫特奈利斯</title>  <script type="module" crossorigin src="/render/assets/index-D5D4LTSX.js"></script>
+  <link rel="stylesheet" crossorigin href="/render/assets/index-B0fMN9TS.css">
 </head>
 <body data-status="loading">
 <div id="app">
@@ -17,13 +17,17 @@
 <input hidden="" id="folder-input" multiple="" type="file" webkitdirectory=""/>
 </div>
 <div class="choose">
-<label class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="song-search" placeholder="歌名 / 曲师 / ID" aria-label="搜索歌名、曲师或 ID" aria-controls="song-select" disabled autocomplete="off"></label><select aria-label="选择本地谱面库曲目" disabled id="song-select"></select><span><span id="song-list-label">本地谱面</span> <span class="count-badge" id="song-count"></span></span></div>
+<label class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="song-search" placeholder="歌名 / 曲师 / ID" aria-label="搜索歌名、曲师或 ID" aria-controls="song-select" disabled autocomplete="off"></label><select aria-label="选择本地谱面库曲目" disabled id="song-select"></select><span><span id="song-list-label">本地谱面</span> <span class="count-badge" id="song-count"></span><strong id="list-success" role="status">加载成功！</strong></span></div>
 <button id="browse">曲库</button><label class="field">
 <span>难度</span>
 <select disabled="" id="difficulty-select"></select>
 </label><div class="tools views"><button id="focus">专注</button><button id="fullscreen">全屏</button></div></div>
 <p class="error-box" hidden="" id="error-box" role="alert"></p>
 <button class="button secondary retry-button" hidden="" id="retry-button" type="button">重新加载</button><button type="button" id="choose-audio" hidden>选择本地音频</button><input id="local-audio" type="file" accept="audio/*,.awb,.wav,.mp3,.ogg,.m4a,.flac" hidden>
+<div class="screen-buttons">
+<button type="button" id="leave-screen" aria-label="退出全屏" title="退出全屏"><svg viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></svg></button>
+<button class="screen-lock left" type="button" aria-label="锁定触控" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M12 14v3M8 10V7a4 4 0 0 1 8 0"/><path class="bolt" d="M16 7v3"/></svg></button><button class="screen-lock right" type="button" aria-label="锁定触控" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M12 14v3M8 10V7a4 4 0 0 1 8 0"/><path class="bolt" d="M16 7v3"/></svg></button>
+</div>
 <section aria-label="谱面画面" class="stage-card">
 <div class="canvas-wrap">
 <canvas aria-label="CHUNITHM 谱面预览" id="chart-canvas" tabindex="0">
@@ -44,7 +48,7 @@
 <button id="open-library"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 6h8l2 2h10l-3 12H2zM2 6V4h7l2 2"></path></svg>导入谱面文件夹</button></div></div>
 </section>
 <div class="scrub"><button id="current-time" title="精确跳转或逐帧查看">00:00</button><div class="rail" title="拖动两侧黄色手柄设置区间，双击手柄恢复对应端点"><canvas id="density" aria-label="谱面密度、小节和变速点"></canvas><div id="selection"></div><input aria-label="播放进度" disabled="" id="timeline" max="0" min="0" step="0.01" type="range" value="0"/><button type="button" class="grip" id="left-grip" aria-label="选区起点" role="slider"></button><button type="button" class="grip" id="right-grip" aria-label="选区终点" role="slider"></button></div><span id="duration">00:00</span></div>
-<div class="transport-info"><span id="position-info"></span><div class="range-tools"><button type="button" id="mark-in" title="将选区起点设为当前播放位置" aria-label="设置选区起点" disabled>设起点</button><button type="button" id="mark-out" title="将选区终点设为当前播放位置" aria-label="设置选区终点" disabled>设终点</button><span id="range-info"></span></div></div><div id="export-state" hidden><progress id="render-progress" max="100" value="0" aria-label="导出进度"></progress><span id="render-status" role="status"></span><button hidden id="render-cancel" type="button">取消渲染</button></div>
+<div class="transport-info"><span id="position-info"></span><div class="range-tools"><label class="quick-bg"><input type="checkbox" id="quick-background" checked>加载背景</label><button type="button" id="mark-in" title="将选区起点设为当前播放位置" aria-label="设置选区起点" disabled>设起点</button><button type="button" id="mark-out" title="将选区终点设为当前播放位置" aria-label="设置选区终点" disabled>设终点</button><span id="range-info"></span></div></div><div id="export-state" hidden><progress id="render-progress" max="100" value="0" aria-label="导出进度"></progress><span id="render-status" role="status"></span><button hidden id="render-cancel" type="button">取消渲染</button></div>
 <div class="transport">
 <button aria-pressed="false" class="button primary" disabled="" id="play-button" type="button">播放</button>
 <button class="button secondary" disabled="" id="restart-button" type="button" title="从选区起点重新播放">重播</button><button id="loop-button" aria-pressed="false" title="循环播放所选区间" disabled>循环</button>
