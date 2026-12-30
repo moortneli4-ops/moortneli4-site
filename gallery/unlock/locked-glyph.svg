@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 285">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edf2f1"/><stop offset=".28" stop-color="#dce6e6"/><stop offset=".61" stop-color="#bacad0"/><stop offset="1" stop-color="#d8e4e5"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".72"/><stop offset=".62" stop-color="#859da8" stop-opacity=".7"/><stop offset="1" stop-color="#d1e0e1" stop-opacity=".5"/></linearGradient>
+</defs>
+<!-- Upright, centered, substantial engraved question mark. -->
+<path d="M30 74 C30 33 58 10 100 10 C142 10 170 36 170 75 C170 112 151 134 126 153 C115 162 112 174 112 192 L115 192 L115 202 L85 202 L85 192 L88 192 C88 162 99 145 120 127 C136 113 143 94 143 75 C143 50 125 36 100 36 C75 36 57 50 57 74 L53 81 L30 81 Z" fill="url(#body)" stroke="url(#rim)" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M35 73 C35 37 61 16 100 16 C138 16 164 39 164 75" fill="none" stroke="#f4faf8" stroke-opacity=".24" stroke-width="1.2"/>
+<path d="M100 216 118 235 100 254 82 235Z" fill="url(#body)" stroke="#dbe8e9" stroke-width="1"/>
+<path d="M100 221 113 235 100 249 87 235Z" fill="none" stroke="#77909c" stroke-opacity=".67" stroke-width="1"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#444954"/><stop offset=".48" stop-color="#181b2a"/><stop offset="1" stop-color="#0c1021"/></linearGradient>
+ <linearGradient id="facet" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#9c9caa" stop-opacity=".42"/><stop offset=".5" stop-color="#363c56" stop-opacity=".17"/><stop offset="1" stop-color="#111526" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#afb2c0" stop-opacity=".32"/><stop offset=".62" stop-color="#53566f" stop-opacity=".12"/><stop offset="1" stop-color="#292e4b" stop-opacity=".02"/></linearGradient>
+ <radialGradient id="veil" cx=".52" cy=".47" r=".7"><stop stop-color="#080b15" stop-opacity=".42"/><stop offset=".7" stop-color="#101323" stop-opacity=".28"/><stop offset="1" stop-color="#050713" stop-opacity=".6"/></radialGradient>
+ <linearGradient id="line" x1="0" y1=".2" x2="1" y2="1"><stop stop-color="#a8b4cf" stop-opacity=".22"/><stop offset=".65" stop-color="#699e9c" stop-opacity=".09"/><stop offset="1" stop-color="#aeb1d2" stop-opacity=".15"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24 24 0 M0 0 24 24" stroke="#82889c" stroke-opacity=".075" fill="none" stroke-width=".55"/></pattern>
+ <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#b1bfd8" opacity=".12"/><circle cx="4.8" cy="3.4" r=".45" fill="#03060d" opacity=".32"/></pattern>
+</defs>
+<path fill="url(#base)" d="M0 0h768v768H0z"/>
+<!-- broad broken translucent plates, echoing the jacket background instead of its figures -->
+<path d="M0 0h768v85L530 34 300 56 115 112 0 89z" fill="#a6acb7" opacity=".21"/>
+<path d="M0 48 184 9 312 70 111 190 0 285z" fill="url(#silver)"/>
+<path d="M0 208 137 79 281 154 208 360 0 438z" fill="#505566" opacity=".25"/>
+<path d="M768 42 565 99 658 216 768 247z" fill="url(#facet)"/>
+<path d="M768 199 597 251 713 403 768 387z" fill="#6f7287" opacity=".16"/>
+<path d="M768 444 621 485 662 653 768 607z" fill="url(#silver)" opacity=".66"/>
+<path d="M0 528 159 475 222 622 0 634z" fill="url(#facet)"/>
+<path d="M0 641 204 590 337 711 168 768H0z" fill="#282c4a" opacity=".49"/>
+<path d="M768 585 619 663 505 768 768 768z" fill="#333451" opacity=".55"/>
+<path d="M0 691 89 674 149 768H0z M89 674 186 659 149 768z M186 659 287 713 254 768 149 768z M287 713 420 674 391 768 254 768z M420 674 508 724 570 768H391z M508 724 635 668 680 768H570z M635 668 768 712V768H680z" fill="url(#facet)" opacity=".64"/>
+<path d="M0 0h768v768H0z" fill="url(#grid)" opacity=".6"/>
+<!-- filament arcs: faint, irregular and concentrated at the edges -->
+<g fill="none" stroke="url(#line)" stroke-width=".9">
+<path d="M-53 401 Q138 283 180 78 T497 -48"/><path d="M-43 420 Q139 302 195 89 T516 -35"/><path d="M-33 439 Q141 321 209 100 T535 -22"/><path d="M-23 458 Q143 340 223 111 T554 -9"/>
+<path d="M-15 521 Q238 448 323 617 T774 662"/><path d="M-15 530 Q238 457 326 626 T774 671"/><path d="M-15 539 Q238 466 329 635 T774 680"/><path d="M-15 548 Q238 475 332 644 T774 689"/><path d="M-15 557 Q238 484 335 653 T774 698"/><path d="M-15 566 Q238 493 338 662 T774 707"/>
+<path d="M787 260 Q624 158 582 7"/><path d="M787 270 Q617 163 574 7"/><path d="M787 280 Q610 168 566 7"/><path d="M787 290 Q603 173 558 7"/>
+<path d="M-30 14L368 160 779 -17 M0 306 260 68 557 251 768 79 M-10 662 155 466 403 755 717 500 782 526" stroke-opacity=".56"/>
+</g>
+<g fill="#88b4bd" opacity=".12"><path d="M63 276 181 181 104 315z M658 147 750 90 725 163z M674 555 757 601 711 621z M128 592 188 638 132 650z"/></g>
+<g stroke="#829dbd" stroke-width=".8" opacity=".25" fill="none"><path d="M32 67 172 33 241 68 M534 25 646 87 763 62 M43 649 147 699 244 663 M476 749 648 689 726 730"/><circle cx="131" cy="101" r="51"/><circle cx="131" cy="101" r="48" stroke-dasharray="6 13"/></g>
+<path d="M0 0h768v768H0z" fill="url(#grain)" opacity=".8"/><path d="M0 0h768v768H0z" fill="url(#veil)"/>
+</svg>

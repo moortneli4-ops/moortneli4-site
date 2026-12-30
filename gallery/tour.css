@@ -1,0 +1,16 @@
+/* Shared one-way ring. Target colors persist across the real page load. */
+html{--arrival:radial-gradient(ellipse at 50% 42%,#26375c,#111a35 56%,#0d1425);--arrival-ink:#c1cdff}
+html[data-tour-scene="riven"]{--arrival:radial-gradient(ellipse at 50% 42%,#31554f,#101f25 57%,#0b1419);--arrival-ink:#a0ead9}
+html[data-tour-scene="duo"]{--arrival:radial-gradient(ellipse at 50% 42%,#26375c,#111a35 56%,#0d1425);--arrival-ink:#c1cdff}
+html[data-tour-scene="pearl"]{--arrival:radial-gradient(ellipse at 50% 42%,#594b3e,#1c2746 56%,#0a1124);--arrival-ink:#f4d28b}
+html.tour-incoming{background:var(--arrival);min-height:100%;overflow:hidden}
+html.tour-incoming body{opacity:0;transition:opacity .85s cubic-bezier(.2,.68,.24,1)}
+html.tour-incoming.tour-reveal body{opacity:1}
+html.tour-incoming::before{content:attr(data-tour-title);position:fixed;z-index:9999;top:50%;left:50%;transform:translate(-50%,-50%);font:500 clamp(20px,3vw,36px)/1.2 "Source Han Serif SC","SimSun",serif;letter-spacing:.12em;color:var(--arrival-ink);pointer-events:none;opacity:1;white-space:nowrap;transition:opacity .45s ease}
+html.tour-incoming.tour-reveal::before{opacity:0}
+#tourVeil{position:fixed;inset:0;z-index:2147483640;pointer-events:all;display:grid;place-items:center;opacity:0;isolation:isolate;overflow:hidden}
+#tourVeil .tour-target{position:absolute;inset:0;opacity:0;z-index:-1}
+#tourVeil .tour-name{opacity:0;text-align:center;font:500 clamp(20px,3vw,36px)/1.2 "Source Han Serif SC","SimSun",serif;letter-spacing:.12em}
+#tourVeil .tour-name:after{content:"";display:block;margin:20px auto 0;width:78px;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+#tourVeil .tour-ray{position:absolute;inset:-30%;pointer-events:none;opacity:0;background:linear-gradient(118deg,transparent 43%,#b4eadb18 49.6%,#d8e6ff88 50%,#a9baf818 50.4%,transparent 57%);transform:translateX(-55%)}
+@media(prefers-reduced-motion:reduce){html.tour-incoming body,html.tour-incoming::before{transition-duration:.01s!important}}
