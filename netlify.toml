@@ -1,4 +1,5 @@
 [build]
+  command = "cd collect-api && npm install && node build.cjs"
   publish = "netlify-public"
   functions = "netlify/functions"
 

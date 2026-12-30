@@ -46,7 +46,7 @@
 - **托管**：GitHub Pages（`moortneli4.top`）
 - **后端**：两个独立的 Netlify Functions 站点
   - `moortneli4-id-api.netlify.app` — 自制谱 ID 登记（数据写在 `registry` 分支）
-  - `moortneli4-collect-api.netlify.app` — 收集站收录意见（数据写在 `collect-suggestions` 分支）
+  - `moortneli4-collect-api.netlify.app` — 收集站收录意见（Netlify Blobs 私有存储）
 - **本地**：`node server.js`，零 npm 依赖
 
 ## 本地运行
@@ -81,8 +81,8 @@ data/             登记表只读镜像（权威数据在 registry 分支）
 |---|---|
 | `main` | 站点代码与文档 |
 | `registry` | ID 登记数据 `id-registry.json`（登记 API 写） |
-| `collect-suggestions` | 收集站收录意见 `suggestions/<id>.json`（收录意见 API 写） |
-| `survey-responses` | 旧问卷答卷存档 |
+
+问卷和投稿分别存入 ID API 的 `survey-responses` 和收集站 API 的 `collect-suggestions` 私有 Blobs。部署任一 API 前必须先在 collect-api 目录运行 `npm install` 和 `node build.cjs`，生成两个项目的函数。不要把原始记录、备份或管理口令提交到 Git。
 
 `main` 里的 `data/id-registry.json` 只是只读镜像，**权威数据在 `registry` 分支**。
 

@@ -40,7 +40,6 @@ function isAdmin(event, body) {
   const expected = process.env.COLLECT_ADMIN_TOKEN || "";
   if (!expected) return false;
   let got = "";
-  if (event && event.queryStringParameters && event.queryStringParameters.token) got = event.queryStringParameters.token;
   if (!got) {
     const auth = String(header(event, "authorization") || "");
     if (auth.startsWith("Bearer ")) got = auth.slice(7).trim();

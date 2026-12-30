@@ -1,4 +1,5 @@
 [build]
+  command = "node build.cjs"
   publish = "public"
   functions = "functions"
 

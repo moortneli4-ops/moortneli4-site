@@ -1,8 +1,8 @@
 "use strict";
 
-const core = require("../lib/suggestions-core");
-const store = require("../lib/github-store");
-const { CORS, json, header, readEventBody, isAdmin, rateLimited } = require("../lib/http");
+const core = require("./suggestions-core");
+const store = require("./private-store");
+const { CORS, json, header, readEventBody, isAdmin, rateLimited } = require("./http");
 
 exports.handler = async (event) => {
   const method = String(event.httpMethod || "GET").toUpperCase();
@@ -34,21 +34,25 @@ async function create(event) {
     ...normalized.suggestion,
   };
   try {
-    await store.createSuggestion(process.env, record);
+    await store.insert(event, "collect-suggestions", record);
   } catch (error) {
-    console.error("suggestions create:", error.status || 500, error.message || error);
-    return json(error.status || 503, { error: error.status ? error.message : "收录意见没有收下，请稍后再试。" });
+    console.error("suggestions create: storage failed");
+    return json(503, { error: "收录意见没有收下，请稍后再试。" });
   }
   return json(200, { ok: true, id: record.id });
 }
 
 async function list(event) {
+  if (event.queryStringParameters?.view === "catalog") {
+    try { return json(200, store.catalog(await store.listSuggestions(event))); }
+    catch { return json(503, { error: "收录目录暂不可用" }); }
+  }
   if (!isAdmin(event)) return json(401, { error: "需要管理口令。" });
   try {
-    const items = await store.listSuggestions(process.env);
+    const items = await store.listSuggestions(event);
     return json(200, { ok: true, items });
   } catch (error) {
-    console.error("suggestions list:", error.status || 500, error.message || error);
-    return json(error.status || 503, { error: error.status ? error.message : "现在还读不到收录意见，请稍后再试。" });
+    console.error("suggestions list: storage failed");
+    return json(503, { error: "现在还读不到收录意见，请稍后再试。" });
   }
 }

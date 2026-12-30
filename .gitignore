@@ -5,3 +5,9 @@ data/survey-responses/
 
 # Local Netlify folder
 .netlify
+
+/responses/
+/suggestions/
+/netlify/functions/survey.mjs
+/collect-api/functions/suggestions.mjs
+/collect-api/functions/suggestion-decision.mjs

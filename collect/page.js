@@ -169,7 +169,7 @@ stageMotion.enter(plugin?'plugins':'shelf')
 
 // Only load the public projection. Never download the submission inbox here.
 async function loadApprovedSites(){
- const response=await fetch('https://raw.githubusercontent.com/moortneli4-ops/moortneli4-site/collect-suggestions/catalog.json',{cache:'no-cache'})
+ const response=await fetch('https://moortneli4-collect-api.netlify.app/api/suggestions?view=catalog',{cache:'no-cache'})
  if(!response.ok)throw new Error('收录目录暂不可用')
  const entries=await response.json()
  if(!Array.isArray(entries))return

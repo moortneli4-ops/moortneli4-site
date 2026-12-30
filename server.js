@@ -339,7 +339,7 @@ async function handleReserveSave(req, res) {
 }
 
 async function saveSurveyLocally(record) {
-  const dir = path.join(ROOT_DIR, "data", "survey-responses");
+  const dir = path.join(require("node:os").homedir(), ".moortneli4", "survey-responses");
   await fs.promises.mkdir(dir, { recursive: true });
   for (let attempt = 0; attempt < 3; attempt++) {
     if (!/^[\w.-]+$/.test(record.id)) break;

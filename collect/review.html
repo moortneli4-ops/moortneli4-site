@@ -185,7 +185,7 @@
   async function load() {
     if (!token) { showGate(""); return; }
     try {
-      const response = await fetch(`${API}/api/suggestions?token=${encodeURIComponent(token)}`, { cache: "no-store" });
+      const response = await fetch(`${API}/api/suggestions`, { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
       let body = {};
       try { body = await response.json(); } catch {}
       if (response.status === 401) {
@@ -210,8 +210,8 @@
     try {
       const response = await fetch(`${API}/api/suggestions/decision`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, decision, token }),
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ id, decision }),
       });
       let body = {};
       try { body = await response.json(); } catch {}
@@ -260,10 +260,7 @@
     showGate("");
   });
 
-  const params = new URLSearchParams(location.search);
-  const fromUrl = params.get("token");
-  token = fromUrl || localStorage.getItem("collect-review-token") || "";
-  if (fromUrl) localStorage.setItem("collect-review-token", fromUrl);
+  token = localStorage.getItem("collect-review-token") || "";
   if (token) load(); else showGate("");
 })();
 </script>

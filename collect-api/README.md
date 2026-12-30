@@ -5,21 +5,23 @@
 - 站点：https://moortneli4-collect-api.netlify.app
 - Netlify 项目：`moortneli4-collect-api`（与 id 站的 `moortneli4-id-api` 分开）
 - 收件箱（站主用）：https://moortneli4.top/collect/review.html
-- 数据：GitHub 仓库 `moortneli4-ops/moortneli4-site` 的 `collect-suggestions` 分支，`suggestions/<id>.json` 一条一个文件
+- 数据：本站私有 Netlify Blobs `collect-suggestions`。问卷在 ID API 项目的 `survey-responses`，仅可通过授权的 Netlify 账户读取。
 
 ## 端点
+
+公开目录通过 `GET /api/suggestions?view=catalog` 读取，仅返回审核通过的网站名称、网址、描述和分类。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | POST | `/api/suggestions` | 提交收录意见：`{url, name?, description, category?, contact?}`；`website` 是蜜罐字段（正常留空） |
-| GET | `/api/suggestions?token=管理口令` | 收件箱列表（需要 `COLLECT_ADMIN_TOKEN`） |
-| POST | `/api/suggestions/decision` | 标记：`{id, decision: "accepted"\|"rejected"\|"pending", token}` |
+| GET | `/api/suggestions` | 收件箱列表（需要 `COLLECT_ADMIN_TOKEN`） |
+| POST | `/api/suggestions/decision` | 标记：`{id, decision: "accepted"\|"rejected"\|"pending"}` |
 | POST | `/api/render-feedback` | 渲染器问题反馈：`{text, image?}`。`text` 为 1–2000 字；`image` 可选，为前端压缩后的 JPEG data URL（上限 1.5 MB 请求体） |
 | GET | `/api/render-feedback` | 用管理口令读取反馈编号列表（`Authorization: Bearer <口令>`） |
 | GET | `/api/render-feedback?id=...` | 读取单条反馈及截图 |
 | DELETE | `/api/render-feedback?id=...` | 删除单条反馈及截图 |
 
-`GET` 也可以把口令放 `Authorization: Bearer <token>`。返回 `{ok:true, items:[...]}`。
+管理请求请把口令放 `Authorization: Bearer <token>`。返回 `{ok:true, items:[...]}`。
 
 渲染器问题反馈只接受来自 `https://moortneli4.top`、`https://www.moortneli4.top`
 和本地预览的来源；数据写入 Netlify Blobs 的 `render-feedback` 存储，不走 GitHub
@@ -31,10 +33,6 @@
 
 | Key | 说明 |
 |---|---|
-| `GITHUB_TOKEN` | 仓库 Contents 读写（同 id API 用的那个） |
-| `GITHUB_REPO` | `moortneli4-ops/moortneli4-site` |
-| `COLLECT_SUGGESTIONS_BRANCH` | `collect-suggestions` |
-| `COLLECT_SUGGESTIONS_DIR` | `suggestions` |
 | `COLLECT_ADMIN_TOKEN` | 收件箱 / 标记用的管理口令 |
 
 ## 本地文件
@@ -42,16 +40,18 @@
 ```
 collect-api/
   netlify.toml              重写 /api/suggestions → functions
-  functions/suggestions.js          GET 管理列表 / POST 提交
-  functions/suggestion-decision.js  标记 收录 / 不收录 / 待定
+  functions/suggestions.mjs          GET 管理列表 / POST 提交
+  functions/suggestion-decision.mjs  标记 收录 / 不收录 / 待定
   lib/render-feedback.mjs           /api/render-feedback（Netlify Functions v2）
   lib/suggestions-core.js           校验 + 编号
-  lib/github-store.js               GitHub 分支读写
+  lib/private-store.js              私有读写与公开目录过滤
   lib/http.js                       CORS / 口令 / 限流（每 IP 10 分钟 8 次）
   public/index.html                 说明页
 ```
 
 ## 再部署（改完 collect-api/ 后）
+
+构建同时生成 ../netlify/functions/survey.mjs 与本项目的投稿、审核和反馈函数。部署任一站前均须构建。共享模块改动要分别部署两个项目。
 
 ```powershell
 cd collect-api
