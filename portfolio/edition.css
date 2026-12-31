@@ -1,0 +1,51 @@
+main .deck .card{width:10.25cqw;margin-left:-5.125cqw;height:16.3cqw}
+main .deck .art{height:6.2cqw}
+main .deck .card strong{font-size:1.22cqw}
+main .deck .card .blurb{font-size:.72cqw}
+#house{position:absolute;top:3%;right:2%;display:flex;gap:.5cqw;z-index:14}
+#house button,#credits a,#credits button,#folio button{cursor:pointer;font:700 1.25cqw "Microsoft YaHei",sans-serif;text-decoration:none;border:.17cqw solid #2b1827;border-radius:.6cqw;padding:.45cqw .92cqw;background:#ffedc6;color:#421c29;box-shadow:0 .23cqw #240f1f}
+#house #tour,#credits #replay{background:#82243c;color:#fff0cc;border-color:#f4dca5}
+#house button:hover,#credits :is(button,a):hover,#folio button:hover{translate:0 -2px;filter:brightness(1.12)}
+main:is(.opening,.changing,.closeup,.inspecting):not(.touring) #house,main.touring :is(#read,.arrow,header,footer,nav,#v2,.harness-pop),main[data-act="7"] :is(footer,#v2){display:none}
+.binding,#ward{display:none}
+main.touring .deck{opacity:1!important;visibility:visible!important;display:block;transform:scale(.79) translateY(1.1cqw)}
+main.touring .deck .card{pointer-events:none;background:#b7a6ce;border-color:#382454;box-shadow:0 0 1cqw #9868ef9c}
+main.touring .deck .card.on{background:#fff0cb;outline-color:#ffdf89;box-shadow:0 0 1.3cqw #f4ca78}
+main.touring .deck .card:not(.on) .art{filter:grayscale(.66) brightness(.59)}
+main.touring .deck .binding{display:block;position:absolute;inset:0 0 auto;height:6.8cqw;overflow:hidden;border-radius:.75cqw;background:radial-gradient(ellipse,#813bce8c,transparent 77%)}
+.binding svg{width:100%;height:100%;filter:drop-shadow(0 0 .29cqw #a155ff)}
+main.touring #ward{display:block;position:absolute;bottom:0;left:20%;width:60%;height:11cqw;z-index:13;cursor:not-allowed}
+@media(prefers-reduced-motion:no-preference){
+ main.touring .deck .binding svg{animation:bind .38s var(--delay) backwards,glimmer 2.3s calc(.4s + var(--delay)) infinite alternate}
+ @keyframes bind{from{transform:scale(1.7);opacity:0}70%{transform:scale(.91)}to{transform:none;opacity:1}}
+ @keyframes glimmer{from{opacity:.8}to{opacity:1}}
+}
+main.touring #set{pointer-events:none}
+#credits,#caption{position:absolute;top:24%;left:56%;width:32%;background:radial-gradient(#8e60391c 1px,transparent 1.5px) 0 0/.65cqw .65cqw,#fff0cd;color:#351827;padding:1.55cqw 2cqw;box-shadow:0 .58cqw #160b19aa,inset 0 0 0 .4cqw #fff0cd,inset 0 0 0 .55cqw #ae7641;border:.32cqw solid #341723;border-radius:.86cqw;font:600 1.38cqw/1.68 "Microsoft YaHei",sans-serif;z-index:4}
+#credits{text-align:center;top:21%;width:34%}
+#credits p{margin:.45em 0 .9em;font-size:1.19cqw}
+#credits div{display:flex;justify-content:center;gap:.63cqw;flex-wrap:wrap}
+#credits a,#credits button{font-size:1.12cqw;padding:.42cqw .64cqw;background:#173b38;color:#fff0ce}
+#caption{pointer-events:none;top:34%;font-size:1.5cqw}
+:is(#credits,#caption) h2{font:900 2.65cqw/1.2 "ZCOOL KuaiLe","Microsoft YaHei",sans-serif;color:#84223b;margin:.25em 0}
+:is(#caption,#credits) small{letter-spacing:.18em;color:#85562d}
+#folio{width:min(970px,94vw);border:4px solid #29182a;border-radius:14px;background:#6f1d34;padding:9px;box-shadow:0 9px #311328;max-height:92dvh;color:#321c24;font:600 clamp(14px,1.22vw,18px)/1.6 "Microsoft YaHei",sans-serif}
+#folio::backdrop{background:#11091bba}
+#folio .spread{display:grid;grid-template-columns:45% 55%;background:#fff4d9;border-radius:5px;overflow:auto;max-height:calc(89dvh - 80px)}
+#folio figure,#folio section{padding:clamp(18px,3vw,42px);margin:0}
+#folio figure{background:linear-gradient(90deg,#f7e3b9 90%,#cfb990);text-align:center}
+#folio img{display:block;max-height:32vh;object-fit:contain;width:100%;margin:1.4em auto .8em;box-shadow:1px 3px 7px #43261d50;border:5px solid #fff9e8;transform:rotate(-2deg)}
+#folio img+img{transform:rotate(3deg);margin-top:-3em}
+#folio small,#folio figcaption{color:#76422c}
+#folio h2,#folio h3{color:#801d37;margin:.4em 0;font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif}
+#folio h2{font-size:1.8em}#folio b,#folio a{color:#19665a}
+#folio p{margin:.6em 0}
+#folio .turn{display:flex;align-items:center;justify-content:space-between;color:#fff4d9;padding:10px 6px 1px}
+#folio button{font-size:14px;padding:6px 12px;border-radius:8px;border-width:2px}
+#folio .exit{position:absolute;top:14px;right:14px;border-radius:50%;z-index:2;font-size:20px;padding:0;width:34px;height:34px}
+@media(max-width:660px){#folio .spread{display:block}#folio img{max-height:21vh;width:auto;max-width:95%}#folio figure{padding:12px}#folio .turn{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ #credits:not([hidden]){animation:rise .84s .95s both}
+ #caption:not([hidden]),#folio .spread{animation:rise .36s both}
+ @keyframes rise{from{opacity:0;transform:translateY(10%) rotate(2deg)}to{opacity:1;transform:none}}
+}

@@ -1,0 +1,12 @@
+.harness-pop{position:absolute;z-index:10;right:6%;top:8%;width:32%;padding:0;border:.26cqw solid #24172c;border-radius:1cqw;overflow:hidden;box-shadow:.4cqw .55cqw #170d20a6;cursor:pointer;transform-origin:55% 100%}
+.harness-pop img{display:block;width:100%;aspect-ratio:16/9}
+@media(prefers-reduced-motion:no-preference){
+ .harness-pop:not([hidden]){animation:pop-in .33s cubic-bezier(.2,1.4,.52,1)}
+ @keyframes pop-in{from{transform:translateY(73%) scale(.12);opacity:.1}}
+ .whale-layer{transition:transform .53s ease,opacity .3s}
+}
+.whale-layer{transform-origin:50% 59.4%}
+.whale-layer.inspect-pet{transform:translate(-20%,14%) scale(1.67)}
+.whale-layer.inspect-pc{opacity:0}
+.playground-key{position:absolute;top:42%;pointer-events:none;opacity:0}
+.playground-key:focus-visible{opacity:1;z-index:11;background:#fff6df;border-radius:.6cqw;padding:.55cqw}

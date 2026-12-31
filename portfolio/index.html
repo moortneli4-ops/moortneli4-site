@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../"><title>莫特奈利斯小剧场 · 作品集</title>
+<script src="portfolio/whale/stage.js"></script>
+<link rel="icon" href="./collect/slice.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio/whale/stage.css"><link rel="stylesheet" href="stage.css"><link rel="stylesheet" href="music.css"><link rel="stylesheet" href="portfolio/runtime/play.css?v=20261224a"></head>
+<body>
+<style>
+.vinyl-tracks{align-content:start}
+.vinyl-tracks button:has(img){gap:7px;padding-inline:10px;font-size:13px}
+main[data-act="6"] #set{filter:none}
+#panel.lung-film[open]{width:min(84vw,96dvh,980px);max-height:96dvh}
+#panel.lung-film section{padding:0;background:#100f13}
+#panel.lung-film video{display:block;width:100%;max-height:76dvh}
+@media (orientation:portrait){
+  #panel.lung-film[open]{width:min(84dvh,96vw)}
+  #panel.lung-film video{max-height:72vw}
+}
+
+main[data-act="3"] #set{filter:saturate(.79) contrast(1.04)}
+main[data-act="3"] .track{display:none}
+main[data-act="3"] footer{justify-content:flex-end}
+main[data-act="4"] #set{filter:none;pointer-events:auto}
+main[data-act="4"] :is(header,footer,nav){display:flex}
+main[data-act="4"]:not(.changing) #v2{display:block}
+main[data-act="4"] .card.on::after{display:block;content:"上演中";background:#9f263c}
+main[data-act="4"]:is(.changing,.closeup) #set{pointer-events:none}
+#workshop-keys button{position:absolute;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+#workshop-keys button:focus-visible{opacity:1;color:#241829;background:#fff6da;border-radius:2cqw;padding:.3em 1em}
+main[data-act="2"].closeup #set,
+main[data-act="2"]:has(~ dialog[open]) #set{pointer-events:none}
+</style>
+<link rel="stylesheet" href="portfolio/edition.css">
+<script src="portfolio/scenery.js"></script>
+<script src="portfolio/edition.js"></script>
+
+<main class="waiting" aria-label="莫特奈利斯小剧场，剧目演出">
+<canvas id="set"></canvas>
+<header><div class="brand"><img src="./collect/cuke.svg" alt="">莫特奈利斯<span>作品集</span></div>
+<span id="coins" hidden></span></header>
+<a id="v2" style="text-decoration:none" href="portfolio/flat.html">查看平面版</a><div class="deck" aria-label="剧目手牌"></div>
+<footer><div class="track"><b>♫</b><span><small>NOW PLAYING</small>大耳朵睦睦</span><i>Ⅱ</i></div><div class="find"><span></span>搜索作品</div></footer>
+<nav aria-label="舞台设置"><button data-fx aria-pressed="true">音效开</button><button id="wide">全屏横屏</button><button id="tilt">开启体感</button></nav>
+<button class="arrow prev" aria-label="上一幕">〈</button><button class="arrow next" aria-label="下一幕">〉</button>
+<button id="premiere" disabled><strong>莫特奈利斯<br>个人作品集</strong><span>点一下，幕布拉开</span></button>
+<aside id="house"><button id="tour">▶ 观看完整演出</button><button id="read">创作档案</button></aside>
+<div id="ward" title="观演中，手牌已封印" aria-hidden="true"></div><div id="caption" hidden></div>
+<article id="credits" hidden>
+<small>特别公演　✦　演职员表</small><h2>谢谢观看</h2>
+<p>设计与开发　苏骏（莫特奈利斯）<br>上海交通大学设计学院<br>出演　小睦 · 鲸鱼娘<br>合作与素材署名详见创作档案</p>
+<div><a href="https://github.com/moortneli4-ops" target="_blank" rel="noopener">GitHub ↗</a><a href="https://space.bilibili.com/500049877" target="_blank" rel="noopener">B 站主页 ↗</a><a href="portfolio/works.pdf" download="莫特奈利斯作品集.pdf">下载 PDF</a><button id="replay">重新观看</button><a href="portfolio/flat.html">查看平面版</a></div>
+</article>
+<div id="targets"></div><div id="speech" hidden role="status"></div>
+<button id="secret" hidden aria-label="隐藏剧目 创作之城">✦ 创作之城</button>
+</main>
+<dialog id="panel"><button id="dismiss" aria-label="关闭">×</button><h2></h2><section></section></dialog>
+<dialog id="folio" aria-label="创作档案"></dialog>
+<template id="lung-film"><video controls playsinline preload="none" aria-label="第二肺宣传片" src="portfolio/second-lung.mp4"></video></template>
+<template id="portfolio-records">
+  <div data-file="m_bat_act45side" data-cover="portfolio/img/symphony.jpg">无忧梦呓 · 战斗曲</div>
+  <div data-file="m_bat_ldevil" data-cover="portfolio/img/symphony.jpg">无忧梦呓 · BOSS战斗曲</div>
+  <div data-file="theatore-creatore" data-cover="portfolio/img/theatore-creatore.jpg">Theatore Creatore</div>
+</template>
+<script src="three.min.js"></script><script src="cast.js"></script><script src="instruments.js"></script><script src="rug.js"></script><script src="paper-art.js"></script><script src="paper.js"></script><script src="ruins.js"></script><script src="portfolio/runtime/cards.js?v=20261224a"></script><script src="sfx.js"></script><script src="portfolio/runtime/music.js?v=portfolio3"></script><script src="drape.js"></script><script src="links.js"></script><script src="portfolio/show.js"></script><script src="live2dcubismcore.min.js"></script><script src="guest-model.js"></script><script src="gaze.js"></script><script src="score.js"></script><script src="portfolio/runtime/acts.js?v=20261224a"></script><script src="view.js"></script><script src="lens.js"></script><script src="portfolio/second-lung.js"></script><script src="portfolio/program.js"></script><script src="portfolio/runtime/set.js"></script></body></html>
+
+
+
