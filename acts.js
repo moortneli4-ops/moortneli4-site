@@ -45,10 +45,11 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
  }
  // II • rhythm cabinet
  {
-  const a=truck(1,-176,-36,.15,300,195,'songs','官谱查询与自制谱 ID 登记');
+  const a=truck(1,-176,-36,.15,300,195,'render','中二谱面渲染器');
+  acts[1][0].focus={action:'songs',obj:a};
   box(a,0,9,0,296,18,196,ink);box(a,0,69,-23,247,106,133,pine);
-  box(a,0,74,47,224,80,7,ink);badge(a,'官谱查询',0,86,53,144,32);
-  badge(a,'自制谱 ID 登记',0,53,53,144,31,'#21463f','#fff1d2');
+  box(a,0,74,47,224,80,7,ink);badge(a,'中二谱面渲染器',0,86,53,144,32);
+  badge(a,'预览与导出',0,53,53,144,31,'#21463f','#fff1d2');
   box(a,0,119,15,274,11,166,copper);box(a,0,129,15,278,11,168,ink);
   box(a,0,210,-48,257,159,54,ink);
   function score(c,w,h,beat=0){return window.drawScore(c,w,h,beat)}
@@ -66,7 +67,7 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
   };
   box(a,0,213,-19,246,141,5,gold);
   box(a,0,213,-16,242,138,4,ink);
-  mesh(a,new T.PlaneGeometry(236,132.75),new T.MeshBasicMaterial({map:screen}),0,213,-13);
+  const display=mesh(a,new T.PlaneGeometry(236,132.75),new T.MeshBasicMaterial({map:screen}),0,213,-13);
   // One uninterrupted glass slider. Only the light cells below it change.
   box(a,0,135,49,247,4,91,copper);
   box(a,0,137,49,239,3,85,ink);
@@ -110,21 +111,129 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
   box(a,0,317,-33,164,35,10,gold);badge(a,'RHYTHM',0,317,-27,158,30,'#311732','#ffe2a0');
   box(a,0,20,77,288,5,38,copper);box(a,0,24,80,275,3,30,red);
   const t=truck(1,370,128,-.24,226,141,'chart','个人自制谱');
-  trunk(t,226,127,141,red,'个人自制谱');
   const c=truck(1,56,193,-.1,256,125,'collect','中二相关工具收集站');
-  trunk(c,256,110,125,pine,'工具收集站');
-  badge(c,'中二相关',0,87,69,112,34,'#321b27','#ffe1a2');
-  for(const [g,w,h,d] of [[t,226,127,141],[c,256,110,125]]){
+  if(document.querySelector('main[data-home]')){
+   // An oak record bin under the jukebox and a bank of sliding tool drawers.
+   box(t,0,60,-12,224,120,115,wood);
+   box(t,0,65,46,208,109,6,ink);
    for(const side of [-1,1]){
-    const x=side*w*.32;
-    for(const y of [9,h*.52,h*.87])ball(g,x,y,d/2+6,2.8,gold);
-    for(const z of [-1,1]){
-     cyl(g,side*(w/2-12),1,z*(d/2-13),10,7,ink);
-     box(g,side*w/2,h/2,z*(d/2-10),4,h-6,10,copper)
-    }
-    star(g,side*w*.42,h*.36,d/2+1,8,gold);
+    box(t,side*108,64,0,13,128,144,red);
+    box(t,side*108,64,73,9,125,4,gold);
    }
-  }
+   const sleeves=[];
+   for(let i=0;i<9;i++){
+    const g=group(-85+i*21,13,62,t);sleeves.push(g);
+    g.rotation.z=i<4?.055:-.04;
+    box(g,0,47,0,17,92,29,[red,jade,cream,pine,rose][i%5]);
+    for(const y of [20,83])box(g,0,y,15,16,4,2,gold);
+    box(g,0,64,15,8,23,2,cream)
+   }
+   box(t,0,123,0,234,9,145,ink);box(t,0,115,0,229,5,140,gold);
+   box(t,0,25,76,224,48,12,red);
+   badge(t,'个人自制谱',0,27,84,159,36);
+   t.userData.hover=v=>sleeves.forEach((g,i)=>g.position.z=62+v*(i===4?34:i===3||i===5?14:0));
+   box(c,0,54,-8,256,105,110,ink);
+   const drawers=[];
+   for(let row=0;row<2;row++)for(const side of [-1,1]){
+    const g=group(side*62,28+row*49,49,c);drawers.push(g);
+    box(g,0,0,0,119,44,36,pine);
+    box(g,0,0,19,109,35,3,jade);
+    for(const x of [-22,22])disk(g,x,0,24,5,9,gold);
+    box(g,0,0,29,51,6,6,gold);
+    if(row)badge(g,side===-1?'中二相关':'工具收集站',0,0,32,111,32,'#2c1d29','#ffe2ab')
+   }
+   c.userData.hover=v=>drawers[1].position.z=49+v*31;
+   box(c,0,104,0,264,12,132,copper);box(c,0,111,0,268,5,136,ink);
+   // A woven dance floor with luminous inlays instead of additional dynamic lights.
+   const floor=group(0,0,0);floor.visible=false;
+   acts[1].push({obj:floor,track:'floor'});
+   const carpet=texture(1024,512,(ctx,w,h)=>{
+    ctx.fillStyle='#251830';ctx.fillRect(0,0,w,h);
+    for(let i=0;i<18;i++){
+     ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(i*110-425,h);ctx.strokeStyle='#50304b';ctx.lineWidth=3;ctx.stroke()
+    }
+    for(let i=0;i<5;i++){
+     ctx.lineWidth=i===1?5:2;ctx.strokeStyle=['#95522f','#ffcf80','#744841','#5be9d3','#e27694'][i];
+     ctx.strokeRect(6+i*7,6+i*7,w-12-i*14,h-12-i*14)
+    }
+    for(const x of [66,958])for(let y=67;y<490;y+=68){
+     ctx.strokeStyle=y%3?'#ef869c':'#6fe7cd';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x-18,y);ctx.lineTo(x,y-16);ctx.lineTo(x+18,y);ctx.stroke()
+    }
+   });
+   mesh(floor,new T.PlaneGeometry(1120,618),new T.MeshBasicMaterial({map:carpet}),0,3,40).rotation.x=-PI/2;
+   for(const side of [-1,1]){
+    const tower=group(side*452,0,-191,floor);tower.rotation.y=-side*.27;
+    box(tower,0,154,0,79,308,44,wood);
+    box(tower,0,158,24,67,298,7,pine);
+    for(const x of [-38,38])box(tower,x,156,24,6,300,8,gold);
+    ring(tower,0,269,33,23,3,gold);star(tower,0,269,35,14,lit);
+    for(let j=0;j<6;j++)for(const dir of [-1,1])
+      box(tower,dir*12,52+j*32,32,29,7,5,j%2?mint:flat(0xff887f)).rotation.z=-dir*.51;
+    box(tower,0,15,0,110,28,72,ink);box(tower,0,310,0,94,8,56,gold)
+   }
+   tube(floor,[[-240,8,-86],[-380,8,-10],[-392,9,94],[-296,8,156],[-221,9,104],[-120,8,119]],5,ink);
+   const strip=group(-164,14,120,floor);strip.rotation.y=-.44;
+   box(strip,0,0,0,99,17,31,cream);
+   for(const x of [-33,-9,15])cyl(strip,x,10,0,9,4,ink);
+   box(strip,36,10,0,11,3,15,flat(0xff6946));
+   a.userData.hover=v=>display.material.color.setScalar(1+v*.7);
+   a.userData.screen=screen;
+   // Rounded enamel housings with a brass lip, facing the audience.
+   function shell(parent,x,y,z,w,h,d,r,material){
+    const s=new T.Shape(),a=w/2,b=h/2;
+    s.moveTo(-a+r,-b);
+    s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);
+    s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);
+    s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);
+    s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+    return mesh(parent,new T.ExtrudeGeometry(s,{depth:d,curveSegments:5,bevelSize:1,bevelThickness:1,bevelSegments:2}),material,x,y,z-d/2)
+   }
+   function device(base,y,key,title){
+    const {x,z}=base.position;
+    const g=truck(1,x,z,base.rotation.y,170,82,key,title);
+    acts[1].at(-1).focus={action:'collect',obj:g};
+    g.position.y+=y;
+    for(const side of [-1,1])box(g,side*62,5,0,26,10,65,ink);
+    return g
+   }
+   const jukebox=device(t,127,'songs','官谱查询');
+   shell(jukebox,0,56,-7,186,97,85,23,pine);
+   shell(jukebox,0,56,35,180,91,6,21,gold);
+   shell(jukebox,0,56,40,173,84,6,19,ink);
+   shell(jukebox,-26,56,44,109,69,4,14,jade);
+   shell(jukebox,-26,56,47,102,62,3,11,flat(0x103334));
+   badge(jukebox,'官谱查询',-26,46,50,94,32,'#103334','#bcffdc');
+   [6,13,8,18,12,5,10,16,8,12,5,9,16,7].forEach((h,i)=>box(jukebox,-65+i*6,66+h/2,50,4,h,2,i%4?mint:lit));
+   disk(jukebox,55,64,45,25,6,copper);
+   disk(jukebox,55,64,52,21,10,gold);
+   disk(jukebox,55,64,58,16,4,red);
+   const dial=group(55,64,61,jukebox);
+   line(dial,[0,6,0],[5,14,0],2,lit);
+   jukebox.userData.dial=dial;
+   jukebox.userData.hover=v=>dial.rotation.z=-.74*v;
+   for(let i=0;i<3;i++)shell(jukebox,40+15*i,31,47,10,6,5,2,i===1?mint:cream);
+   const reader=device(c,110,'id','自制谱 ID 登记');
+   shell(reader,-9,31,0,182,46,89,13,red);
+   shell(reader,-9,31,44,177,41,4,12,gold);
+   shell(reader,-9,31,48,172,36,4,10,ink);
+   badge(reader,'ID 登记',-15,31,53,100,32,'#231827','#ffe2a1');
+   for(const x of [-80,56])disk(reader,x,31,52,5,3,mint);
+   shell(reader,-25,56,-4,126,12,35,6,copper);
+   box(reader,-25,62,-4,110,3,12,ink);
+   box(reader,-25,63,5,104,2,3,mint);
+   const pass=group(-26,60,-4,reader);pass.rotation.set(-.32,0,.105);
+   reader.userData.pass=pass;
+   reader.userData.hover=v=>pass.position.set(-26,60+v*11,-4-3*v);
+   shell(pass,0,25,0,94,59,3,6,cream);
+   shell(pass,0,46,2,90,11,1,4,rose);
+   disk(pass,-25,21,3,15,2,pine);
+   star(pass,-25,21,5,10,lit);
+   for(let i=0;i<3;i++)box(pass,10+i*3,13+i*8,4,26+i*6,4,2,i===2?red:ink);
+   cyl(reader,55,56,10,14,6,ink);
+   cyl(reader,55,61,10,10,6,mint);
+  }else{
+  trunk(t,226,127,141,red,'个人自制谱');
+  trunk(c,256,110,125,pine,'工具收集站');
   const folder=group(0,114,0,c);folder.rotation.y=.12;
   for(let i=0;i<4;i++){
    const book=group(0,4+i*7,0,folder);book.rotation.y=.06*i;
@@ -133,7 +242,9 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
   }
   for(let i=0;i<4;i++)line(folder,[-18,30,i*6-9],[24,30,i*6-9],.8,gold);
   c.userData.folder=folder;
-  const seat=truck(1,153,-119,-.07,285,199,'host','和小睦打招呼',[153,91,-119]);
+  }
+  const seatX=document.querySelector('main[data-home]')?201:153;
+  const seat=truck(1,seatX,-119,-.07,285,199,'host','和小睦打招呼',[seatX,91,-119]);
   for(const [y,r,h,m] of [[7,139,14,ink],[17,137,6,gold],[44,130,50,pine],[66,135,6,gold],[77,136,15,red]]){
    cyl(seat,0,y,0,r,h,m)
   }
@@ -146,17 +257,22 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
  // III • filing desk, web index and downloads
  {
   const cabinet=truck(2,-222,-16,.05,362,168,'tools','在线工具目录',[-292,151,-16]);
+  const drawerParts=[];
   box(cabinet,0,70,0,344,140,155,wood);box(cabinet,0,139,0,362,14,168,ink);
   for(let j=-1;j<=1;j++)for(let i=0;i<3;i++){
    const y=26+i*43,x=j*110,z=82+(i===1&&j===0?21:0);
-   box(cabinet,x,y,z-15,105,39,34,pine);box(cabinet,x,y,z+3,46,19,4,gold);box(cabinet,x,y,z+6,38,12,3,cream);ball(cabinet,x,y-10,z+10,5,copper)
+   const first=cabinet.children.length;
+   box(cabinet,x,y,z-15,105,39,34,pine);box(cabinet,x,y,z+3,46,19,4,gold);box(cabinet,x,y,z+6,38,12,3,cream);ball(cabinet,x,y-10,z+10,5,copper);
+   if(i===1&&j===0)drawerParts.push(...cabinet.children.slice(first))
   }
   for(let k=0;k<5;k++){
    const h=[101,90,122,136,125][k],x=33+k*28;
    box(cabinet,x,146+h/2,-22,26,h,82,[red,ink,pine,rose,wood][k]);
    for(let y of [158,132+h])box(cabinet,x,y,20,25,4,3,gold)
   }
-  badge(cabinet,'在线工具目录',0,71,117,155,39,'#361826','#ffebc2');
+  drawerParts.push(badge(cabinet,'在线工具目录',0,71,117,155,39,'#361826','#ffebc2'));
+  const fronts=drawerParts.map(p=>p.position.z);
+  cabinet.userData.hover=v=>drawerParts.forEach((p,i)=>p.position.z=fronts[i]+v*22);
   const rack=truck(2,156,-82,-.11,264,152,'chara','分站索引');
   desk(rack,254,152,99);
   const board=group(0,100,-14,rack);board.rotation.x=-.2;
@@ -190,6 +306,7 @@ window.buildActs=({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,fla
   cam.userData.snap=t=>{photo.scale.y=1-.88*Math.sin(PI*t);flash.material.color.setRGB(1,1,1).multiplyScalar(.7+3*Math.max(0,1-Math.abs(t-.45)*10))}
  }
  acts[3]=[{obj:window.buildRuins({T,scene,group,box,ball,cyl,tube,line,ring,star,mesh,paint,flat,shadow,texture})}];
+
  // V • backstage
  {
   const a=truck(4,129,-26,-.1,360,173,'about','关于站主');

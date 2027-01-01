@@ -52,6 +52,26 @@ window.stageSound=(()=>{
    voice(at+length*.69,length*.39,139,54,power*.22,false,.018)
   }
   switch(name){
+   case 'step':
+    voice(0,.16,136,65,.17);voice(.018,.23,470,180,.19,true,.012);
+    voice(.032,.23,334,212,.035);break;
+   case 'rail':case 'winch':{
+    const side=name==='rail'?-.53:.26;
+    voice(.21,.52,230,880,.19,true,.23,side);
+    voice(.78,.69,590,140,.225,true,.28,-side);
+    for(let i=0;i<6;i++)voice(.86+i*.081,.074,305+i*21,132,.052,false,.007,side);
+    voice(1.37,.21,123,56,.14);break
+   }
+   case 'groove':
+    voice(0,.82,2700,1400,.032,true,.14,-.44);
+    dust(.07,.029,.055);dust(.36,.018,.036);dust(.69,.023,.048);break;
+   case 'memo':dust(0,.18,.19);dust(.06,.21,.145);break;
+   case 'signal':case 'static':
+    voice(0,.39,5900,790,.14,true,.08,-.4);voice(.13,.17,760,735,.025);break;
+   case 'tuner':
+    voice(0,.54,340,3850,.28,true,.15,-.38);
+    voice(.08,.24,1340,526,.055);voice(.26,.34,660,1140,.035);
+    voice(.36,.53,2860,560,.22,true,.025);break;
    case 'open':tap(389);dust();if(!quiet.matches){
     voice(.015,.65,1050,155,.38,true,.07);
     wind(.41,.61,.72,.26);voice(1.01,.83,510,155,.31,true,.22)

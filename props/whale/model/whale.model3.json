@@ -1,0 +1,29 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "whale.moc3",
+    "Textures": [
+      "whale.1024/texture_00.png",
+      "whale.1024/texture_01.png"
+    ],
+    "Physics": "whale.physics3.json",
+    "DisplayInfo": "whale.cdi3.json",
+    "Expressions": [
+      { "Name": "head", "File": "expressions/head.exp3.json" },
+      { "Name": "basin", "File": "expressions/basin.exp3.json" },
+      { "Name": "mark", "File": "expressions/mark.exp3.json" }
+    ]
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": ["ParamEyeLOpen", "ParamEyeROpen"]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": ["ParamMouthOpenY"]
+    }
+  ]
+}

@@ -354,7 +354,7 @@ function draw(){
 }
 function request(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 async function init(){
- const acts=buildActs(kit);acts[5]=await buildPaperCity(kit);
+ const acts=buildActs(kit);if(!main.hasAttribute('data-home'))acts[5]=await buildPaperCity(kit);
  acts[0]=[{obj:stand,label:'和小睦打招呼',action:'host',perch:[-96,89,67]},
   {obj:guestStand,label:'连拍三次进入若叶睦 Live2D 剧场',action:'guest'},
   {obj:table,label:'拍黄瓜',action:'slap'},

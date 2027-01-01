@@ -13,8 +13,7 @@ main .brand,main .money,main .find{pointer-events:auto;cursor:pointer}
 #targets button:focus-visible{opacity:1;translate:0 -.6cqw;transition:translate .14s,opacity .12s}
 #speech{position:absolute;z-index:2;pointer-events:none;color:#281927;background:#fff8de;max-width:31cqw;box-shadow:.15cqw .23cqw #241825;border:.22cqw solid #241825;border-radius:1.35cqw;padding:.65cqw 1.15cqw;font-size:1.36cqw;transform:translate(-50%,-100%) rotate(-3deg);text-align:center}
 #speech:after{content:"";position:absolute;bottom:-.66cqw;left:49%;width:.95cqw;height:.95cqw;background:#fff8de;border:solid #241825;border-width:0 .22cqw .22cqw 0;transform:rotate(45deg)}
-#secret{position:absolute;right:15%;bottom:5%;background:#27202f;color:#eee4ff;border:.16cqw solid #c7c1e2;border-radius:.5cqw;transform:rotate(4deg);font-size:1.18cqw;padding:.64cqw .8cqw;box-shadow:0 .2cqw #100f1a;z-index:6}
-.inspecting #targets,.inspecting #secret,.inspecting #speech,.changing #targets,.changing #speech{display:none}
+.inspecting #targets,.inspecting #speech,.changing #targets,.changing #speech{display:none}
 .changing nav,.changing header,.changing footer,.changing #set{pointer-events:none}
 #panel{background:radial-gradient(#b2805426 1px,transparent 1.6px) 0 0/9px 9px,#fff5df;border:4px solid #211724;color:#281c2a;box-shadow:5px 7px #1c1122;width:min(520px,90vw);max-height:80dvh;border-radius:24px;padding:0;overflow:auto}
 #panel::backdrop{background:#100819a6;backdrop-filter:blur(3px)}
@@ -68,11 +67,10 @@ main[data-act="6"] footer{justify-content:flex-end}
 .arrow:after{content:"";display:block;width:2.85cqw;height:2.85cqw;border:solid #d6d6d68c;border-width:0 .55cqw .55cqw 0;transform:rotate(135deg);margin-left:1.55cqw;transition:.17s}
 .arrow:hover:after{border-color:#eee}
 .prev{left:0}.next{right:0;transform:rotate(180deg)}
-#v2{position:absolute;left:2%;top:11%;font:600 1.12cqw "Microsoft YaHei";color:#f4edda;background:#191920c9;border:1px solid #c6c0b680;border-radius:2cqw;padding:.44cqw 1cqw;z-index:2}
-#v2:hover{background:#274535}
-main[data-act="4"] #v2,.changing #v2{display:none}
+#flat-link{text-decoration:none;position:absolute;left:2%;top:11%;font:600 1.12cqw "Microsoft YaHei";color:#f4edda;background:#191920c9;border:1px solid #c6c0b680;border-radius:2cqw;padding:.44cqw 1cqw;z-index:2}
+#flat-link:hover{background:#274535}
+main[data-act="4"] #flat-link,.changing #flat-link{display:none}
 #set,#set:active{cursor:default}
-#oldsite{position:fixed;inset:0;width:100%;height:100%;border:none;background:#161520;z-index:100}
 .card[hidden]{display:none!important}
 #panel.beside[open]{position:fixed;margin:0;inset:var(--py) auto auto var(--px);transform:translate(-50%,-50%);width:min(490px,calc(39 * var(--unit)));max-width:none;max-height:calc(40 * var(--unit));border-width:3px;border-radius:clamp(12px,calc(1.6 * var(--unit)),23px);box-shadow:0 .4em 0 #180f21b0,0 8px 32px #150c2170}
 #panel.beside::backdrop{background:transparent;backdrop-filter:none}
@@ -80,7 +78,7 @@ main[data-act="4"] #v2,.changing #v2{display:none}
 #panel.beside section{font-size:clamp(13px,calc(1.48 * var(--unit)),18px);padding:1em;gap:.75em}
 #panel.beside #dismiss{width:28px;height:28px;top:9px;right:9px;line-height:1}
 #panel.beside section :is(a,button,input){padding:.6em .72em;min-width:0}
-main:is(.closeup,.opening) :is(.deck,header,footer,#v2,nav,.arrow,#targets){opacity:0;visibility:hidden}
+main:is(.closeup,.opening) :is(.deck,header,footer,#flat-link,nav,.arrow,#targets){opacity:0;visibility:hidden}
 @media(orientation:portrait) and (pointer:coarse){
  #panel.beside[open]{transform:translate(-50%,-50%) rotate(90deg)}
 }
@@ -104,3 +102,16 @@ main:is(.closeup,.opening) :is(.deck,header,footer,#v2,nav,.arrow,#targets){opac
 .card.black-ticket .blurb{color:#d8c5a4}
 /* 2026-12-24 手牌略展开，让描述文字不再被相邻牌压住（10.45cqw → 11.6cqw 已同步） */
 .card .blurb{font-size:.78cqw}
+main[data-home][data-act="6"] #set{filter:none}
+main[data-home][data-act="6"] .track{display:flex}
+main[data-home][data-act="6"] footer{justify-content:space-between}
+main[data-home] .deck .card{width:9.8cqw;margin-left:-4.9cqw;height:16.2cqw}
+main[data-home] .deck .card strong{font-size:1.19cqw}
+main[data-home] .deck .card .blurb{font-size:.69cqw}
+
+main[data-home][data-act="5"] #set{filter:none}
+main[data-home][data-act="5"].closeup #set{pointer-events:none}
+main[data-home] .deck .card .art{height:6.15cqw}
+main[data-home][data-act="4"] .deck .card{height:7.45cqw;bottom:-2.1cqw;filter:saturate(.38) brightness(.76)}
+main[data-home][data-act="4"] .deck .card:is(.on,:hover,:focus-visible){filter:none}
+main[data-home][data-act="4"] .deck .card :is(strong,.blurb,small,.stamp){display:none}

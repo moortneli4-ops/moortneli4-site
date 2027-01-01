@@ -1,12 +1,15 @@
 (()=>{
- const tracks=[
+ const collection=document.querySelector('#custom-records')?.content;
+ const tracks=collection?Array.from(collection.children,entry=>[
+   entry.textContent,entry.dataset.file,entry.dataset.cover
+ ]):[
   ['大耳朵睦睦'],['噶'],['哆啦A梦'],['地狱'],['天上掉下个若叶睦'],
   ["WA'HT -the f*ck。！-",'WAHT',11451],['奶龍伝説','奶龙传说',11452],['The βetaverse','betaverse',11453]
  ];
  const local=location.protocol==='file:';
  const legacy=local?'../../moortneli4-site-v2/legacy/歌单/':'/legacy/歌单/';
  const audio=new Audio();
- audio.preload='none';
+ audio.preload=collection?'metadata':'none';
  const dock=document.querySelector('.track');
  dock.innerHTML='<button data-open aria-haspopup="dialog"><b>♫</b><span><small>唱片收藏</small><strong></strong></span></button><button data-play></button>';
  const panel=document.createElement('dialog');
@@ -24,7 +27,7 @@
      <div class="vinyl-control"><button data-prev aria-label="上一首">◀◀</button><button data-play></button><button data-next aria-label="下一首">▶▶</button></div>
      <label>音量<input type="range" min="0" max="1" step=".01" value=".45" data-volume><output>45%</output></label>
    </div>
-   <div class="vinyl-tracks" aria-label="曲目">${tracks.map(([title],i)=>`<button data-id="${i}"><em>0${i+1}</em><span>${title}</span><b></b></button>`).join('')}</div>
+   <div class="vinyl-tracks" aria-label="曲目">${tracks.map(([title],i)=>`<button data-id="${i}"><em>${String(i+1).padStart(2,'0')}</em><span>${title}</span><b></b></button>`).join('')}</div>
  </div>`;
  const $=s=>panel.querySelector(s),seek=$('[data-seek]'),volume=$('[data-volume]'),status=$('[role=status]'),cover=$('img');
  let index=0,sources=[],playing=false,version=0;
@@ -33,9 +36,18 @@
  const city=document.createElement('audio');
  city.loop=true;city.preload='none';city.volume=0;city.src='audio/memory-garden.wav';
  let inCity=false,mix=0,restoreDisc=false,fadeTimer;
+ // The five-second cue is consumed by the first load, never by resume or repeat.
+ let intro=1,introFrame=0;
+ function fadeIntro(){
+   cancelAnimationFrame(introFrame);
+   const t=Math.min(1,Math.max(0,(audio.currentTime-5)/2));
+   intro=t*t*(3-2*t);
+   balance();
+   if(t<1&&!audio.paused)introFrame=requestAnimationFrame(fadeIntro);
+ }
  function balance(){
    const master=Number(volume.value);
-   audio.volume=master*(gate?1:level)*Math.cos(mix*Math.PI/2);
+   audio.volume=master*intro*(gate?1:level)*Math.cos(mix*Math.PI/2);
    city.volume=master*Math.sin(mix*Math.PI/2)
  }
  function cityPlay(){
@@ -160,21 +172,26 @@
      b.setAttribute('aria-label',on?'暂停':'播放');
      b.title=on?'暂停':'播放';
    }
-   panel.querySelectorAll('[data-id]').forEach((b,i)=>{
+   panel.querySelectorAll('[data-id]').forEach(b=>{
+     const i=Number(b.dataset.id);
      b.setAttribute('aria-current',String(i===index));
      b.querySelector('b').textContent=i===index?(on?'♫':'◆'):'';
    });
    window.dispatchEvent(new CustomEvent('vinylchange',{detail:{playing:on,index,title:tracks[index][0]}}));
  }
- function load(i){
+ function load(i,opening=false){
+   cancelAnimationFrame(introFrame);
+   intro=opening?0:1;
+   balance();
    version++;
    audio.pause();
    index=(i+tracks.length)%tracks.length;
    const [title,file=title,jacket]=tracks[index];
    const path=encodeURIComponent(file);
-   sources=['audio/'+path+'.mp3',(local?'../../legacy-archive/歌单/':legacy)+path+'.wav'];
+   sources=collection?['audio/'+path+'.mp3']:['audio/'+path+'.mp3',(local?'../../legacy-archive/歌单/':legacy)+path+'.wav'];
    audio.src=sources.shift();
-   cover.src=jacket?'./chart/jackets/'+jacket+'.jpg':'audio/'+path+'.jpg';
+   if(opening)audio.currentTime=5;
+   cover.src=collection?jacket:(jacket?'./chart/jackets/'+jacket+'.jpg':'audio/'+path+'.jpg');
    dock.querySelector('strong').textContent=$('h3').textContent=title;
    dock.querySelector('[data-open]').setAttribute('aria-label','打开唱片柜 · '+title);
    state(false,'唱片就绪');progress();
@@ -204,11 +221,15 @@
    balance();
    $('output').textContent=Math.round(Number(volume.value)*100)+'%';
  }
- audio.onplaying=()=>{if(!audio.paused)state(true,'正在播放')};
+ audio.onplaying=()=>{
+   if(audio.paused)return;
+   if(intro<1)fadeIntro();
+   state(true,'正在播放');
+ };
  audio.onpause=()=>{if(audio.paused&&!audio.ended)state(false,'已暂停')};
  audio.onended=()=>change(index+1);
  audio.onloadedmetadata=audio.ondurationchange=audio.ontimeupdate=progress;
- seek.oninput=()=>{if(!seek.disabled)audio.currentTime=Number(seek.value)};
+ seek.oninput=()=>{if(!seek.disabled){cancelAnimationFrame(introFrame);intro=1;balance();audio.currentTime=Number(seek.value)}};
  volume.oninput=setVolume;
  dock.querySelector('[data-open]').onclick=open;
  dock.querySelector('[data-play]').onclick=toggle;
@@ -223,6 +244,10 @@
  };
  panel.addEventListener('keydown',e=>e.stopPropagation());
  window.vinyl={open,toggle,setBroken,setCity,stop(){inCity=false;clearTimeout(fadeTimer);audio.pause();city.pause();context?.suspend()},shuffle(){change(index+1+Math.floor(Math.random()*(tracks.length-1)))},get playing(){return playing}};
- setVolume();load(0);
+ setVolume();load(0,!!collection);
+ if(collection)panel.querySelectorAll('[data-id]').forEach((row,i)=>{
+   const thumb=document.createElement('img');
+   thumb.width=thumb.height=36;thumb.alt='';thumb.src=tracks[i][2];
+   row.querySelector('em').after(thumb);
+ });
 })();
-

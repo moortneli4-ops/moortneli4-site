@@ -46,12 +46,38 @@
     p('M41 61Q45 55 66 72Q85 53 89 64L85 83 67 75 43 82Z','#de425c',2.3)+dot(66,72,5,gold));
   const items=[
     ['欢迎光临','#f9b83b',ticket,'点一下舞台上的道具，<br>或翻翻手牌。'],
-    ['中二自制相关','#70bfef',cab,'官谱查询、自制谱登记，<br>还有工具收集站。'],
+    ['中二自制相关','#70bfef',cab,'机台渲染谱面，<br>刷卡登记，转盘查谱。'],
     ['实用工具收藏','#72d6ac',toolbox,'在线工具目录、分站索引，<br>还有 B30 识图查分。'],
-    ['与睦头尬聊','#afa1b7',radio,'演出已停，舞台只剩残骸。'],
+    ['与睦头尬聊','#afa1b7',radio,'本剧目已停演。'],
     ['关于我','#f78a80',mirror,'关于站主、B 站主页<br>和站主交流群。'],
     ['创作之城','#16141e','','六位创作者的记忆，<br>藏在创作之城里。']
   ];
+  const home=document.querySelector('main[data-home]');
+  if(home){
+    const whale=`
+      <g transform="rotate(-9 75 51)" stroke="#281d30" stroke-width="3" stroke-linejoin="round">
+        <path d="M34 53Q28 86 72 86Q122 87 131 53Q121 54 115 60Q113 49 106 46Q109 65 95 64L91 48Z" fill="#609ade" stroke="#fff9e8" stroke-width="9"/>
+        <path d="M34 53Q28 86 72 86Q122 87 131 53Q121 54 115 60Q113 49 106 46Q109 65 95 64L91 48Z" fill="#609ade"/>
+        <path d="M40 73Q59 62 94 76Q74 94 40 73Z" fill="#ffeecf" stroke="none"/>
+        <circle cx="49" cy="62" r="3"/><circle cx="79" cy="62" r="3"/>
+        <path d="M60 65Q64 71 69 65M56 24Q64 8 73 24" fill="none"/>
+        <path d="M29 48L36 31Q39 24 64 24T93 31L100 48Q108 55 97 55H31Q20 55 29 48Z" fill="#b2c1db"/>
+        <path d="M29 48H100M44 41L49 31H58" fill="none"/><path d="M48 39L51 32H58" stroke="#fff9e8" fill="none"/>
+        <path d="M114 18L118 28L128 32L118 36L114 46L110 36L100 32L110 28Z" fill="#ffdb65"/>
+      </g>`;
+    const projector=`
+      <g transform="rotate(-9 74 52)" stroke="#281d30" stroke-width="3">
+      <path fill="#fff4d7" stroke="#fff4d7" stroke-width="9" d="M37 40a18 18 0 1 1 33 0h5a18 18 0 1 1 33 0v15l22-10v33l-22-9v11H35V40Z"/>
+      <path fill="#ffd272" d="M97 59l33-14v33L97 65Z"/>
+      ${[54,91].map(x=>`<circle cx="${x}" cy="30" r="17" fill="#ffe7b8"/>${[0,90,180,270].map(a=>`<circle transform="rotate(${a} ${x} 30)" cx="${x}" cy="21" r="3" fill="#30263b"/>`).join('')}`).join('')}
+      <rect x="34" y="43" width="73" height="38" rx="7" fill="#436876"/>
+      <path d="M46 55h28m-28 7h28m-28 7h28" stroke="#f9e0bb"/><circle cx="93" cy="62" r="6" fill="#ff8270"/></g>`;
+    const about=items[4];
+    items.splice(4,2,
+      ['特效背景','#91a5cb',projector,'左开关，右换片。<br>点银幕放大。'],
+      ['趣味工具','#86cce5',whale,'拍拍鲸鱼娘，<br>试试桌面提醒。'],
+      about);
+  }
   document.querySelector('.deck').innerHTML=items.map(([name,color,art,blurb],i)=>{
     const k=i-2.5;
     return `<div class="card${i===0?' on':''}" style="--paint:${color};--x:${k*11.6}cqw;--y:${-2.32+.22*k*k}cqw;--a:${k*4.8}deg">
@@ -62,9 +88,9 @@
       <strong>${name}</strong>${blurb?'<span class="blurb">'+blurb+'</span>':''}</div>`;
   }).join('');
   const city=document.querySelector('.deck .card:last-child');
-  city.classList.add('black-ticket');
-  const poster=new Image();poster.src=window.paperArt.logo;poster.alt='';
-  city.querySelector('svg').replaceWith(poster);
+  if(!home)city.classList.add('black-ticket');
+  if(!home){const poster=new Image();poster.src=window.paperArt.logo;poster.alt='';
+  city.querySelector('svg').replaceWith(poster);}
   try{
     const value=Number(localStorage.getItem('cuke'));
     if(Number.isFinite(value))document.querySelector('#coins').textContent=value;
